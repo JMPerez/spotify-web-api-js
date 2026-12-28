@@ -255,8 +255,7 @@ declare namespace SpotifyApi {
    * /v1/shows/{id}/episodes
    * https://developer.spotify.com/documentation/web-api/reference/shows/get-shows-episodes/
    */
-  interface ShowEpisodesResponse
-    extends PagingObject<EpisodeObjectSimplified> {}
+  interface ShowEpisodesResponse extends PagingObject<EpisodeObjectSimplified> {}
 
   /**
    * Get an Episode
@@ -499,8 +498,7 @@ declare namespace SpotifyApi {
    * GET /v1/me/player/recently-played
    * https://developer.spotify.com/web-api/get-users-top-artists-and-tracks/
    */
-  interface UsersRecentlyPlayedTracksResponse
-    extends CursorBasedPagingObject<PlayHistoryObject> {}
+  interface UsersRecentlyPlayedTracksResponse extends CursorBasedPagingObject<PlayHistoryObject> {}
 
   /**
    * Get recommendations based on seeds
@@ -587,7 +585,8 @@ declare namespace SpotifyApi {
    * https://developer.spotify.com/web-api/search-item/
    */
   interface SearchResponse
-    extends Partial<ArtistSearchResponse>,
+    extends
+      Partial<ArtistSearchResponse>,
       Partial<AlbumSearchResponse>,
       Partial<TrackSearchResponse>,
       Partial<PlaylistSearchResponse>,
@@ -626,8 +625,7 @@ declare namespace SpotifyApi {
    * GET /v1/users/{user_id}/playlists
    * https://developer.spotify.com/web-api/get-list-users-playlists/
    */
-  interface ListOfUsersPlaylistsResponse
-    extends PagingObject<PlaylistObjectSimplified> {}
+  interface ListOfUsersPlaylistsResponse extends PagingObject<PlaylistObjectSimplified> {}
 
   /**
    * Get a list of the current user's playlists
@@ -635,8 +633,7 @@ declare namespace SpotifyApi {
    * GET /v1/me/playlists
    * https://developer.spotify.com/web-api/get-list-users-playlists/
    */
-  interface ListOfCurrentUsersPlaylistsResponse
-    extends PagingObject<PlaylistObjectSimplified> {}
+  interface ListOfCurrentUsersPlaylistsResponse extends PagingObject<PlaylistObjectSimplified> {}
 
   /**
    * Get a playlist
@@ -730,8 +727,7 @@ declare namespace SpotifyApi {
   }
 
   interface CurrentPlaybackResponse
-    extends CurrentlyPlayingObject,
-      PlaybackObject {}
+    extends CurrentlyPlayingObject, PlaybackObject {}
 
   interface CurrentlyPlayingResponse extends CurrentlyPlayingObject {}
 
@@ -741,8 +737,7 @@ declare namespace SpotifyApi {
    * GET /v1/me/shows
    * https://developer.spotify.com/documentation/web-api/reference/library/get-users-saved-shows/
    */
-  interface ListOfUsersShowsResponse
-    extends PagingObject<SavedShowObject> {}
+  interface ListOfUsersShowsResponse extends PagingObject<SavedShowObject> {}
 
   /**
    * Save shows for user
@@ -942,7 +937,7 @@ declare namespace SpotifyApi {
     limit: number;
     next: string | null;
     offset: number;
-    previous: string  | null;
+    previous: string | null;
     total: number;
   }
 

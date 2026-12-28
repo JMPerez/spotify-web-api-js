@@ -1,4 +1,4 @@
-name: Node.js CI
+name: Docs
 
 on:
   push:
@@ -9,18 +9,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Use Node.js
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v4
         with:
-          node-version: '12.x'
+          node-version: '22.x'
+          cache: npm
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: Build docs
         run: npm run docs
       - name: Deploy to GitHub Pages
         if: success()
-        uses: crazy-max/ghaction-github-pages@v2
+        uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: gh-pages
           build_dir: docs

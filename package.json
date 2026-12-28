@@ -14,41 +14,55 @@
     "url": "git://github.com/JMPerez/spotify-web-api-js"
   },
   "devDependencies": {
-    "coveralls": "^3.1.0",
-    "doxdox": "^3.0.0",
-    "eslint": "^7.15.0",
-    "eslint-config-prettier": "^7.0.0",
-    "husky": "^4.3.5",
-    "jest": "^26.6.3",
-    "lint-staged": "^10.5.3",
-    "prettier": "^2.2.1",
-    "q": "^1.4.1",
-    "sinon": "^9.2.1"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "husky": "^9.1.7",
+    "jest": "^30.4.2",
+    "jest-environment-jsdom": "^30.4.1",
+    "jsdoc": "^4.0.5",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
+    "q": "^2.0.3",
+    "sinon": "^19.0.5",
+    "typescript": "^7.1.2"
   },
   "jest": {
     "verbose": true,
-    "testURL": "http://localhost/"
+    "testEnvironment": "jsdom",
+    "testEnvironmentOptions": {
+      "url": "http://localhost/",
+      "customExportConditions": [
+        "node",
+        "node-addons"
+      ]
+    }
   },
   "scripts": {
     "lint": "eslint src/*.js",
     "test": "npm run lint && jest --coverage",
-    "travis": "npm test && cat ./coverage/lcov.info | ./node_modules/coveralls/bin/coveralls.js",
-    "docs": "mkdir -p docs && doxdox 'src/**/*.js' --layout bootstrap --output docs/index.html"
+    "test:types": "tsc --noEmit --noImplicitAny --target es2020 src/typings/spotify-api-tests.ts",
+    "docs": "mkdir -p docs && jsdoc src/spotify-web-api.js -d docs",
+    "prepare": "husky"
   },
   "files": [
     "src/*.js",
     "src/typings/*.d.ts"
   ],
+  "engines": {
+    "node": ">=18"
+  },
   "keywords": [
     "spotify"
   ],
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged"
-    }
-  },
   "lint-staged": {
     "*.js": "eslint --cache --fix",
     "*.{js,css,md,json}": "prettier --single-quote --trailing-comma none --write '{**/*.ts,**/*.js,*.md,__test__/**/*.json}'"
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.28",
+    "parse5": "^8.1.1",
+    "diff": "^8.0.3"
   }
 }
