@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "added_at": "2023-11-09T16:34:32Z",
+      "audiobook": {
+        "authors": [{ "name": "Jane Doe" }],
+        "id": "7iHfbu1YPACw4o52IfbZlm",
+        "name": "Example Audiobook",
+        "total_chapters": 12,
+        "type": "audiobook",
+        "uri": "spotify:audiobook:7iHfbu1YPACw4o52IfbZlm"
+      }
+    }
+  ],
+  "limit": 20,
+  "next": null,
+  "offset": 0,
+  "previous": null,
+  "total": 1
+}

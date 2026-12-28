@@ -1,4 +1,3 @@
-/* global module */
 'use strict';
 
 var fs = require('fs');
@@ -64,5 +63,14 @@ module.exports = {
   shows: loadFixture('shows'),
   show_episodes: loadFixture('show_episodes'),
   episode: loadFixture('episode'),
-  episodes: loadFixture('episodes')
+  error_id_not_found: loadFixture('error_id_not_found'),
+  episodes: loadFixture('episodes'),
+  audiobook: loadFixture('audiobook'),
+  audiobooks: loadFixture('audiobooks'),
+  chapters: loadFixture('chapters'),
+  saved_audiobooks: loadFixture('saved_audiobooks'),
+  saved_episodes: loadFixture('saved_episodes'),
+  library_contains: loadFixture('library_contains'),
+  playlist_items: loadFixture('playlist_items'),
+  current_queue: loadFixture('current_queue')
 };

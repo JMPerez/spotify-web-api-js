@@ -1,156 +1,143 @@
-/* global module */
 'use strict';
+
+/**
+ * Error thrown when a request to the Spotify Web API fails.
+ * Carries the HTTP status code and the parsed error body, if any.
+ */
+class WebApiError extends Error {
+  constructor(status, body) {
+    super(
+      (body && body.error && body.error.message) ||
+        'Request failed with status code ' + status
+    );
+    this.name = 'WebApiError';
+    this.status = status;
+    this.body = body;
+  }
+}
+
+const _extend = (target, ...objects) => {
+  const result = target || {};
+  objects.forEach((object) => {
+    for (const j in object) {
+      if (Object.prototype.hasOwnProperty.call(object, j)) {
+        result[j] = object[j];
+      }
+    }
+  });
+  return result;
+};
+
+const _buildUrl = (url, parameters) => {
+  const qs = Object.keys(parameters || {})
+    .map(
+      (key) =>
+        encodeURIComponent(key) + '=' + encodeURIComponent(parameters[key])
+    )
+    .join('&');
+  if (qs.length > 0) {
+    // Spotify expects a literal '+' between combined search filters (see
+    // issue #209); encodeURIComponent encodes it as %2B, so restore it.
+    return url + '?' + qs.replace(/%2B/g, '+');
+  }
+  return url;
+};
 
 /**
  * Class representing the API
  */
-var SpotifyWebApi = (function () {
-  var _baseUri = 'https://api.spotify.com/v1';
-  var _accessToken = null;
-  var _promiseImplementation = null;
+class SpotifyWebApi {
+  /**
+   * Creates an instance of the wrapper
+   * @constructor
+   */
+  constructor() {
+    this._baseUri = 'https://api.spotify.com/v1';
+    this._accessToken = null;
+  }
 
-  var WrapPromiseWithAbort = function (promise, onAbort) {
-    promise.abort = onAbort;
-    return promise;
-  };
+  /**
+   * Performs a request using fetch, resolving with the parsed response body
+   * or rejecting with a WebApiError that carries `status` and `body`.
+   * @param {Object} requestData The request description (url, type, params,
+   * postData, contentType)
+   * @param {function(Object,Object)} callback An optional callback that
+   * receives 2 parameters: the error (null if none) and the response value.
+   * @return {Object} Null if a callback is provided, a `Promise` (with an
+   * additional `abort()` method) otherwise
+   */
+  _performRequest(requestData, callback) {
+    const type = requestData.type || 'GET';
+    const controller = new AbortController();
 
-  var _promiseProvider = function (promiseFunction, onAbort) {
-    var returnedPromise;
-    if (_promiseImplementation !== null) {
-      var deferred = _promiseImplementation.defer();
-      promiseFunction(
-        function (resolvedResult) {
-          deferred.resolve(resolvedResult);
-        },
-        function (rejectedResult) {
-          deferred.reject(rejectedResult);
-        }
-      );
-      returnedPromise = deferred.promise;
-    } else {
-      if (window.Promise) {
-        returnedPromise = new window.Promise(promiseFunction);
+    const perform = () => {
+      const headers = {};
+      if (this._accessToken) {
+        headers.Authorization = 'Bearer ' + this._accessToken;
       }
-    }
-
-    if (returnedPromise) {
-      return new WrapPromiseWithAbort(returnedPromise, onAbort);
-    } else {
-      return null;
-    }
-  };
-
-  var _extend = function () {
-    var args = Array.prototype.slice.call(arguments);
-    var target = args[0];
-    var objects = args.slice(1);
-    target = target || {};
-    objects.forEach(function (object) {
-      for (var j in object) {
-        if (Object.prototype.hasOwnProperty.call(object, j)) {
-          target[j] = object[j];
-        }
+      if (requestData.contentType) {
+        headers['Content-Type'] = requestData.contentType;
       }
-    });
-    return target;
-  };
-
-  var _buildUrl = function (url, parameters) {
-    var qs = '';
-    for (var key in parameters) {
-      if (Object.prototype.hasOwnProperty.call(parameters, key)) {
-        var value = parameters[key];
-        qs += encodeURIComponent(key) + '=' + encodeURIComponent(value) + '&';
+      let body = null;
+      if (type !== 'GET' && typeof requestData.postData !== 'undefined') {
+        body = requestData.contentType
+          ? requestData.postData
+          : JSON.stringify(requestData.postData);
       }
-    }
-    if (qs.length > 0) {
-      // chop off last '&'
-      qs = qs.substring(0, qs.length - 1);
-      url = url + '?' + qs;
-    }
-    return url;
-  };
-
-  var _performRequest = function (requestData, callback) {
-    var req = new XMLHttpRequest();
-
-    var promiseFunction = function (resolve, reject) {
-      function success(data) {
-        if (resolve) {
-          resolve(data);
-        }
-        if (callback) {
-          callback(null, data);
-        }
-      }
-
-      function failure() {
-        if (reject) {
-          reject(req);
-        }
-        if (callback) {
-          callback(req, null);
-        }
-      }
-
-      var type = requestData.type || 'GET';
-      req.open(type, _buildUrl(requestData.url, requestData.params));
-      if (_accessToken) {
-        req.setRequestHeader('Authorization', 'Bearer ' + _accessToken);
-      }
-
-      req.onreadystatechange = function () {
-        if (req.readyState === 4) {
-          var data = null;
+      return fetch(_buildUrl(requestData.url, requestData.params), {
+        method: type,
+        headers: headers,
+        body: body,
+        signal: controller.signal
+      }).then(async (response) => {
+        const text = await response.text();
+        let data = '';
+        if (text) {
           try {
-            data = req.responseText ? JSON.parse(req.responseText) : '';
-          } catch (e) {
-            console.error(e);
-          }
-
-          if (req.status >= 200 && req.status < 300) {
-            success(data);
-          } else {
-            failure();
+            data = JSON.parse(text);
+          } catch {
+            // Response is not JSON; return the raw text.
+            data = text;
           }
         }
-      };
-
-      if (type === 'GET') {
-        req.send(null);
-      } else {
-        var postData = null;
-        if (requestData.postData) {
-          if (requestData.contentType === 'image/jpeg') {
-            postData = requestData.postData;
-            req.setRequestHeader('Content-Type', requestData.contentType);
-          } else {
-            postData = JSON.stringify(requestData.postData);
-            req.setRequestHeader('Content-Type', 'application/json');
-          }
+        if (response.status >= 200 && response.status < 300) {
+          return data;
         }
-        req.send(postData);
-      }
+        throw new WebApiError(
+          response.status,
+          typeof data === 'object' ? data : null
+        );
+      });
     };
 
     if (callback) {
-      promiseFunction();
+      perform()
+        .then((data) => callback(null, data))
+        .catch((error) => callback(error, null));
       return null;
-    } else {
-      return _promiseProvider(promiseFunction, function () {
-        req.abort();
-      });
     }
-  };
+    const promise = perform();
+    promise.abort = () => controller.abort();
+    return promise;
+  }
 
-  var _checkParamsAndPerformRequest = function (
+  /**
+   * Processes the parameters and performs the request.
+   * @param {Object} requestData The request description
+   * @param {Object|function} options Options object or the callback
+   * @param {function} callback The callback, if not passed as `options`
+   * @param {boolean} optionsAlwaysExtendParams Whether options should always
+   * extend the URL params instead of the POST data
+   * @return {Object} Null if a callback is provided, a `Promise` otherwise
+   */
+  _checkParamsAndPerformRequest(
     requestData,
     options,
     callback,
     optionsAlwaysExtendParams
   ) {
-    var opt = {};
-    var cb = null;
+    let opt = {};
+    let cb = null;
 
     if (typeof options === 'object') {
       opt = options;
@@ -160,24 +147,14 @@ var SpotifyWebApi = (function () {
     }
 
     // options extend postData, if any. Otherwise they extend parameters sent in the url
-    var type = requestData.type || 'GET';
+    const type = requestData.type || 'GET';
     if (type !== 'GET' && requestData.postData && !optionsAlwaysExtendParams) {
       requestData.postData = _extend(requestData.postData, opt);
     } else {
       requestData.params = _extend(requestData.params, opt);
     }
-    return _performRequest(requestData, cb);
-  };
-
-  /**
-   * Creates an instance of the wrapper
-   * @constructor
-   */
-  var Constr = function () {};
-
-  Constr.prototype = {
-    constructor: SpotifyWebApi
-  };
+    return this._performRequest(requestData, cb);
+  }
 
   /**
    * Fetches a resource through a generic GET request.
@@ -186,12 +163,12 @@ var SpotifyWebApi = (function () {
    * @param {function(Object,Object)} callback An optional callback
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getGeneric = function (url, callback) {
-    var requestData = {
+  getGeneric(url, callback) {
+    let requestData = {
       url: url
     };
-    return _checkParamsAndPerformRequest(requestData, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, callback);
+  }
 
   /**
    * Fetches information about the current user.
@@ -203,12 +180,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getMe = function (options, callback) {
-    var requestData = {
-      url: _baseUri + '/me'
+  getMe(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches current user's saved tracks.
@@ -220,12 +197,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getMySavedTracks = function (options, callback) {
-    var requestData = {
-      url: _baseUri + '/me/tracks'
+  getMySavedTracks(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/tracks'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Adds a list of tracks to the current user's saved tracks.
@@ -237,18 +214,19 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The per-type save endpoint was removed for new apps in Spotify's February 2026 Web API update. Use saveItemsToMyLibrary instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.addToMySavedTracks = function (trackIds, options, callback) {
-    var requestData = {
-      url: _baseUri + '/me/tracks',
+  addToMySavedTracks(trackIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/tracks',
       type: 'PUT',
       postData: {
         ids: trackIds
       }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Remove a list of tracks from the current user's saved tracks.
@@ -260,22 +238,19 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The per-type remove endpoint was removed for new apps in Spotify's February 2026 Web API update. Use removeItemsFromMyLibrary instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.removeFromMySavedTracks = function (
-    trackIds,
-    options,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/me/tracks',
+  removeFromMySavedTracks(trackIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/tracks',
       type: 'DELETE',
       postData: {
         ids: trackIds
       }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Checks if the current user's saved tracks contains a certain list of tracks.
@@ -287,19 +262,16 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The per-type contains endpoint was removed for new apps in Spotify's February 2026 Web API update. Use containsMySavedItems instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.containsMySavedTracks = function (
-    trackIds,
-    options,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/me/tracks/contains',
+  containsMySavedTracks(trackIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/tracks/contains',
       params: { ids: trackIds.join(',') }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Get a list of the albums saved in the current Spotify user's "Your Music" library.
@@ -311,12 +283,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getMySavedAlbums = function (options, callback) {
-    var requestData = {
-      url: _baseUri + '/me/albums'
+  getMySavedAlbums(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/albums'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Save one or more albums to the current user's "Your Music" library.
@@ -328,16 +300,19 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The per-type save endpoint was removed for new apps in Spotify's February 2026 Web API update. Use saveItemsToMyLibrary instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.addToMySavedAlbums = function (albumIds, options, callback) {
-    var requestData = {
-      url: _baseUri + '/me/albums',
+  addToMySavedAlbums(albumIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/albums',
       type: 'PUT',
-      postData: albumIds
+      postData: {
+        ids: albumIds
+      }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Remove one or more albums from the current user's "Your Music" library.
@@ -349,20 +324,19 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The per-type remove endpoint was removed for new apps in Spotify's February 2026 Web API update. Use removeItemsFromMyLibrary instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.removeFromMySavedAlbums = function (
-    albumIds,
-    options,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/me/albums',
+  removeFromMySavedAlbums(albumIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/albums',
       type: 'DELETE',
-      postData: albumIds
+      postData: {
+        ids: albumIds
+      }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Check if one or more albums is already saved in the current Spotify user's "Your Music" library.
@@ -374,19 +348,16 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The per-type contains endpoint was removed for new apps in Spotify's February 2026 Web API update. Use containsMySavedItems instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.containsMySavedAlbums = function (
-    albumIds,
-    options,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/me/albums/contains',
+  containsMySavedAlbums(albumIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/albums/contains',
       params: { ids: albumIds.join(',') }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Get the current user’s top artists based on calculated affinity.
@@ -398,12 +369,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getMyTopArtists = function (options, callback) {
-    var requestData = {
-      url: _baseUri + '/me/top/artists'
+  getMyTopArtists(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/top/artists'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Get the current user’s top tracks based on calculated affinity.
@@ -415,12 +386,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getMyTopTracks = function (options, callback) {
-    var requestData = {
-      url: _baseUri + '/me/top/tracks'
+  getMyTopTracks(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/top/tracks'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Get tracks from the current user’s recently played tracks.
@@ -432,12 +403,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getMyRecentlyPlayedTracks = function (options, callback) {
-    var requestData = {
-      url: _baseUri + '/me/player/recently-played'
+  getMyRecentlyPlayedTracks(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/player/recently-played'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Adds the current user as a follower of one or more other Spotify users.
@@ -448,19 +419,20 @@ var SpotifyWebApi = (function () {
    * to find their user id (e.g. spotify:user:<here_is_the_user_id>)
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is an empty value if the request succeeded.
+   * @deprecated The follow endpoint was removed for new apps in Spotify's February 2026 Web API update. Use saveItemsToMyLibrary with user URIs instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.followUsers = function (userIds, callback) {
-    var requestData = {
-      url: _baseUri + '/me/following/',
+  followUsers(userIds, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/following/',
       type: 'PUT',
       params: {
         ids: userIds.join(','),
         type: 'user'
       }
     };
-    return _checkParamsAndPerformRequest(requestData, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, callback);
+  }
 
   /**
    * Adds the current user as a follower of one or more artists.
@@ -471,19 +443,20 @@ var SpotifyWebApi = (function () {
    * to find their artist id (e.g. spotify:artist:<here_is_the_artist_id>)
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is an empty value if the request succeeded.
+   * @deprecated The follow endpoint was removed for new apps in Spotify's February 2026 Web API update. Use saveItemsToMyLibrary with artist URIs instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.followArtists = function (artistIds, callback) {
-    var requestData = {
-      url: _baseUri + '/me/following/',
+  followArtists(artistIds, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/following/',
       type: 'PUT',
       params: {
         ids: artistIds.join(','),
         type: 'artist'
       }
     };
-    return _checkParamsAndPerformRequest(requestData, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, callback);
+  }
 
   /**
    * Add the current user as a follower of one playlist.
@@ -496,17 +469,18 @@ var SpotifyWebApi = (function () {
    * whether you want the playlist to be followed privately ({public: false})
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is an empty value if the request succeeded.
+   * @deprecated The follow endpoint was removed for new apps in Spotify's February 2026 Web API update. Use saveItemsToMyLibrary with playlist URIs instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.followPlaylist = function (playlistId, options, callback) {
-    var requestData = {
-      url: _baseUri + '/playlists/' + playlistId + '/followers',
+  followPlaylist(playlistId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/followers',
       type: 'PUT',
       postData: {}
     };
 
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Removes the current user as a follower of one or more other Spotify users.
@@ -517,19 +491,20 @@ var SpotifyWebApi = (function () {
    * to find their user id (e.g. spotify:user:<here_is_the_user_id>)
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is an empty value if the request succeeded.
+   * @deprecated The unfollow endpoint was removed for new apps in Spotify's February 2026 Web API update. Use removeItemsFromMyLibrary with user URIs instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.unfollowUsers = function (userIds, callback) {
-    var requestData = {
-      url: _baseUri + '/me/following/',
+  unfollowUsers(userIds, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/following/',
       type: 'DELETE',
       params: {
         ids: userIds.join(','),
         type: 'user'
       }
     };
-    return _checkParamsAndPerformRequest(requestData, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, callback);
+  }
 
   /**
    * Removes the current user as a follower of one or more artists.
@@ -540,19 +515,20 @@ var SpotifyWebApi = (function () {
    * to find their artist id (e.g. spotify:artist:<here_is_the_artist_id>)
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is an empty value if the request succeeded.
+   * @deprecated The unfollow endpoint was removed for new apps in Spotify's February 2026 Web API update. Use removeItemsFromMyLibrary with artist URIs instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.unfollowArtists = function (artistIds, callback) {
-    var requestData = {
-      url: _baseUri + '/me/following/',
+  unfollowArtists(artistIds, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/following/',
       type: 'DELETE',
       params: {
         ids: artistIds.join(','),
         type: 'artist'
       }
     };
-    return _checkParamsAndPerformRequest(requestData, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, callback);
+  }
 
   /**
    * Remove the current user as a follower of one playlist.
@@ -563,15 +539,16 @@ var SpotifyWebApi = (function () {
    * to find the playlist id (e.g. spotify:user:xxxx:playlist:<here_is_the_playlist_id>)
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is an empty value if the request succeeded.
+   * @deprecated The unfollow endpoint was removed for new apps in Spotify's February 2026 Web API update. Use removeItemsFromMyLibrary with playlist URIs instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.unfollowPlaylist = function (playlistId, callback) {
-    var requestData = {
-      url: _baseUri + '/playlists/' + playlistId + '/followers',
+  unfollowPlaylist(playlistId, callback) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/followers',
       type: 'DELETE'
     };
-    return _checkParamsAndPerformRequest(requestData, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, callback);
+  }
 
   /**
    * Checks to see if the current user is following one or more other Spotify users.
@@ -583,19 +560,20 @@ var SpotifyWebApi = (function () {
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is an array of boolean values that indicate
    * whether the user is following the users sent in the request.
+   * @deprecated The endpoint was removed for new apps in Spotify's February 2026 Web API update. Use containsMySavedItems with user URIs instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.isFollowingUsers = function (userIds, callback) {
-    var requestData = {
-      url: _baseUri + '/me/following/contains',
+  isFollowingUsers(userIds, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/following/contains',
       type: 'GET',
       params: {
         ids: userIds.join(','),
         type: 'user'
       }
     };
-    return _checkParamsAndPerformRequest(requestData, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, callback);
+  }
 
   /**
    * Checks to see if the current user is following one or more artists.
@@ -607,19 +585,20 @@ var SpotifyWebApi = (function () {
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is an array of boolean values that indicate
    * whether the user is following the artists sent in the request.
+   * @deprecated The endpoint was removed for new apps in Spotify's February 2026 Web API update. Use containsMySavedItems with artist URIs instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.isFollowingArtists = function (artistIds, callback) {
-    var requestData = {
-      url: _baseUri + '/me/following/contains',
+  isFollowingArtists(artistIds, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/following/contains',
       type: 'GET',
       params: {
         ids: artistIds.join(','),
         type: 'artist'
       }
     };
-    return _checkParamsAndPerformRequest(requestData, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, callback);
+  }
 
   /**
    * Check to see if one or more Spotify users are following a specified playlist.
@@ -633,22 +612,19 @@ var SpotifyWebApi = (function () {
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is an array of boolean values that indicate
    * whether the users are following the playlist sent in the request.
+   * @deprecated The endpoint was removed for new apps in Spotify's February 2026 Web API update. Use containsMySavedItems with playlist URIs instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.areFollowingPlaylist = function (
-    playlistId,
-    userIds,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/playlists/' + playlistId + '/followers/contains',
+  areFollowingPlaylist(playlistId, userIds, callback) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/followers/contains',
       type: 'GET',
       params: {
         ids: userIds.join(',')
       }
     };
-    return _checkParamsAndPerformRequest(requestData, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, callback);
+  }
 
   /**
    * Get the current user's followed artists.
@@ -662,16 +638,16 @@ var SpotifyWebApi = (function () {
    * @returns {Promise|undefined} A promise that if successful, resolves to an object containing a paging object which contains
    * artists objects. Not returned if a callback is given.
    */
-  Constr.prototype.getFollowedArtists = function (options, callback) {
-    var requestData = {
-      url: _baseUri + '/me/following',
+  getFollowedArtists(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/following',
       type: 'GET',
       params: {
         type: 'artist'
       }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches information about a specific user.
@@ -683,14 +659,15 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The endpoint was removed for new apps in Spotify's February 2026 Web API update. Use getMe instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getUser = function (userId, options, callback) {
-    var requestData = {
-      url: _baseUri + '/users/' + encodeURIComponent(userId)
+  getUser(userId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/users/' + encodeURIComponent(userId)
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches a list of the current user's playlists.
@@ -703,23 +680,25 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The /users/{user_id}/playlists route was removed for new apps in Spotify's February 2026 Web API update. Call without a userId to use the still-available /me/playlists endpoint. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getUserPlaylists = function (userId, options, callback) {
-    var requestData;
+  getUserPlaylists(userId, options, callback) {
+    let requestData;
     if (typeof userId === 'string') {
       requestData = {
-        url: _baseUri + '/users/' + encodeURIComponent(userId) + '/playlists'
+        url:
+          this._baseUri + '/users/' + encodeURIComponent(userId) + '/playlists'
       };
     } else {
       requestData = {
-        url: _baseUri + '/me/playlists'
+        url: this._baseUri + '/me/playlists'
       };
       callback = options;
       options = userId;
     }
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches a specific playlist.
@@ -733,12 +712,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getPlaylist = function (playlistId, options, callback) {
-    var requestData = {
-      url: _baseUri + '/playlists/' + playlistId
+  getPlaylist(playlistId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches the tracks from a specific playlist.
@@ -750,18 +729,15 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The /playlists/{id}/tracks route was removed for new apps in Spotify's February 2026 Web API update. Use getPlaylistItems instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getPlaylistTracks = function (
-    playlistId,
-    options,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/playlists/' + playlistId + '/tracks'
+  getPlaylistTracks(playlistId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/tracks'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Gets the current image associated with a specific playlist.
@@ -774,12 +750,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getPlaylistCoverImage = function (playlistId, callback) {
-    var requestData = {
-      url: _baseUri + '/playlists/' + playlistId + '/images'
+  getPlaylistCoverImage(playlistId, callback) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/images'
     };
-    return _checkParamsAndPerformRequest(requestData, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, callback);
+  }
 
   /**
    * Creates a playlist and stores it in the current user's library.
@@ -791,16 +767,18 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The /users/{user_id}/playlists route was removed for new apps in Spotify's February 2026 Web API update. Call without a userId to use the still-available /me/playlists endpoint. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.createPlaylist = function (userId, options, callback) {
-    var requestData = {
-      url: _baseUri + '/users/' + encodeURIComponent(userId) + '/playlists',
+  createPlaylist(userId, options, callback) {
+    let requestData = {
+      url:
+        this._baseUri + '/users/' + encodeURIComponent(userId) + '/playlists',
       type: 'POST',
       postData: options
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Change a playlist's name and public/private state
@@ -814,18 +792,14 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.changePlaylistDetails = function (
-    playlistId,
-    data,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/playlists/' + playlistId,
+  changePlaylistDetails(playlistId, data, callback) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId,
       type: 'PUT',
       postData: data
     };
-    return _checkParamsAndPerformRequest(requestData, data, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, data, callback);
+  }
 
   /**
    * Add tracks to a playlist.
@@ -838,23 +812,24 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The /playlists/{id}/tracks route was removed for new apps in Spotify's February 2026 Web API update. Use addItemsToPlaylist instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.addTracksToPlaylist = function (
-    playlistId,
-    uris,
-    options,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/playlists/' + playlistId + '/tracks',
+  addTracksToPlaylist(playlistId, uris, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/tracks',
       type: 'POST',
       postData: {
         uris: uris
       }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback, true);
-  };
+    return this._checkParamsAndPerformRequest(
+      requestData,
+      options,
+      callback,
+      true
+    );
+  }
 
   /**
    * Replace the tracks of a playlist
@@ -866,20 +841,17 @@ var SpotifyWebApi = (function () {
    * @param {Array<string>} uris An array of Spotify URIs for the tracks
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The /playlists/{id}/tracks route was removed for new apps in Spotify's February 2026 Web API update. Use replaceItemsInPlaylist instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.replaceTracksInPlaylist = function (
-    playlistId,
-    uris,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/playlists/' + playlistId + '/tracks',
+  replaceTracksInPlaylist(playlistId, uris, callback) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/tracks',
       type: 'PUT',
       postData: { uris: uris }
     };
-    return _checkParamsAndPerformRequest(requestData, {}, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, {}, callback);
+  }
 
   /**
    * Reorder tracks in a playlist
@@ -894,25 +866,26 @@ var SpotifyWebApi = (function () {
    * @param {Object} options An object with optional parameters (range_length, snapshot_id)
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The /playlists/{id}/tracks route was removed for new apps in Spotify's February 2026 Web API update. Use reorderItemsInPlaylist instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.reorderTracksInPlaylist = function (
+  reorderTracksInPlaylist(
     playlistId,
     rangeStart,
     insertBefore,
     options,
     callback
   ) {
-    var requestData = {
-      url: _baseUri + '/playlists/' + playlistId + '/tracks',
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/tracks',
       type: 'PUT',
       postData: {
         range_start: rangeStart,
         insert_before: insertBefore
       }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Remove tracks from a playlist
@@ -926,14 +899,11 @@ var SpotifyWebApi = (function () {
    * string) and `positions` (which is an array of integers).
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The /playlists/{id}/tracks route was removed for new apps in Spotify's February 2026 Web API update. Use removeItemsFromPlaylist instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.removeTracksFromPlaylist = function (
-    playlistId,
-    uris,
-    callback
-  ) {
-    var dataToBeSent = uris.map(function (uri) {
+  removeTracksFromPlaylist(playlistId, uris, callback) {
+    let dataToBeSent = uris.map(function (uri) {
       if (typeof uri === 'string') {
         return { uri: uri };
       } else {
@@ -941,13 +911,13 @@ var SpotifyWebApi = (function () {
       }
     });
 
-    var requestData = {
-      url: _baseUri + '/playlists/' + playlistId + '/tracks',
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/tracks',
       type: 'DELETE',
       postData: { tracks: dataToBeSent }
     };
-    return _checkParamsAndPerformRequest(requestData, {}, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, {}, callback);
+  }
 
   /**
    * Remove tracks from a playlist, specifying a snapshot id.
@@ -962,31 +932,32 @@ var SpotifyWebApi = (function () {
    * @param {string} snapshotId The playlist's snapshot ID against which you want to make the changes
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The /playlists/{id}/tracks route was removed for new apps in Spotify's February 2026 Web API update. Use removeItemsFromPlaylistWithSnapshotId instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.removeTracksFromPlaylistWithSnapshotId = function (
+  removeTracksFromPlaylistWithSnapshotId(
     playlistId,
     uris,
     snapshotId,
     callback
   ) {
-    var dataToBeSent = uris.map(function (uri) {
+    let dataToBeSent = uris.map(function (uri) {
       if (typeof uri === 'string') {
         return { uri: uri };
       } else {
         return uri;
       }
     });
-    var requestData = {
-      url: _baseUri + '/playlists/' + playlistId + '/tracks',
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/tracks',
       type: 'DELETE',
       postData: {
         tracks: dataToBeSent,
         snapshot_id: snapshotId
       }
     };
-    return _checkParamsAndPerformRequest(requestData, {}, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, {}, callback);
+  }
 
   /**
    * Remove tracks from a playlist, specifying the positions of the tracks to be removed.
@@ -1000,24 +971,25 @@ var SpotifyWebApi = (function () {
    * @param {string} snapshotId The playlist's snapshot ID against which you want to make the changes
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The /playlists/{id}/tracks route was removed for new apps in Spotify's February 2026 Web API update. Use removeItemsFromPlaylistWithSnapshotId instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.removeTracksFromPlaylistInPositions = function (
+  removeTracksFromPlaylistInPositions(
     playlistId,
     positions,
     snapshotId,
     callback
   ) {
-    var requestData = {
-      url: _baseUri + '/playlists/' + playlistId + '/tracks',
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/tracks',
       type: 'DELETE',
       postData: {
         positions: positions,
         snapshot_id: snapshotId
       }
     };
-    return _checkParamsAndPerformRequest(requestData, {}, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, {}, callback);
+  }
 
   /**
    * Upload a custom playlist cover image.
@@ -1031,19 +1003,15 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.uploadCustomPlaylistCoverImage = function (
-    playlistId,
-    imageData,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/playlists/' + playlistId + '/images',
+  uploadCustomPlaylistCoverImage(playlistId, imageData, callback) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/images',
       type: 'PUT',
       postData: imageData.replace(/^data:image\/jpeg;base64,/, ''),
       contentType: 'image/jpeg'
     };
-    return _checkParamsAndPerformRequest(requestData, {}, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, {}, callback);
+  }
 
   /**
    * Fetches an album from the Spotify catalog.
@@ -1057,12 +1025,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getAlbum = function (albumId, options, callback) {
-    var requestData = {
-      url: _baseUri + '/albums/' + albumId
+  getAlbum(albumId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/albums/' + albumId
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches the tracks of an album from the Spotify catalog.
@@ -1076,12 +1044,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getAlbumTracks = function (albumId, options, callback) {
-    var requestData = {
-      url: _baseUri + '/albums/' + albumId + '/tracks'
+  getAlbumTracks(albumId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/albums/' + albumId + '/tracks'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches multiple albums from the Spotify catalog.
@@ -1093,15 +1061,16 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The batch endpoint was removed for new apps in Spotify's February 2026 Web API update; fetch albums one by one with getAlbum. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getAlbums = function (albumIds, options, callback) {
-    var requestData = {
-      url: _baseUri + '/albums/',
+  getAlbums(albumIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/albums/',
       params: { ids: albumIds.join(',') }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches a track from the Spotify catalog.
@@ -1115,11 +1084,11 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getTrack = function (trackId, options, callback) {
-    var requestData = {};
-    requestData.url = _baseUri + '/tracks/' + trackId;
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+  getTrack(trackId, options, callback) {
+    let requestData = {};
+    requestData.url = this._baseUri + '/tracks/' + trackId;
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches multiple tracks from the Spotify catalog.
@@ -1131,15 +1100,16 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The batch endpoint was removed for new apps in Spotify's February 2026 Web API update; fetch tracks one by one with getTrack. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getTracks = function (trackIds, options, callback) {
-    var requestData = {
-      url: _baseUri + '/tracks/',
+  getTracks(trackIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/tracks/',
       params: { ids: trackIds.join(',') }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches an artist from the Spotify catalog.
@@ -1153,12 +1123,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getArtist = function (artistId, options, callback) {
-    var requestData = {
-      url: _baseUri + '/artists/' + artistId
+  getArtist(artistId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/artists/' + artistId
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches multiple artists from the Spotify catalog.
@@ -1170,15 +1140,16 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The batch endpoint was removed for new apps in Spotify's February 2026 Web API update; fetch artists one by one with getArtist. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getArtists = function (artistIds, options, callback) {
-    var requestData = {
-      url: _baseUri + '/artists/',
+  getArtists(artistIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/artists/',
       params: { ids: artistIds.join(',') }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches the albums of an artist from the Spotify catalog.
@@ -1192,12 +1163,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getArtistAlbums = function (artistId, options, callback) {
-    var requestData = {
-      url: _baseUri + '/artists/' + artistId + '/albums'
+  getArtistAlbums(artistId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/artists/' + artistId + '/albums'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches a list of top tracks of an artist from the Spotify catalog, for a specific country.
@@ -1210,20 +1181,16 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The endpoint was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getArtistTopTracks = function (
-    artistId,
-    countryId,
-    options,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/artists/' + artistId + '/top-tracks',
+  getArtistTopTracks(artistId, countryId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/artists/' + artistId + '/top-tracks',
       params: { country: countryId }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches a list of artists related with a given one from the Spotify catalog.
@@ -1235,18 +1202,15 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated Access to this endpoint is restricted to apps with extended quota since Spotify's November 2024 platform changes. See https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getArtistRelatedArtists = function (
-    artistId,
-    options,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/artists/' + artistId + '/related-artists'
+  getArtistRelatedArtists(artistId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/artists/' + artistId + '/related-artists'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches a list of Spotify featured playlists (shown, for example, on a Spotify player's "Browse" tab).
@@ -1256,14 +1220,15 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The endpoint was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getFeaturedPlaylists = function (options, callback) {
-    var requestData = {
-      url: _baseUri + '/browse/featured-playlists'
+  getFeaturedPlaylists(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/browse/featured-playlists'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches a list of new album releases featured in Spotify (shown, for example, on a Spotify player's "Browse" tab).
@@ -1273,14 +1238,15 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The endpoint was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getNewReleases = function (options, callback) {
-    var requestData = {
-      url: _baseUri + '/browse/new-releases'
+  getNewReleases(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/browse/new-releases'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Get a list of categories used to tag items in Spotify (on, for example, the Spotify player's "Browse" tab).
@@ -1290,14 +1256,15 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The endpoint was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getCategories = function (options, callback) {
-    var requestData = {
-      url: _baseUri + '/browse/categories'
+  getCategories(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/browse/categories'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Get a single category used to tag items in Spotify (on, for example, the Spotify player's "Browse" tab).
@@ -1308,14 +1275,15 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The endpoint was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getCategory = function (categoryId, options, callback) {
-    var requestData = {
-      url: _baseUri + '/browse/categories/' + categoryId
+  getCategory(categoryId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/browse/categories/' + categoryId
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Get a list of Spotify playlists tagged with a particular category.
@@ -1326,18 +1294,15 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The endpoint was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getCategoryPlaylists = function (
-    categoryId,
-    options,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/browse/categories/' + categoryId + '/playlists'
+  getCategoryPlaylists(categoryId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/browse/categories/' + categoryId + '/playlists'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Get Spotify catalog information about artists, albums, tracks or playlists that match a keyword string.
@@ -1352,16 +1317,16 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.search = function (query, types, options, callback) {
-    var requestData = {
-      url: _baseUri + '/search/',
+  search(query, types, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/search/',
       params: {
         q: query,
         type: types.join(',')
       }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches albums from the Spotify catalog according to a query.
@@ -1374,9 +1339,9 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.searchAlbums = function (query, options, callback) {
+  searchAlbums(query, options, callback) {
     return this.search(query, ['album'], options, callback);
-  };
+  }
 
   /**
    * Fetches artists from the Spotify catalog according to a query.
@@ -1389,9 +1354,9 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.searchArtists = function (query, options, callback) {
+  searchArtists(query, options, callback) {
     return this.search(query, ['artist'], options, callback);
-  };
+  }
 
   /**
    * Fetches tracks from the Spotify catalog according to a query.
@@ -1404,9 +1369,9 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.searchTracks = function (query, options, callback) {
+  searchTracks(query, options, callback) {
     return this.search(query, ['track'], options, callback);
-  };
+  }
 
   /**
    * Fetches playlists from the Spotify catalog according to a query.
@@ -1419,9 +1384,9 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.searchPlaylists = function (query, options, callback) {
+  searchPlaylists(query, options, callback) {
     return this.search(query, ['playlist'], options, callback);
-  };
+  }
 
   /**
    * Fetches shows from the Spotify catalog according to a query.
@@ -1434,9 +1399,9 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.searchShows = function (query, options, callback) {
+  searchShows(query, options, callback) {
     return this.search(query, ['show'], options, callback);
-  };
+  }
 
   /**
    * Fetches episodes from the Spotify catalog according to a query.
@@ -1449,9 +1414,9 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.searchEpisodes = function (query, options, callback) {
+  searchEpisodes(query, options, callback) {
     return this.search(query, ['episode'], options, callback);
-  };
+  }
 
   /**
    * Get audio features for a single track identified by its unique Spotify ID.
@@ -1462,13 +1427,14 @@ var SpotifyWebApi = (function () {
    * to find the track id (e.g. spotify:track:<here_is_the_track_id>)
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated Access to this endpoint is restricted to apps with extended quota since Spotify's November 2024 platform changes. See https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getAudioFeaturesForTrack = function (trackId, callback) {
-    var requestData = {};
-    requestData.url = _baseUri + '/audio-features/' + trackId;
-    return _checkParamsAndPerformRequest(requestData, {}, callback);
-  };
+  getAudioFeaturesForTrack(trackId, callback) {
+    let requestData = {};
+    requestData.url = this._baseUri + '/audio-features/' + trackId;
+    return this._checkParamsAndPerformRequest(requestData, {}, callback);
+  }
 
   /**
    * Get audio features for multiple tracks based on their Spotify IDs.
@@ -1479,15 +1445,16 @@ var SpotifyWebApi = (function () {
    * to find their track id (e.g. spotify:track:<here_is_the_track_id>)
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated Access to this endpoint is restricted to apps with extended quota since Spotify's November 2024 platform changes. See https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getAudioFeaturesForTracks = function (trackIds, callback) {
-    var requestData = {
-      url: _baseUri + '/audio-features',
+  getAudioFeaturesForTracks(trackIds, callback) {
+    let requestData = {
+      url: this._baseUri + '/audio-features',
       params: { ids: trackIds }
     };
-    return _checkParamsAndPerformRequest(requestData, {}, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, {}, callback);
+  }
 
   /**
    * Get audio analysis for a single track identified by its unique Spotify ID.
@@ -1498,13 +1465,14 @@ var SpotifyWebApi = (function () {
    * to find the track id (e.g. spotify:track:<here_is_the_track_id>)
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated Access to this endpoint is restricted to apps with extended quota since Spotify's November 2024 platform changes. See https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getAudioAnalysisForTrack = function (trackId, callback) {
-    var requestData = {};
-    requestData.url = _baseUri + '/audio-analysis/' + trackId;
-    return _checkParamsAndPerformRequest(requestData, {}, callback);
-  };
+  getAudioAnalysisForTrack(trackId, callback) {
+    let requestData = {};
+    requestData.url = this._baseUri + '/audio-analysis/' + trackId;
+    return this._checkParamsAndPerformRequest(requestData, {}, callback);
+  }
 
   /**
    * Create a playlist-style listening experience based on seed artists, tracks and genres.
@@ -1514,14 +1482,15 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated Access to this endpoint is restricted to apps with extended quota since Spotify's November 2024 platform changes. See https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getRecommendations = function (options, callback) {
-    var requestData = {
-      url: _baseUri + '/recommendations'
+  getRecommendations(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/recommendations'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Retrieve a list of available genres seed parameter values for recommendations.
@@ -1530,14 +1499,15 @@ var SpotifyWebApi = (function () {
    *
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated Access to this endpoint is restricted to apps with extended quota since Spotify's November 2024 platform changes. See https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getAvailableGenreSeeds = function (callback) {
-    var requestData = {
-      url: _baseUri + '/recommendations/available-genre-seeds'
+  getAvailableGenreSeeds(callback) {
+    let requestData = {
+      url: this._baseUri + '/recommendations/available-genre-seeds'
     };
-    return _checkParamsAndPerformRequest(requestData, {}, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, {}, callback);
+  }
 
   /**
    * Get information about a user’s available devices.
@@ -1548,12 +1518,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getMyDevices = function (callback) {
-    var requestData = {
-      url: _baseUri + '/me/player/devices'
+  getMyDevices(callback) {
+    let requestData = {
+      url: this._baseUri + '/me/player/devices'
     };
-    return _checkParamsAndPerformRequest(requestData, {}, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, {}, callback);
+  }
 
   /**
    * Get information about the user’s current playback state, including track, track progress, and active device.
@@ -1565,12 +1535,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getMyCurrentPlaybackState = function (options, callback) {
-    var requestData = {
-      url: _baseUri + '/me/player'
+  getMyCurrentPlaybackState(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/player'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Get the object currently being played on the user’s Spotify account.
@@ -1582,12 +1552,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getMyCurrentPlayingTrack = function (options, callback) {
-    var requestData = {
-      url: _baseUri + '/me/player/currently-playing'
+  getMyCurrentPlayingTrack(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/player/currently-playing'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Transfer playback to a new device and determine if it should start playing.
@@ -1600,20 +1570,16 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.transferMyPlayback = function (
-    deviceIds,
-    options,
-    callback
-  ) {
-    var postData = options || {};
+  transferMyPlayback(deviceIds, options, callback) {
+    let postData = options || {};
     postData.device_ids = deviceIds;
-    var requestData = {
+    let requestData = {
       type: 'PUT',
-      url: _baseUri + '/me/player',
+      url: this._baseUri + '/me/player',
       postData: postData
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Play a track on the user's active device
@@ -1625,27 +1591,31 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.play = function (options, callback) {
+  play(options, callback) {
     options = options || {};
-    var params =
+    let params =
       'device_id' in options ? { device_id: options.device_id } : null;
-    var postData = {};
+    let postData = {};
     ['context_uri', 'uris', 'offset', 'position_ms'].forEach(function (field) {
       if (field in options) {
         postData[field] = options[field];
       }
     });
-    var requestData = {
+    let requestData = {
       type: 'PUT',
-      url: _baseUri + '/me/player/play',
+      url: this._baseUri + '/me/player/play',
       params: params,
       postData: postData
     };
 
     // need to clear options so it doesn't add all of them to the query params
-    var newOptions = typeof options === 'function' ? options : {};
-    return _checkParamsAndPerformRequest(requestData, newOptions, callback);
-  };
+    let newOptions = typeof options === 'function' ? options : {};
+    return this._checkParamsAndPerformRequest(
+      requestData,
+      newOptions,
+      callback
+    );
+  }
 
   /**
    * Add an item to the end of the user’s current playback queue.
@@ -1657,19 +1627,19 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.queue = function (uri, options, callback) {
+  queue(uri, options, callback) {
     options = options || {};
-    var params =
+    let params =
       'device_id' in options
         ? { uri: uri, device_id: options.device_id }
         : { uri: uri };
-    var requestData = {
+    let requestData = {
       type: 'POST',
-      url: _baseUri + '/me/player/queue',
+      url: this._baseUri + '/me/player/queue',
       params: params
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Pause playback on the user’s account.
@@ -1681,17 +1651,17 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.pause = function (options, callback) {
+  pause(options, callback) {
     options = options || {};
-    var params =
+    let params =
       'device_id' in options ? { device_id: options.device_id } : null;
-    var requestData = {
+    let requestData = {
       type: 'PUT',
-      url: _baseUri + '/me/player/pause',
+      url: this._baseUri + '/me/player/pause',
       params: params
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Skips to next track in the user’s queue.
@@ -1703,17 +1673,17 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.skipToNext = function (options, callback) {
+  skipToNext(options, callback) {
     options = options || {};
-    var params =
+    let params =
       'device_id' in options ? { device_id: options.device_id } : null;
-    var requestData = {
+    let requestData = {
       type: 'POST',
-      url: _baseUri + '/me/player/next',
+      url: this._baseUri + '/me/player/next',
       params: params
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Skips to previous track in the user’s queue.
@@ -1727,17 +1697,17 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.skipToPrevious = function (options, callback) {
+  skipToPrevious(options, callback) {
     options = options || {};
-    var params =
+    let params =
       'device_id' in options ? { device_id: options.device_id } : null;
-    var requestData = {
+    let requestData = {
       type: 'POST',
-      url: _baseUri + '/me/player/previous',
+      url: this._baseUri + '/me/player/previous',
       params: params
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Seeks to the given position in the user’s currently playing track.
@@ -1750,21 +1720,21 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.seek = function (position_ms, options, callback) {
+  seek(position_ms, options, callback) {
     options = options || {};
-    var params = {
+    let params = {
       position_ms: position_ms
     };
     if ('device_id' in options) {
       params.device_id = options.device_id;
     }
-    var requestData = {
+    let requestData = {
       type: 'PUT',
-      url: _baseUri + '/me/player/seek',
+      url: this._baseUri + '/me/player/seek',
       params: params
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Set the repeat mode for the user’s playback. Options are repeat-track, repeat-context, and off.
@@ -1777,21 +1747,21 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.setRepeat = function (state, options, callback) {
+  setRepeat(state, options, callback) {
     options = options || {};
-    var params = {
+    let params = {
       state: state
     };
     if ('device_id' in options) {
       params.device_id = options.device_id;
     }
-    var requestData = {
+    let requestData = {
       type: 'PUT',
-      url: _baseUri + '/me/player/repeat',
+      url: this._baseUri + '/me/player/repeat',
       params: params
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Set the volume for the user’s current playback device.
@@ -1804,21 +1774,21 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.setVolume = function (volume_percent, options, callback) {
+  setVolume(volume_percent, options, callback) {
     options = options || {};
-    var params = {
+    let params = {
       volume_percent: volume_percent
     };
     if ('device_id' in options) {
       params.device_id = options.device_id;
     }
-    var requestData = {
+    let requestData = {
       type: 'PUT',
-      url: _baseUri + '/me/player/volume',
+      url: this._baseUri + '/me/player/volume',
       params: params
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Toggle shuffle on or off for user’s playback.
@@ -1831,21 +1801,21 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.setShuffle = function (state, options, callback) {
+  setShuffle(state, options, callback) {
     options = options || {};
-    var params = {
+    let params = {
       state: state
     };
     if ('device_id' in options) {
       params.device_id = options.device_id;
     }
-    var requestData = {
+    let requestData = {
       type: 'PUT',
-      url: _baseUri + '/me/player/shuffle',
+      url: this._baseUri + '/me/player/shuffle',
       params: params
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches a show from the Spotify catalog.
@@ -1859,11 +1829,11 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getShow = function (showId, options, callback) {
-    var requestData = {};
-    requestData.url = _baseUri + '/shows/' + showId;
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+  getShow(showId, options, callback) {
+    let requestData = {};
+    requestData.url = this._baseUri + '/shows/' + showId;
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches multiple shows from the Spotify catalog.
@@ -1875,15 +1845,16 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The batch endpoint was removed for new apps in Spotify's February 2026 Web API update; fetch shows one by one with getShow. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getShows = function (showIds, options, callback) {
-    var requestData = {
-      url: _baseUri + '/shows/',
+  getShows(showIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/shows/',
       params: { ids: showIds.join(',') }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches current user's saved shows.
@@ -1895,12 +1866,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getMySavedShows = function (options, callback) {
-    var requestData = {
-      url: _baseUri + '/me/shows'
+  getMySavedShows(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/shows'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Adds a list of shows to the current user's saved shows.
@@ -1912,16 +1883,19 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The per-type save endpoint was removed for new apps in Spotify's February 2026 Web API update. Use saveItemsToMyLibrary instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.addToMySavedShows = function (showIds, options, callback) {
-    var requestData = {
-      url: _baseUri + '/me/shows',
+  addToMySavedShows(showIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/shows',
       type: 'PUT',
-      postData: showIds
+      postData: {
+        ids: showIds
+      }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Remove a list of shows from the current user's saved shows.
@@ -1933,20 +1907,19 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The per-type remove endpoint was removed for new apps in Spotify's February 2026 Web API update. Use removeItemsFromMyLibrary instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.removeFromMySavedShows = function (
-    showIds,
-    options,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/me/shows',
+  removeFromMySavedShows(showIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/shows',
       type: 'DELETE',
-      postData: showIds
+      postData: {
+        ids: showIds
+      }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Checks if the current user's saved shows contains a certain list of shows.
@@ -1958,19 +1931,16 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The per-type contains endpoint was removed for new apps in Spotify's February 2026 Web API update. Use containsMySavedItems instead. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.containsMySavedShows = function (
-    showIds,
-    options,
-    callback
-  ) {
-    var requestData = {
-      url: _baseUri + '/me/shows/contains',
+  containsMySavedShows(showIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/shows/contains',
       params: { ids: showIds.join(',') }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches the episodes of a show from the Spotify catalog.
@@ -1984,12 +1954,12 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getShowEpisodes = function (showId, options, callback) {
-    var requestData = {
-      url: _baseUri + '/shows/' + showId + '/episodes'
+  getShowEpisodes(showId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/shows/' + showId + '/episodes'
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches an episode from the Spotify catalog.
@@ -2003,11 +1973,11 @@ var SpotifyWebApi = (function () {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getEpisode = function (episodeId, options, callback) {
-    var requestData = {};
-    requestData.url = _baseUri + '/episodes/' + episodeId;
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+  getEpisode(episodeId, options, callback) {
+    let requestData = {};
+    requestData.url = this._baseUri + '/episodes/' + episodeId;
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
 
   /**
    * Fetches multiple episodes from the Spotify catalog.
@@ -2019,24 +1989,410 @@ var SpotifyWebApi = (function () {
    * @param {Object} options A JSON object with options that can be passed
    * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
    * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The batch endpoint was removed for new apps in Spotify's February 2026 Web API update; fetch episodes one by one with getEpisode. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
-  Constr.prototype.getEpisodes = function (episodeIds, options, callback) {
-    var requestData = {
-      url: _baseUri + '/episodes/',
+  getEpisodes(episodeIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/episodes/',
       params: { ids: episodeIds.join(',') }
     };
-    return _checkParamsAndPerformRequest(requestData, options, callback);
-  };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
+
+  /**
+   * Fetches multiple audiobooks from the Spotify catalog.
+   * See [Get Several Audiobooks](https://developer.spotify.com/documentation/web-api/reference/get-multiple-audiobooks/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {Array<string>} audiobookIds The ids of the audiobooks. If you know their Spotify URI it is easy
+   * to find their audiobook id (e.g. spotify:audiobook:<here_is_the_audiobook_id>)
+   * @param {Object} options A JSON object with options that can be passed
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The batch endpoint was removed for new apps in Spotify's February 2026 Web API update; fetch audiobooks one by one with getAudiobook. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  getAudiobooks(audiobookIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/audiobooks/',
+      params: { ids: audiobookIds.join(',') }
+    };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
+
+  /**
+   * Fetches an audiobook from the Spotify catalog.
+   * See [Get an Audiobook](https://developer.spotify.com/documentation/web-api/reference/get-an-audiobook/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {string} audiobookId The id of the audiobook. If you know its Spotify URI it is easy
+   * to find the audiobook id (e.g. spotify:audiobook:<here_is_the_audiobook_id>)
+   * @param {Object} options A JSON object with options that can be passed
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  getAudiobook(audiobookId, options, callback) {
+    let requestData = {};
+    requestData.url = this._baseUri + '/audiobooks/' + audiobookId;
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
+
+  /**
+   * Fetches the chapters of an audiobook from the Spotify catalog.
+   * See [Get Audiobook Chapters](https://developer.spotify.com/documentation/web-api/reference/get-audiobook-chapters/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {string} audiobookId The id of the audiobook.
+   * @param {Object} options A JSON object with options that can be passed
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  getAudiobookChapters(audiobookId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/audiobooks/' + audiobookId + '/chapters'
+    };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
+
+  /**
+   * Fetches a chapter from the Spotify catalog.
+   * See [Get a Chapter](https://developer.spotify.com/documentation/web-api/reference/get-a-chapter/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {string} chapterId The id of the chapter. If you know its Spotify URI it is easy
+   * to find the chapter id (e.g. spotify:chapter:<here_is_the_chapter_id>)
+   * @param {Object} options A JSON object with options that can be passed
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  getChapter(chapterId, options, callback) {
+    let requestData = {};
+    requestData.url = this._baseUri + '/chapters/' + chapterId;
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
+
+  /**
+   * Fetches multiple chapters from the Spotify catalog.
+   * See [Get Several Chapters](https://developer.spotify.com/documentation/web-api/reference/get-multiple-chapters/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {Array<string>} chapterIds The ids of the chapters. If you know their Spotify URI it is easy
+   * to find the chapter id (e.g. spotify:chapter:<here_is_the_chapter_id>)
+   * @param {Object} options A JSON object with options that can be passed
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @deprecated The batch endpoint was removed for new apps in Spotify's February 2026 Web API update; fetch chapters one by one with getChapter. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  getChapters(chapterIds, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/chapters/',
+      params: { ids: chapterIds.join(',') }
+    };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
+
+  /**
+   * Fetches current user's saved audiobooks.
+   * See [Get User's Saved Audiobooks](https://developer.spotify.com/documentation/web-api/reference/get-users-saved-audiobooks/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {Object} options A JSON object with options that can be passed
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  getMySavedAudiobooks(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/audiobooks'
+    };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
+
+  /**
+   * Fetches current user's saved episodes.
+   * See [Get User's Saved Episodes](https://developer.spotify.com/documentation/web-api/reference/get-users-saved-episodes/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {Object} options A JSON object with options that can be passed
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  getMySavedEpisodes(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/episodes'
+    };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
+
+  /**
+   * Saves a list of items (tracks, albums, episodes, shows, audiobooks,
+   * artists, users, playlists) to the current user's library.
+   * See [Save Items to Library](https://developer.spotify.com/documentation/web-api/reference/save-library-items/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {Array<string>} uris The Spotify URIs of the items to save, e.g.
+   * `['spotify:track:4iV5W9uYEdYUVa79Axb7Rh']`. Maximum: 40 URIs.
+   * @param {Object} options A JSON object with options that can be passed
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  saveItemsToMyLibrary(uris, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/library',
+      type: 'PUT',
+      params: { uris: uris.join(',') }
+    };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
+
+  /**
+   * Removes a list of items (tracks, albums, episodes, shows, audiobooks,
+   * artists, users, playlists) from the current user's library.
+   * See [Remove Items from Library](https://developer.spotify.com/documentation/web-api/reference/remove-library-items/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {Array<string>} uris The Spotify URIs of the items to remove, e.g.
+   * `['spotify:track:4iV5W9uYEdYUVa79Axb7Rh']`. Maximum: 40 URIs.
+   * @param {Object} options A JSON object with options that can be passed
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  removeItemsFromMyLibrary(uris, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/library',
+      type: 'DELETE',
+      params: { uris: uris.join(',') }
+    };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
+
+  /**
+   * Checks whether one or more items are saved in the current user's library.
+   * See [Check User's Saved Items](https://developer.spotify.com/documentation/web-api/reference/check-library-contains/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {Array<string>} uris The Spotify URIs of the items to check, e.g.
+   * `['spotify:track:4iV5W9uYEdYUVa79Axb7Rh']`. Maximum: 40 URIs.
+   * @param {Object} options A JSON object with options that can be passed
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  containsMySavedItems(uris, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/library/contains',
+      params: { uris: uris.join(',') }
+    };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
+
+  /**
+   * Gets the items (tracks and episodes) of a playlist.
+   * See [Get Playlist Items](https://developer.spotify.com/documentation/web-api/reference/get-playlists-items/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {string} playlistId The id of the playlist. If you know the Spotify URI it is easy
+   * to find the playlist id (e.g. spotify:user:xxxx:playlist:<here_is_the_playlist_id>)
+   * @param {Object} options A JSON object with options that can be passed
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  getPlaylistItems(playlistId, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/items'
+    };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
+
+  /**
+   * Adds items (tracks and/or episodes) to a playlist.
+   * See [Add Items to Playlist](https://developer.spotify.com/documentation/web-api/reference/add-items-to-playlist/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {string} playlistId The id of the playlist. If you know the Spotify URI it is easy
+   * to find the playlist id (e.g. spotify:user:xxxx:playlist:<here_is_the_playlist_id>)
+   * @param {Array<string>} uris An array of Spotify URIs of the tracks or episodes to add
+   * @param {Object} options A JSON object with optional parameters (`position`, `fields`)
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  addItemsToPlaylist(playlistId, uris, options, callback) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/items',
+      type: 'POST',
+      postData: {
+        uris: uris
+      }
+    };
+    return this._checkParamsAndPerformRequest(
+      requestData,
+      options,
+      callback,
+      true
+    );
+  }
+
+  /**
+   * Replaces all the items of a playlist.
+   * See [Reorder or Replace Playlist Items](https://developer.spotify.com/documentation/web-api/reference/reorder-or-replace-playlists-items/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {string} playlistId The id of the playlist. If you know the Spotify URI it is easy
+   * to find the playlist id (e.g. spotify:user:xxxx:playlist:<here_is_the_playlist_id>)
+   * @param {Array<string>} uris An array of Spotify URIs of the tracks or episodes that should replace the existing items
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  replaceItemsInPlaylist(playlistId, uris, callback) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/items',
+      type: 'PUT',
+      postData: { uris: uris }
+    };
+    return this._checkParamsAndPerformRequest(requestData, {}, callback);
+  }
+
+  /**
+   * Reorders items in a playlist.
+   * See [Reorder or Replace Playlist Items](https://developer.spotify.com/documentation/web-api/reference/reorder-or-replace-playlists-items/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {string} playlistId The id of the playlist. If you know the Spotify URI it is easy
+   * to find the playlist id (e.g. spotify:user:xxxx:playlist:<here_is_the_playlist_id>)
+   * @param {number} rangeStart The position of the first item to be reordered.
+   * @param {number} insertBefore The position where the items should be inserted. To reorder the items to
+   * the end of the playlist, simply set insert_before to the position after the last item.
+   * @param {Object} options An object with optional parameters (range_length, snapshot_id)
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  reorderItemsInPlaylist(
+    playlistId,
+    rangeStart,
+    insertBefore,
+    options,
+    callback
+  ) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/items',
+      type: 'PUT',
+      postData: {
+        range_start: rangeStart,
+        insert_before: insertBefore
+      }
+    };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
+
+  /**
+   * Removes items (tracks and/or episodes) from a playlist.
+   * See [Remove Playlist Items](https://developer.spotify.com/documentation/web-api/reference/remove-playlist-items/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {string} playlistId The id of the playlist. If you know the Spotify URI it is easy
+   * to find the playlist id (e.g. spotify:user:xxxx:playlist:<here_is_the_playlist_id>)
+   * @param {Array<string>} uris An array of Spotify URIs of the tracks or episodes to remove
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  removeItemsFromPlaylist(playlistId, uris, callback) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/items',
+      type: 'DELETE',
+      postData: {
+        items: uris.map(function (uri) {
+          return { uri: uri };
+        })
+      }
+    };
+    return this._checkParamsAndPerformRequest(requestData, {}, callback);
+  }
+
+  /**
+   * Removes items (tracks and/or episodes) from a playlist, specifying a snapshot id.
+   * See [Remove Playlist Items](https://developer.spotify.com/documentation/web-api/reference/remove-playlist-items/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {string} playlistId The id of the playlist. If you know the Spotify URI it is easy
+   * to find the playlist id (e.g. spotify:user:xxxx:playlist:<here_is_the_playlist_id>)
+   * @param {Array<string>} uris An array of Spotify URIs of the tracks or episodes to remove
+   * @param {string} snapshotId The playlist's snapshot ID against which you want to make the changes
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  removeItemsFromPlaylistWithSnapshotId(
+    playlistId,
+    uris,
+    snapshotId,
+    callback
+  ) {
+    let requestData = {
+      url: this._baseUri + '/playlists/' + playlistId + '/items',
+      type: 'DELETE',
+      postData: {
+        items: uris.map(function (uri) {
+          return { uri: uri };
+        }),
+        snapshot_id: snapshotId
+      }
+    };
+    return this._checkParamsAndPerformRequest(requestData, {}, callback);
+  }
+
+  /**
+   * Gets the user's playing queue.
+   * See [Get the User's Queue](https://developer.spotify.com/documentation/web-api/reference/get-queue/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {Object} options A JSON object with options that can be passed
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  getMyCurrentQueue(options, callback) {
+    let requestData = {
+      url: this._baseUri + '/me/player/queue'
+    };
+    return this._checkParamsAndPerformRequest(requestData, options, callback);
+  }
+
+  /**
+   * Search for audiobooks.
+   * See [Search for Item](https://developer.spotify.com/documentation/web-api/reference/search/) on
+   * the Spotify Developer site for more information about the endpoint.
+   *
+   * @param {string} query The search query
+   * @param {Object} options A JSON object with options that can be passed
+   * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+   * one is the error object (null if no error), and the second is the value if the request succeeded.
+   * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+   */
+  searchAudiobooks(query, options, callback) {
+    return this.search(query, ['audiobook'], options, callback);
+  }
 
   /**
    * Gets the access token in use.
    *
    * @return {string} accessToken The access token
    */
-  Constr.prototype.getAccessToken = function () {
-    return _accessToken;
-  };
+  getAccessToken() {
+    return this._accessToken;
+  }
 
   /**
    * Sets the access token to be used.
@@ -2046,41 +2402,24 @@ var SpotifyWebApi = (function () {
    * @param {string} accessToken The access token
    * @return {void}
    */
-  Constr.prototype.setAccessToken = function (accessToken) {
-    _accessToken = accessToken;
-  };
+  setAccessToken(accessToken) {
+    this._accessToken = accessToken;
+  }
 
   /**
-   * Sets an implementation of Promises/A+ to be used. E.g. Q, when.
-   * See [Conformant Implementations](https://github.com/promises-aplus/promises-spec/blob/master/implementations.md)
-   * for a list of some available options
+   * No-op retained for backwards compatibility.
+   * Since v2 the library always uses the global (native) Promise
+   * implementation, so this setting is ignored.
    *
-   * @param {Object} PromiseImplementation A Promises/A+ valid implementation
-   * @throws {Error} If the implementation being set doesn't conform with Promises/A+
+   * @deprecated since v2.0.0
    * @return {void}
    */
-  Constr.prototype.setPromiseImplementation = function (PromiseImplementation) {
-    var valid = false;
-    try {
-      var p = new PromiseImplementation(function (resolve) {
-        resolve();
-      });
-      if (typeof p.then === 'function' && typeof p.catch === 'function') {
-        valid = true;
-      }
-    } catch (e) {
-      console.error(e);
-    }
-    if (valid) {
-      _promiseImplementation = PromiseImplementation;
-    } else {
-      throw new Error('Unsupported implementation of Promises/A+');
-    }
-  };
+  setPromiseImplementation() {}
+}
 
-  return Constr;
-})();
-
+/* global module */
 if (typeof module === 'object' && typeof module.exports === 'object') {
   module.exports = SpotifyWebApi;
+  module.exports.default = SpotifyWebApi;
+  module.exports.WebApiError = WebApiError;
 }

@@ -15868,6 +15868,22 @@ const getMyRecentlyPlayedTracks: SpotifyApi.UsersRecentlyPlayedTracksResponse =
           href: 'https://api.spotify.com/v1/tracks/2gNfxysfBRfl9Lvi9T3v6R',
           id: '2gNfxysfBRfl9Lvi9T3v6R',
           name: 'Disciples',
+          album: {
+            album_type: 'album',
+            external_urls: {
+              spotify: 'https://open.spotify.com/album/79dL7FLiJmOo9PqB7vqHjX'
+            },
+            href: 'https://api.spotify.com/v1/albums/79dL7FLiJmOo9PqB7vqHjX',
+            id: '79dL7FLiJmOo9PqB7vqHjX',
+            images: [],
+            name: 'Currents',
+            type: 'album',
+            uri: 'spotify:album:79dL7FLiJmOo9PqB7vqHjX'
+          },
+          external_ids: {
+            isrc: 'AUM716070004'
+          },
+          popularity: 68,
           preview_url:
             'https://p.scdn.co/mp3-preview/6023e5aac2123d098ce490488966b28838b14fa2',
           track_number: 9,
@@ -15909,6 +15925,22 @@ const getMyRecentlyPlayedTracks: SpotifyApi.UsersRecentlyPlayedTracksResponse =
           href: 'https://api.spotify.com/v1/tracks/2X485T9Z5Ly0xyaghN73ed',
           id: '2X485T9Z5Ly0xyaghN73ed',
           name: 'Let It Happen',
+          album: {
+            album_type: 'album',
+            external_urls: {
+              spotify: 'https://open.spotify.com/album/79dL7FLiJmOo9PqB7vqHjX'
+            },
+            href: 'https://api.spotify.com/v1/albums/79dL7FLiJmOo9PqB7vqHjX',
+            id: '79dL7FLiJmOo9PqB7vqHjX',
+            images: [],
+            name: 'Currents',
+            type: 'album',
+            uri: 'spotify:album:79dL7FLiJmOo9PqB7vqHjX'
+          },
+          external_ids: {
+            isrc: 'AUM716070004'
+          },
+          popularity: 68,
           preview_url:
             'https://p.scdn.co/mp3-preview/05dee1ad0d2a6fa4ad07fbd24ae49d58468e8194',
           track_number: 1,

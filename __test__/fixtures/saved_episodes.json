@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "added_at": "2023-11-09T16:34:32Z",
+      "episode": {
+        "description": "An example episode",
+        "duration_ms": 1800000,
+        "id": "5Xt5IX1Z4dR6Q6Z8fE0e6g",
+        "name": "Example Episode",
+        "type": "episode",
+        "uri": "spotify:episode:5Xt5IX1Z4dR6Q6Z8fE0e6g"
+      }
+    }
+  ],
+  "limit": 20,
+  "next": null,
+  "offset": 0,
+  "previous": null,
+  "total": 1
+}

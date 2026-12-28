@@ -591,7 +591,8 @@ declare namespace SpotifyApi {
       Partial<TrackSearchResponse>,
       Partial<PlaylistSearchResponse>,
       Partial<ShowSearchResponse>,
-      Partial<EpisodeSearchResponse> {}
+      Partial<EpisodeSearchResponse>,
+      Partial<AudiobookSearchResponse> {}
 
   /**
    * Get a track
@@ -778,8 +779,8 @@ declare namespace SpotifyApi {
     external_ids: ExternalIdObject;
     genres: string[];
     popularity: number;
-    release_date: string;
-    release_date_precision: string;
+    release_date?: string;
+    release_date_precision?: string;
     tracks: PagingObject<TrackObjectSimplified>;
   }
 
@@ -795,6 +796,8 @@ declare namespace SpotifyApi {
     id: string;
     images: ImageObject[];
     name: string;
+    release_date?: string;
+    release_date_precision?: string;
     type: 'album';
     uri: string;
   }
@@ -913,7 +916,7 @@ declare namespace SpotifyApi {
    * [](https://developer.spotify.com/web-api/object-model/)
    */
   interface FollowersObject {
-    href: string;
+    href: string | null;
     total: number;
   }
 
@@ -922,9 +925,9 @@ declare namespace SpotifyApi {
    * [](https://developer.spotify.com/web-api/object-model/)
    */
   interface ImageObject {
-    height?: number;
+    height?: number | null;
     url: string;
-    width?: number;
+    width?: number | null;
   }
 
   /**
@@ -960,14 +963,14 @@ declare namespace SpotifyApi {
    */
   interface PlaylistBaseObject {
     collaborative: boolean;
-    description: string | null;
+    description?: string | null;
     external_urls: ExternalUrlObject;
     href: string;
     id: string;
     images: ImageObject[];
     name: string;
     owner: UserObjectPublic;
-    public: boolean;
+    public: boolean | null;
     snapshot_id: string;
     type: 'playlist';
     uri: string;
@@ -1079,7 +1082,7 @@ declare namespace SpotifyApi {
     is_playable?: boolean;
     linked_from?: TrackLinkObject;
     name: string;
-    preview_url: string;
+    preview_url: string | null;
     track_number: number;
     type: 'track';
     uri: string;
@@ -1113,7 +1116,7 @@ declare namespace SpotifyApi {
    * [](https://developer.spotify.com/web-api/object-model/#track-object-simplified)
    */
   interface UserObjectPublic {
-    display_name?: string;
+    display_name?: string | null;
     external_urls: ExternalUrlObject;
     followers?: FollowersObject;
     href: string;
@@ -1222,8 +1225,8 @@ declare namespace SpotifyApi {
     is_playable: boolean;
     languages: string[];
     name: string;
-    release_date: string;
-    release_date_precision: string;
+    release_date?: string;
+    release_date_precision?: string;
     resume_point: ResumePointObject;
     type: 'episode';
     uri: string;
@@ -1237,6 +1240,131 @@ declare namespace SpotifyApi {
     full_played: boolean;
     resume_position_ms: number;
   }
+
+  /**
+   * Author Object
+   * [author object](https://developer.spotify.com/documentation/web-api/reference/get-audiobook)
+   */
+  interface AuthorObject {
+    name: string;
+  }
+
+  /**
+   * Simplified Audiobook Object
+   * [audiobook object (simplified)](https://developer.spotify.com/documentation/web-api/reference/object-model)
+   */
+  interface AudiobookObjectSimplified {
+    authors: AuthorObject[];
+    available_markets?: string[];
+    copyrights: CopyrightObject[];
+    description: string;
+    external_urls: ExternalUrlObject;
+    href: string;
+    html_description: string;
+    id: string;
+    images: ImageObject[];
+    languages: string[];
+    media_type: string;
+    name: string;
+    narrators?: AuthorObject[];
+    publisher: string;
+    type: 'audiobook';
+    uri: string;
+  }
+
+  /**
+   * Full Audiobook Object
+   * [audiobook object (full)](https://developer.spotify.com/documentation/web-api/reference/object-model)
+   */
+  interface AudiobookObjectFull extends AudiobookObjectSimplified {
+    chapters: {
+      href: string;
+      total: number;
+    };
+    total_chapters: number;
+  }
+
+  /**
+   * Simplified Chapter Object
+   * [chapter object (simplified)](https://developer.spotify.com/documentation/web-api/reference/object-model)
+   */
+  interface ChapterObjectSimplified {
+    audiobook: AudiobookObjectSimplified;
+    available_markets?: string[];
+    chapter_number: number;
+    description: string;
+    external_urls: ExternalUrlObject;
+    href: string;
+    html_description: string;
+    id: string;
+    languages: string[];
+    name: string;
+    release_date: string;
+    type: 'chapter';
+    uri: string;
+  }
+
+  /**
+   * Full Chapter Object
+   * [chapter object (full)](https://developer.spotify.com/documentation/web-api/reference/object-model)
+   */
+  interface ChapterObjectFull extends ChapterObjectSimplified {
+    duration_ms: number;
+  }
+
+  /**
+   * Saved Audiobook Object
+   * [saved audiobook object](https://developer.spotify.com/documentation/web-api/reference/object-model)
+   */
+  interface SavedAudiobookObject {
+    added_at: string;
+    audiobook: AudiobookObjectFull;
+  }
+
+  /**
+   * Saved Episode Object
+   * [saved episode object](https://developer.spotify.com/documentation/web-api/reference/object-model)
+   */
+  interface SavedEpisodeObject {
+    added_at: string;
+    episode: EpisodeObjectFull;
+  }
+
+  /**
+   * Playlist Item Object
+   * The track or episode object as it appears inside a playlist's items
+   * (February 2026 Web API update: `tracks` was renamed to `items`)
+   */
+  interface PlaylistItemObject {
+    added_at: string;
+    added_by: UserObjectPublic;
+    is_local: boolean;
+    item: TrackObjectFull | EpisodeObjectFull | null;
+  }
+
+  /**
+   * Get the User's Queue response
+   * [get the user's queue](https://developer.spotify.com/documentation/web-api/reference/get-queue)
+   */
+  interface UsersQueueResponse {
+    currently_playing: TrackObjectFull | EpisodeObjectFull | null;
+    queue: (TrackObjectFull | EpisodeObjectFull)[];
+  }
+
+  interface SingleAudiobookResponse extends AudiobookObjectFull {}
+  interface MultipleAudiobooksResponse {
+    audiobooks: AudiobookObjectFull[];
+  }
+  interface AudiobookChaptersResponse extends PagingObject<ChapterObjectSimplified> {}
+  interface SingleChapterResponse extends ChapterObjectFull {}
+  interface MultipleChaptersResponse {
+    chapters: ChapterObjectFull[];
+  }
+  interface ListOfUsersSavedAudiobooksResponse extends PagingObject<SavedAudiobookObject> {}
+  interface ListOfUsersSavedEpisodesResponse extends PagingObject<SavedEpisodeObject> {}
+  interface CheckUsersSavedItemsResponse extends Array<boolean> {}
+  interface PlaylistItemsResponse extends PagingObject<PlaylistItemObject> {}
+  interface AudiobookSearchResponse extends PagingObject<AudiobookObjectSimplified> {}
 
   type ContextObjectType = 'artist' | 'playlist' | 'album';
   type PlaybackRepeatState = 'off' | 'track' | 'context';

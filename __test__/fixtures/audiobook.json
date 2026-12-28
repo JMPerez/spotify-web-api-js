@@ -1,0 +1,26 @@
+{
+  "authors": [
+    {
+      "name": "Jane Doe"
+    }
+  ],
+  "available_markets": ["US", "GB"],
+  "copyrights": [],
+  "description": "An example audiobook",
+  "html_description": "<p>An example audiobook</p>",
+  "id": "7iHfbu1YPACw4o52IfbZlm",
+  "images": [
+    {
+      "height": 640,
+      "url": "https://i.scdn.co/image/ab67616d0000b273_example",
+      "width": 640
+    }
+  ],
+  "languages": ["en"],
+  "media_type": "audio",
+  "name": "Example Audiobook",
+  "publisher": "Example Publisher",
+  "total_chapters": 12,
+  "type": "audiobook",
+  "uri": "spotify:audiobook:7iHfbu1YPACw4o52IfbZlm"
+}
