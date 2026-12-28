@@ -1,4 +1,3 @@
-/* global describe, it, SpotifyWebApi, expect, beforeEach, afterEach, sinon */
 'use strict';
 var fixtures = require('./fixtures');
 var sinon = require('sinon');
@@ -6,7 +5,7 @@ var SpotifyWebApi = require('../src/spotify-web-api');
 var Q = require('q');
 
 describe('Basic tests', function () {
-  var that = this;
+  var that = {};
   beforeEach(function () {
     that.requests = [];
     that.xhr = sinon.useFakeXMLHttpRequest();
@@ -1508,10 +1507,7 @@ describe('Basic tests', function () {
     it('should get the audio features for a track', function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
-      var result = api.getAudioFeaturesForTrack(
-        '3Qm86XLflmIXVm1wcwkgDK',
-        callback
-      );
+      api.getAudioFeaturesForTrack('3Qm86XLflmIXVm1wcwkgDK', callback);
       that.requests[0].respond(
         200,
         { 'Content-Type': 'application/json' },
@@ -1530,10 +1526,7 @@ describe('Basic tests', function () {
     it('should get the audio features for several tracks', function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
-      var result = api.getAudioFeaturesForTracks(
-        ['3Qm86XLflmIXVm1wcwkgDK'],
-        callback
-      );
+      api.getAudioFeaturesForTracks(['3Qm86XLflmIXVm1wcwkgDK'], callback);
       that.requests[0].respond(
         200,
         { 'Content-Type': 'application/json' },
@@ -1552,10 +1545,7 @@ describe('Basic tests', function () {
     it('should get the audio analysis for a track', function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
-      var result = api.getAudioAnalysisForTrack(
-        '3Qm86XLflmIXVm1wcwkgDK',
-        callback
-      );
+      api.getAudioAnalysisForTrack('3Qm86XLflmIXVm1wcwkgDK', callback);
       that.requests[0].respond(
         200,
         { 'Content-Type': 'application/json' },

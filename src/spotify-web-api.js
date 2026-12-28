@@ -47,7 +47,7 @@ var SpotifyWebApi = (function () {
     target = target || {};
     objects.forEach(function (object) {
       for (var j in object) {
-        if (object.hasOwnProperty(j)) {
+        if (Object.prototype.hasOwnProperty.call(object, j)) {
           target[j] = object[j];
         }
       }
@@ -58,7 +58,7 @@ var SpotifyWebApi = (function () {
   var _buildUrl = function (url, parameters) {
     var qs = '';
     for (var key in parameters) {
-      if (parameters.hasOwnProperty(key)) {
+      if (Object.prototype.hasOwnProperty.call(parameters, key)) {
         var value = parameters[key];
         qs += encodeURIComponent(key) + '=' + encodeURIComponent(value) + '&';
       }
@@ -903,7 +903,6 @@ var SpotifyWebApi = (function () {
     options,
     callback
   ) {
-    /* eslint-disable camelcase */
     var requestData = {
       url: _baseUri + '/playlists/' + playlistId + '/tracks',
       type: 'PUT',
@@ -912,7 +911,6 @@ var SpotifyWebApi = (function () {
         insert_before: insertBefore
       }
     };
-    /* eslint-enable camelcase */
     return _checkParamsAndPerformRequest(requestData, options, callback);
   };
 
@@ -979,7 +977,6 @@ var SpotifyWebApi = (function () {
         return uri;
       }
     });
-    /* eslint-disable camelcase */
     var requestData = {
       url: _baseUri + '/playlists/' + playlistId + '/tracks',
       type: 'DELETE',
@@ -988,7 +985,6 @@ var SpotifyWebApi = (function () {
         snapshot_id: snapshotId
       }
     };
-    /* eslint-enable camelcase */
     return _checkParamsAndPerformRequest(requestData, {}, callback);
   };
 
@@ -1012,7 +1008,6 @@ var SpotifyWebApi = (function () {
     snapshotId,
     callback
   ) {
-    /* eslint-disable camelcase */
     var requestData = {
       url: _baseUri + '/playlists/' + playlistId + '/tracks',
       type: 'DELETE',
@@ -1021,7 +1016,6 @@ var SpotifyWebApi = (function () {
         snapshot_id: snapshotId
       }
     };
-    /* eslint-enable camelcase */
     return _checkParamsAndPerformRequest(requestData, {}, callback);
   };
 

@@ -71,8 +71,7 @@ const getSingleAlbum: SpotifyApi.SingleAlbumResponse = {
   release_date: '1983',
   release_date_precision: 'year',
   tracks: {
-    href:
-      'https://api.spotify.com/v1/albums/0sNOF9WDwhWunNAHPD3Baj/tracks?offset=0&limit=50',
+    href: 'https://api.spotify.com/v1/albums/0sNOF9WDwhWunNAHPD3Baj/tracks?offset=0&limit=50',
     items: [
       {
         artists: [
@@ -532,13 +531,11 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
       ],
       copyrights: [
         {
-          text:
-            '(C) 2013 Universal Island Records, a division of Universal Music Operations Limited',
+          text: '(C) 2013 Universal Island Records, a division of Universal Music Operations Limited',
           type: 'C'
         },
         {
-          text:
-            '(P) 2013 Universal Island Records, a division of Universal Music Operations Limited',
+          text: '(P) 2013 Universal Island Records, a division of Universal Music Operations Limited',
           type: 'P'
         }
       ],
@@ -554,20 +551,17 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
       images: [
         {
           height: 640,
-          url:
-            'https://i.scdn.co/image/89b92c6b59131776c0cd8e5df46301ffcf36ed69',
+          url: 'https://i.scdn.co/image/89b92c6b59131776c0cd8e5df46301ffcf36ed69',
           width: 640
         },
         {
           height: 300,
-          url:
-            'https://i.scdn.co/image/eb6f0b2594d81f8d9dced193f3e9a3bc4318aedc',
+          url: 'https://i.scdn.co/image/eb6f0b2594d81f8d9dced193f3e9a3bc4318aedc',
           width: 300
         },
         {
           height: 64,
-          url:
-            'https://i.scdn.co/image/21e1ebcd7ebd3b679d9d5084bba1e163638b103a',
+          url: 'https://i.scdn.co/image/21e1ebcd7ebd3b679d9d5084bba1e163638b103a',
           width: 64
         }
       ],
@@ -576,8 +570,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
       release_date: '2013-01-01',
       release_date_precision: 'day',
       tracks: {
-        href:
-          'https://api.spotify.com/v1/albums/41MnTivkwTO3UUJ8DrqEJJ/tracks?offset=0&limit=50',
+        href: 'https://api.spotify.com/v1/albums/41MnTivkwTO3UUJ8DrqEJJ/tracks?offset=0&limit=50',
         items: [
           {
             artists: [
@@ -586,8 +579,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -675,8 +667,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -764,8 +755,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -853,8 +843,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -942,8 +931,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -1031,8 +1019,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -1120,8 +1107,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -1209,8 +1195,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -1298,8 +1283,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -1387,8 +1371,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -1476,8 +1459,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -1565,8 +1547,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -1654,8 +1635,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -1743,8 +1723,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -1832,8 +1811,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -1921,8 +1899,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -2010,8 +1987,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -2099,8 +2075,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -2188,8 +2163,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -2277,8 +2251,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -2366,8 +2339,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -2455,8 +2427,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -2544,8 +2515,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -2633,8 +2603,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -2722,8 +2691,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -2752,8 +2720,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -2841,8 +2808,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -2871,8 +2837,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -2960,8 +2925,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -3049,8 +3013,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -3138,8 +3101,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -3227,8 +3189,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -3316,8 +3277,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -3405,8 +3365,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -3494,8 +3453,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -3583,8 +3541,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -3672,8 +3629,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -3747,8 +3703,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
             },
             href: 'https://api.spotify.com/v1/tracks/7dDuGGxttttGh0h9CJ4cUu',
             id: '7dDuGGxttttGh0h9CJ4cUu',
-            name:
-              'Sea Fog - Live At Arena Ciudad De Mexico, Mexico City / 2012',
+            name: 'Sea Fog - Live At Arena Ciudad De Mexico, Mexico City / 2012',
             preview_url:
               'https://p.scdn.co/mp3-preview/a940bc357a2cd29cae8e5dfe337c874baf334b82',
             track_number: 17,
@@ -3762,8 +3717,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -3929,13 +3883,11 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
       ],
       copyrights: [
         {
-          text:
-            '(C) 2012 Universal Island Records, a division of Universal Music Operations Limited',
+          text: '(C) 2012 Universal Island Records, a division of Universal Music Operations Limited',
           type: 'C'
         },
         {
-          text:
-            '(P) 2012 Universal Island Records, a division of Universal Music Operations Limited',
+          text: '(P) 2012 Universal Island Records, a division of Universal Music Operations Limited',
           type: 'P'
         }
       ],
@@ -3951,20 +3903,17 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
       images: [
         {
           height: 640,
-          url:
-            'https://i.scdn.co/image/be368b4f8b3dbcb7bcb39c0707fd33447c1ec398',
+          url: 'https://i.scdn.co/image/be368b4f8b3dbcb7bcb39c0707fd33447c1ec398',
           width: 640
         },
         {
           height: 300,
-          url:
-            'https://i.scdn.co/image/24f4e188d0bedc8e1d2a8e3f242aa9c3ec4b6729',
+          url: 'https://i.scdn.co/image/24f4e188d0bedc8e1d2a8e3f242aa9c3ec4b6729',
           width: 300
         },
         {
           height: 64,
-          url:
-            'https://i.scdn.co/image/b31365a528a6a8e1e8b4c8a2d5d1d4b48b672122',
+          url: 'https://i.scdn.co/image/b31365a528a6a8e1e8b4c8a2d5d1d4b48b672122',
           width: 64
         }
       ],
@@ -3973,8 +3922,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
       release_date: '2012-01-01',
       release_date_precision: 'day',
       tracks: {
-        href:
-          'https://api.spotify.com/v1/albums/6JWc4iAiJ9FjyK0B59ABb4/tracks?offset=0&limit=50',
+        href: 'https://api.spotify.com/v1/albums/6JWc4iAiJ9FjyK0B59ABb4/tracks?offset=0&limit=50',
         items: [
           {
             artists: [
@@ -3983,8 +3931,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -4072,8 +4019,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -4161,8 +4107,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -4250,8 +4195,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -4339,8 +4283,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -4428,8 +4371,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -4517,8 +4459,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -4606,8 +4547,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -4695,8 +4635,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -4784,8 +4723,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -4873,8 +4811,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -4962,8 +4899,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -5051,8 +4987,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -5140,8 +5075,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -5229,8 +5163,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -5318,8 +5251,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -5407,8 +5339,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -5496,8 +5427,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -5663,13 +5593,11 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
       ],
       copyrights: [
         {
-          text:
-            '(C) 2010 Universal Island Records Ltd. A Universal Music Company.',
+          text: '(C) 2010 Universal Island Records Ltd. A Universal Music Company.',
           type: 'C'
         },
         {
-          text:
-            '(P) 2010 Universal Island Records Ltd. A Universal Music Company.',
+          text: '(P) 2010 Universal Island Records Ltd. A Universal Music Company.',
           type: 'P'
         }
       ],
@@ -5685,20 +5613,17 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
       images: [
         {
           height: 640,
-          url:
-            'https://i.scdn.co/image/a969ab6750172e5284b1f3a3dd985e3a3839f5c5',
+          url: 'https://i.scdn.co/image/a969ab6750172e5284b1f3a3dd985e3a3839f5c5',
           width: 640
         },
         {
           height: 300,
-          url:
-            'https://i.scdn.co/image/5a0e940ee6e5d8dc4d7a77df70277709050d10be',
+          url: 'https://i.scdn.co/image/5a0e940ee6e5d8dc4d7a77df70277709050d10be',
           width: 300
         },
         {
           height: 64,
-          url:
-            'https://i.scdn.co/image/1e21ac3f484c184c0b168bfed2b4fbff1d03c4ab',
+          url: 'https://i.scdn.co/image/1e21ac3f484c184c0b168bfed2b4fbff1d03c4ab',
           width: 64
         }
       ],
@@ -5707,8 +5632,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
       release_date: '2010-01-01',
       release_date_precision: 'day',
       tracks: {
-        href:
-          'https://api.spotify.com/v1/albums/6UXCm6bOO4gFlDQZV5yL37/tracks?offset=0&limit=50',
+        href: 'https://api.spotify.com/v1/albums/6UXCm6bOO4gFlDQZV5yL37/tracks?offset=0&limit=50',
         items: [
           {
             artists: [
@@ -5717,8 +5641,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -5806,8 +5729,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -5895,8 +5817,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -5907,8 +5828,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/7pGyQZx9thVa8GxMBeXscB'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/7pGyQZx9thVa8GxMBeXscB',
+                href: 'https://api.spotify.com/v1/artists/7pGyQZx9thVa8GxMBeXscB',
                 id: '7pGyQZx9thVa8GxMBeXscB',
                 name: "K'NAAN",
                 type: 'artist',
@@ -5996,8 +5916,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -6085,8 +6004,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -6097,8 +6015,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/0I8EcYNKMh0Pj6CGJovHOT'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/0I8EcYNKMh0Pj6CGJovHOT',
+                href: 'https://api.spotify.com/v1/artists/0I8EcYNKMh0Pj6CGJovHOT',
                 id: '0I8EcYNKMh0Pj6CGJovHOT',
                 name: 'Tigarah',
                 type: 'artist',
@@ -6186,8 +6103,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -6275,8 +6191,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -6287,8 +6202,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/7pGyQZx9thVa8GxMBeXscB'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/7pGyQZx9thVa8GxMBeXscB',
+                href: 'https://api.spotify.com/v1/artists/7pGyQZx9thVa8GxMBeXscB',
                 id: '7pGyQZx9thVa8GxMBeXscB',
                 name: "K'NAAN",
                 type: 'artist',
@@ -6376,8 +6290,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -6465,8 +6378,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
                   spotify:
                     'https://open.spotify.com/artist/53A0W3U0s8diEn9RhXQhVz'
                 },
-                href:
-                  'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
+                href: 'https://api.spotify.com/v1/artists/53A0W3U0s8diEn9RhXQhVz',
                 id: '53A0W3U0s8diEn9RhXQhVz',
                 name: 'Keane',
                 type: 'artist',
@@ -6567,8 +6479,7 @@ const getMultipleAlbumsResponse: SpotifyApi.MultipleAlbumsResponse = {
  * https://developer.spotify.com/web-api/get-albums-tracks/
  */
 const getAlbumTracks: SpotifyApi.AlbumTracksResponse = {
-  href:
-    'https://api.spotify.com/v1/albums/6akEvsycLGftJxYudPjmqK/tracks?offset=0&limit=2',
+  href: 'https://api.spotify.com/v1/albums/6akEvsycLGftJxYudPjmqK/tracks?offset=0&limit=2',
   items: [
     {
       artists: [
@@ -6752,8 +6663,7 @@ const getAlbumTracks: SpotifyApi.AlbumTracksResponse = {
     }
   ],
   limit: 2,
-  next:
-    'https://api.spotify.com/v1/albums/6akEvsycLGftJxYudPjmqK/tracks?offset=2&limit=2',
+  next: 'https://api.spotify.com/v1/albums/6akEvsycLGftJxYudPjmqK/tracks?offset=2&limit=2',
   offset: 0,
   previous: null,
   total: 11
@@ -6826,26 +6736,22 @@ const getSeveralArtists: SpotifyApi.MultipleArtistsResponse = {
       images: [
         {
           height: 1000,
-          url:
-            'https://i.scdn.co/image/32bd9707b42a2c081482ec9cd3ffa8879f659f95',
+          url: 'https://i.scdn.co/image/32bd9707b42a2c081482ec9cd3ffa8879f659f95',
           width: 1000
         },
         {
           height: 640,
-          url:
-            'https://i.scdn.co/image/865f24753e5e4f40a383bf24a9cdda598a4559a8',
+          url: 'https://i.scdn.co/image/865f24753e5e4f40a383bf24a9cdda598a4559a8',
           width: 640
         },
         {
           height: 200,
-          url:
-            'https://i.scdn.co/image/7ddd6fa5cf78aee2f2e8b347616151393022b7d9',
+          url: 'https://i.scdn.co/image/7ddd6fa5cf78aee2f2e8b347616151393022b7d9',
           width: 200
         },
         {
           height: 64,
-          url:
-            'https://i.scdn.co/image/c8dc28c191432862afce298216458a6f00bbfbd8',
+          url: 'https://i.scdn.co/image/c8dc28c191432862afce298216458a6f00bbfbd8',
           width: 64
         }
       ],
@@ -6868,26 +6774,22 @@ const getSeveralArtists: SpotifyApi.MultipleArtistsResponse = {
       images: [
         {
           height: 1300,
-          url:
-            'https://i.scdn.co/image/5515a710c94ccd4edd8b9a0587778ed5e3f997da',
+          url: 'https://i.scdn.co/image/5515a710c94ccd4edd8b9a0587778ed5e3f997da',
           width: 1000
         },
         {
           height: 832,
-          url:
-            'https://i.scdn.co/image/c990e667b4ca8240c73b0db06e6d76a3b27ce929',
+          url: 'https://i.scdn.co/image/c990e667b4ca8240c73b0db06e6d76a3b27ce929',
           width: 640
         },
         {
           height: 260,
-          url:
-            'https://i.scdn.co/image/de2fa1d11c59e63143117d44ec9990b9e40451a2',
+          url: 'https://i.scdn.co/image/de2fa1d11c59e63143117d44ec9990b9e40451a2',
           width: 200
         },
         {
           height: 83,
-          url:
-            'https://i.scdn.co/image/b39638735adb4a4a54621293b99ab65c546f605e',
+          url: 'https://i.scdn.co/image/b39638735adb4a4a54621293b99ab65c546f605e',
           width: 64
         }
       ],
@@ -6906,8 +6808,7 @@ const getSeveralArtists: SpotifyApi.MultipleArtistsResponse = {
  * https://developer.spotify.com/web-api/get-artists-albums/
  */
 const getArtistsAlbums: SpotifyApi.ArtistsAlbumsResponse = {
-  href:
-    'https://api.spotify.com/v1/artists/1vCWHaC5f2uS3yhpwWbIA6/albums?offset=0&limit=2&album_type=single',
+  href: 'https://api.spotify.com/v1/artists/1vCWHaC5f2uS3yhpwWbIA6/albums?offset=0&limit=2&album_type=single',
   items: [
     {
       album_type: 'single',
@@ -6920,20 +6821,17 @@ const getArtistsAlbums: SpotifyApi.ArtistsAlbumsResponse = {
       images: [
         {
           height: 640,
-          url:
-            'https://i.scdn.co/image/47827fbf1492983ba2eae4d109ca44467126d4c4',
+          url: 'https://i.scdn.co/image/47827fbf1492983ba2eae4d109ca44467126d4c4',
           width: 640
         },
         {
           height: 300,
-          url:
-            'https://i.scdn.co/image/eec169cb9c70bde4998c437d37cb849b47572f7a',
+          url: 'https://i.scdn.co/image/eec169cb9c70bde4998c437d37cb849b47572f7a',
           width: 300
         },
         {
           height: 64,
-          url:
-            'https://i.scdn.co/image/df36cadc3eeb0fb6b8da7c6490e53a2f1229775b',
+          url: 'https://i.scdn.co/image/df36cadc3eeb0fb6b8da7c6490e53a2f1229775b',
           width: 64
         }
       ],
@@ -7010,20 +6908,17 @@ const getArtistsAlbums: SpotifyApi.ArtistsAlbumsResponse = {
       images: [
         {
           height: 640,
-          url:
-            'https://i.scdn.co/image/c735be011394f4e7cdf1ebbf95d112cb69fd3414',
+          url: 'https://i.scdn.co/image/c735be011394f4e7cdf1ebbf95d112cb69fd3414',
           width: 640
         },
         {
           height: 300,
-          url:
-            'https://i.scdn.co/image/7f4221fda86e4daa539fd29233fadad039cc46d9',
+          url: 'https://i.scdn.co/image/7f4221fda86e4daa539fd29233fadad039cc46d9',
           width: 300
         },
         {
           height: 64,
-          url:
-            'https://i.scdn.co/image/e1930bf1293d89799a0e382b40ebad5455b11857',
+          url: 'https://i.scdn.co/image/e1930bf1293d89799a0e382b40ebad5455b11857',
           width: 64
         }
       ],
@@ -7033,8 +6928,7 @@ const getArtistsAlbums: SpotifyApi.ArtistsAlbumsResponse = {
     }
   ],
   limit: 2,
-  next:
-    'https://api.spotify.com/v1/artists/1vCWHaC5f2uS3yhpwWbIA6/albums?offset=2&limit=2&album_type=single',
+  next: 'https://api.spotify.com/v1/artists/1vCWHaC5f2uS3yhpwWbIA6/albums?offset=2&limit=2&album_type=single',
   offset: 0,
   previous: null,
   total: 168
@@ -7121,20 +7015,17 @@ const getArtistsTopTracks: SpotifyApi.ArtistsTopTracksResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/1b4845d0abd116eab69a3059ec0a0374030e0261',
+            url: 'https://i.scdn.co/image/1b4845d0abd116eab69a3059ec0a0374030e0261',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/2a12ad8c66ce0ed90bd127fcc5701251e169688c',
+            url: 'https://i.scdn.co/image/2a12ad8c66ce0ed90bd127fcc5701251e169688c',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/73cf829fee9a9ac481e60b1bf919bc9fb20753e6',
+            url: 'https://i.scdn.co/image/73cf829fee9a9ac481e60b1bf919bc9fb20753e6',
             width: 64
           }
         ],
@@ -7308,20 +7199,17 @@ const getArtistsTopTracks: SpotifyApi.ArtistsTopTracksResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/1b4845d0abd116eab69a3059ec0a0374030e0261',
+            url: 'https://i.scdn.co/image/1b4845d0abd116eab69a3059ec0a0374030e0261',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/2a12ad8c66ce0ed90bd127fcc5701251e169688c',
+            url: 'https://i.scdn.co/image/2a12ad8c66ce0ed90bd127fcc5701251e169688c',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/73cf829fee9a9ac481e60b1bf919bc9fb20753e6',
+            url: 'https://i.scdn.co/image/73cf829fee9a9ac481e60b1bf919bc9fb20753e6',
             width: 64
           }
         ],
@@ -7495,20 +7383,17 @@ const getArtistsTopTracks: SpotifyApi.ArtistsTopTracksResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/479ec1fcd836348926b576260b5be92503f8b0a4',
+            url: 'https://i.scdn.co/image/479ec1fcd836348926b576260b5be92503f8b0a4',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/255a1b0e1cb4edda647854db0f438e3af78e3018',
+            url: 'https://i.scdn.co/image/255a1b0e1cb4edda647854db0f438e3af78e3018',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/49e1648ce6f47aa0ccb6cc50929c898528557cf3',
+            url: 'https://i.scdn.co/image/49e1648ce6f47aa0ccb6cc50929c898528557cf3',
             width: 64
           }
         ],
@@ -7681,20 +7566,17 @@ const getArtistsTopTracks: SpotifyApi.ArtistsTopTracksResponse = {
         images: [
           {
             height: 636,
-            url:
-              'https://i.scdn.co/image/258782c56c531d9dff4b7e5f2192764d98e6b99b',
+            url: 'https://i.scdn.co/image/258782c56c531d9dff4b7e5f2192764d98e6b99b',
             width: 640
           },
           {
             height: 298,
-            url:
-              'https://i.scdn.co/image/3a59000a810f7e4ac234b1c4a6acb84f19a43d4e',
+            url: 'https://i.scdn.co/image/3a59000a810f7e4ac234b1c4a6acb84f19a43d4e',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/cce7105a3e441834b892a6d5e57893e55ec3ec09',
+            url: 'https://i.scdn.co/image/cce7105a3e441834b892a6d5e57893e55ec3ec09',
             width: 64
           }
         ],
@@ -7877,20 +7759,17 @@ const getArtistsTopTracks: SpotifyApi.ArtistsTopTracksResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/97f150dc58d9900133e895f8e61e2087621dccdc',
+            url: 'https://i.scdn.co/image/97f150dc58d9900133e895f8e61e2087621dccdc',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/0b45ca0a9e6c03137e7f733a9bd8856f63143702',
+            url: 'https://i.scdn.co/image/0b45ca0a9e6c03137e7f733a9bd8856f63143702',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/185d20742c42d78ff0f58f3c970565ddc9217c94',
+            url: 'https://i.scdn.co/image/185d20742c42d78ff0f58f3c970565ddc9217c94',
             width: 64
           }
         ],
@@ -8064,20 +7943,17 @@ const getArtistsTopTracks: SpotifyApi.ArtistsTopTracksResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/1b4845d0abd116eab69a3059ec0a0374030e0261',
+            url: 'https://i.scdn.co/image/1b4845d0abd116eab69a3059ec0a0374030e0261',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/2a12ad8c66ce0ed90bd127fcc5701251e169688c',
+            url: 'https://i.scdn.co/image/2a12ad8c66ce0ed90bd127fcc5701251e169688c',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/73cf829fee9a9ac481e60b1bf919bc9fb20753e6',
+            url: 'https://i.scdn.co/image/73cf829fee9a9ac481e60b1bf919bc9fb20753e6',
             width: 64
           }
         ],
@@ -8251,20 +8127,17 @@ const getArtistsTopTracks: SpotifyApi.ArtistsTopTracksResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/5f52605ad70e4ee4d79fce461d94b6f6142e24ef',
+            url: 'https://i.scdn.co/image/5f52605ad70e4ee4d79fce461d94b6f6142e24ef',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/781849a6b88350d11ffb9c5b095eb1b4fae23b25',
+            url: 'https://i.scdn.co/image/781849a6b88350d11ffb9c5b095eb1b4fae23b25',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/53dcb2071ce2b77d633eee3a7ae6768dcdc6d60a',
+            url: 'https://i.scdn.co/image/53dcb2071ce2b77d633eee3a7ae6768dcdc6d60a',
             width: 64
           }
         ],
@@ -8438,20 +8311,17 @@ const getArtistsTopTracks: SpotifyApi.ArtistsTopTracksResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/1b4845d0abd116eab69a3059ec0a0374030e0261',
+            url: 'https://i.scdn.co/image/1b4845d0abd116eab69a3059ec0a0374030e0261',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/2a12ad8c66ce0ed90bd127fcc5701251e169688c',
+            url: 'https://i.scdn.co/image/2a12ad8c66ce0ed90bd127fcc5701251e169688c',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/73cf829fee9a9ac481e60b1bf919bc9fb20753e6',
+            url: 'https://i.scdn.co/image/73cf829fee9a9ac481e60b1bf919bc9fb20753e6',
             width: 64
           }
         ],
@@ -8625,20 +8495,17 @@ const getArtistsTopTracks: SpotifyApi.ArtistsTopTracksResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/1b4845d0abd116eab69a3059ec0a0374030e0261',
+            url: 'https://i.scdn.co/image/1b4845d0abd116eab69a3059ec0a0374030e0261',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/2a12ad8c66ce0ed90bd127fcc5701251e169688c',
+            url: 'https://i.scdn.co/image/2a12ad8c66ce0ed90bd127fcc5701251e169688c',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/73cf829fee9a9ac481e60b1bf919bc9fb20753e6',
+            url: 'https://i.scdn.co/image/73cf829fee9a9ac481e60b1bf919bc9fb20753e6',
             width: 64
           }
         ],
@@ -8811,20 +8678,17 @@ const getArtistsTopTracks: SpotifyApi.ArtistsTopTracksResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/6324fe377dcedf110025527873dafc9b7ee0bb34',
+            url: 'https://i.scdn.co/image/6324fe377dcedf110025527873dafc9b7ee0bb34',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/d2e2148023e8a87b7a2f8d2abdfa936154e470b8',
+            url: 'https://i.scdn.co/image/d2e2148023e8a87b7a2f8d2abdfa936154e470b8',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/af45f7b48d8a4c7252e1b1ad9240ed8b08c06b31',
+            url: 'https://i.scdn.co/image/af45f7b48d8a4c7252e1b1ad9240ed8b08c06b31',
             width: 64
           }
         ],
@@ -8959,26 +8823,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 1373,
-          url:
-            'https://i.scdn.co/image/7f1b3c37612225eb475418cce5fad6c4b899028d',
+          url: 'https://i.scdn.co/image/7f1b3c37612225eb475418cce5fad6c4b899028d',
           width: 1000
         },
         {
           height: 879,
-          url:
-            'https://i.scdn.co/image/b5137cd3489bd841acc464f0f381ae2c9adc0a40',
+          url: 'https://i.scdn.co/image/b5137cd3489bd841acc464f0f381ae2c9adc0a40',
           width: 640
         },
         {
           height: 275,
-          url:
-            'https://i.scdn.co/image/664df3c8d77780e9871a1e80ee0389e84fa82ddc',
+          url: 'https://i.scdn.co/image/664df3c8d77780e9871a1e80ee0389e84fa82ddc',
           width: 200
         },
         {
           height: 88,
-          url:
-            'https://i.scdn.co/image/6479926a4a97dd7ddddc70b7fb87c6b7de0d705d',
+          url: 'https://i.scdn.co/image/6479926a4a97dd7ddddc70b7fb87c6b7de0d705d',
           width: 64
         }
       ],
@@ -9001,26 +8861,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 1278,
-          url:
-            'https://i.scdn.co/image/9ff799b50db2f8f5fe8eaec5daac36e1792f3cb3',
+          url: 'https://i.scdn.co/image/9ff799b50db2f8f5fe8eaec5daac36e1792f3cb3',
           width: 1000
         },
         {
           height: 818,
-          url:
-            'https://i.scdn.co/image/198a68c93e80bd7384678d62100bddca884ffff7',
+          url: 'https://i.scdn.co/image/198a68c93e80bd7384678d62100bddca884ffff7',
           width: 640
         },
         {
           height: 256,
-          url:
-            'https://i.scdn.co/image/ce87f34433255b9cd3889ee7e6af10f168cee9b4',
+          url: 'https://i.scdn.co/image/ce87f34433255b9cd3889ee7e6af10f168cee9b4',
           width: 200
         },
         {
           height: 82,
-          url:
-            'https://i.scdn.co/image/d050407ffb44438e02830d6125b1bd2b955d5731',
+          url: 'https://i.scdn.co/image/d050407ffb44438e02830d6125b1bd2b955d5731',
           width: 64
         }
       ],
@@ -9043,26 +8899,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 1266,
-          url:
-            'https://i.scdn.co/image/e8246f90d11c6d4985069cc4b29c0a1e41e75241',
+          url: 'https://i.scdn.co/image/e8246f90d11c6d4985069cc4b29c0a1e41e75241',
           width: 1000
         },
         {
           height: 810,
-          url:
-            'https://i.scdn.co/image/9a6b7bce7b052c7c12412bbdfd50cf85eb05b81e',
+          url: 'https://i.scdn.co/image/9a6b7bce7b052c7c12412bbdfd50cf85eb05b81e',
           width: 640
         },
         {
           height: 253,
-          url:
-            'https://i.scdn.co/image/2c2b311b63e4e91739b419b1e8382d6421e680b3',
+          url: 'https://i.scdn.co/image/2c2b311b63e4e91739b419b1e8382d6421e680b3',
           width: 200
         },
         {
           height: 81,
-          url:
-            'https://i.scdn.co/image/5cef984df6a60c96520c952ef85923de0907a512',
+          url: 'https://i.scdn.co/image/5cef984df6a60c96520c952ef85923de0907a512',
           width: 64
         }
       ],
@@ -9085,26 +8937,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 1129,
-          url:
-            'https://i.scdn.co/image/53b1e360f7e4978410529ee7a971c3f8a4118622',
+          url: 'https://i.scdn.co/image/53b1e360f7e4978410529ee7a971c3f8a4118622',
           width: 1000
         },
         {
           height: 723,
-          url:
-            'https://i.scdn.co/image/e4eb935b9af1f78735e9e25e8e75e3685b81fdd8',
+          url: 'https://i.scdn.co/image/e4eb935b9af1f78735e9e25e8e75e3685b81fdd8',
           width: 640
         },
         {
           height: 226,
-          url:
-            'https://i.scdn.co/image/d6f709471d825cb9cf991acb77b7fb87667c0de1',
+          url: 'https://i.scdn.co/image/d6f709471d825cb9cf991acb77b7fb87667c0de1',
           width: 200
         },
         {
           height: 72,
-          url:
-            'https://i.scdn.co/image/6ced7f8bcb6a04e22dd357c4110fa0e4349933cd',
+          url: 'https://i.scdn.co/image/6ced7f8bcb6a04e22dd357c4110fa0e4349933cd',
           width: 64
         }
       ],
@@ -9127,26 +8975,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 737,
-          url:
-            'https://i.scdn.co/image/02b340629ddcc41fe48932fba641312f27de49a7',
+          url: 'https://i.scdn.co/image/02b340629ddcc41fe48932fba641312f27de49a7',
           width: 999
         },
         {
           height: 472,
-          url:
-            'https://i.scdn.co/image/c99b5bc0bd9bfd566c6f64eccf9ae6426aaeff20',
+          url: 'https://i.scdn.co/image/c99b5bc0bd9bfd566c6f64eccf9ae6426aaeff20',
           width: 640
         },
         {
           height: 147,
-          url:
-            'https://i.scdn.co/image/a2240effbf0c00539348d81e90380a14a51651cc',
+          url: 'https://i.scdn.co/image/a2240effbf0c00539348d81e90380a14a51651cc',
           width: 199
         },
         {
           height: 47,
-          url:
-            'https://i.scdn.co/image/9af48c6576925720e3d43aacdd7797c52e1a639b',
+          url: 'https://i.scdn.co/image/9af48c6576925720e3d43aacdd7797c52e1a639b',
           width: 64
         }
       ],
@@ -9169,26 +9013,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 1035,
-          url:
-            'https://i.scdn.co/image/bf582c9e540c2f12771cfd032f592d31697cfae9',
+          url: 'https://i.scdn.co/image/bf582c9e540c2f12771cfd032f592d31697cfae9',
           width: 1000
         },
         {
           height: 662,
-          url:
-            'https://i.scdn.co/image/da7c23421146985b7e1583d3bc09ecba9f7ac5c6',
+          url: 'https://i.scdn.co/image/da7c23421146985b7e1583d3bc09ecba9f7ac5c6',
           width: 640
         },
         {
           height: 207,
-          url:
-            'https://i.scdn.co/image/b430dbc0ed1d6926b9088440683d15270e5154cc',
+          url: 'https://i.scdn.co/image/b430dbc0ed1d6926b9088440683d15270e5154cc',
           width: 200
         },
         {
           height: 66,
-          url:
-            'https://i.scdn.co/image/985afca7544c6933b7e7ada2018c4ed0b4bba7a0',
+          url: 'https://i.scdn.co/image/985afca7544c6933b7e7ada2018c4ed0b4bba7a0',
           width: 64
         }
       ],
@@ -9211,26 +9051,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 1181,
-          url:
-            'https://i.scdn.co/image/b4db13fb1d2e2872d7b7eac4b17d67870482f16f',
+          url: 'https://i.scdn.co/image/b4db13fb1d2e2872d7b7eac4b17d67870482f16f',
           width: 1000
         },
         {
           height: 756,
-          url:
-            'https://i.scdn.co/image/217387b531599ffb81751ab8629c4baf78d85c4e',
+          url: 'https://i.scdn.co/image/217387b531599ffb81751ab8629c4baf78d85c4e',
           width: 640
         },
         {
           height: 236,
-          url:
-            'https://i.scdn.co/image/82fe8f7a2d139b7c746b5ff6985f6b186113dd75',
+          url: 'https://i.scdn.co/image/82fe8f7a2d139b7c746b5ff6985f6b186113dd75',
           width: 200
         },
         {
           height: 76,
-          url:
-            'https://i.scdn.co/image/de0d8715aa69bdbbd1236c6c88528ff93804e86d',
+          url: 'https://i.scdn.co/image/de0d8715aa69bdbbd1236c6c88528ff93804e86d',
           width: 64
         }
       ],
@@ -9253,26 +9089,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 752,
-          url:
-            'https://i.scdn.co/image/6c3d2f6c26991828bf2d776fc468b929ca31304a',
+          url: 'https://i.scdn.co/image/6c3d2f6c26991828bf2d776fc468b929ca31304a',
           width: 648
         },
         {
           height: 743,
-          url:
-            'https://i.scdn.co/image/21c81243f2df0b3ce5cdcd7af629beef7e8af76e',
+          url: 'https://i.scdn.co/image/21c81243f2df0b3ce5cdcd7af629beef7e8af76e',
           width: 640
         },
         {
           height: 232,
-          url:
-            'https://i.scdn.co/image/9a800b3323b9edcdb0267aad068aedd594cc1fd1',
+          url: 'https://i.scdn.co/image/9a800b3323b9edcdb0267aad068aedd594cc1fd1',
           width: 200
         },
         {
           height: 74,
-          url:
-            'https://i.scdn.co/image/5b01110b8def5978979b9bd946612e353028828d',
+          url: 'https://i.scdn.co/image/5b01110b8def5978979b9bd946612e353028828d',
           width: 64
         }
       ],
@@ -9295,26 +9127,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 1198,
-          url:
-            'https://i.scdn.co/image/806ae8389df74bb2f8df1adf64c67c0e6dc76048',
+          url: 'https://i.scdn.co/image/806ae8389df74bb2f8df1adf64c67c0e6dc76048',
           width: 1000
         },
         {
           height: 766,
-          url:
-            'https://i.scdn.co/image/f07a0dc93bde1aa294355c26b2a75edaa274c8f8',
+          url: 'https://i.scdn.co/image/f07a0dc93bde1aa294355c26b2a75edaa274c8f8',
           width: 640
         },
         {
           height: 240,
-          url:
-            'https://i.scdn.co/image/c5d23d159328aa908baaeeff6fa4855cf8519999',
+          url: 'https://i.scdn.co/image/c5d23d159328aa908baaeeff6fa4855cf8519999',
           width: 200
         },
         {
           height: 77,
-          url:
-            'https://i.scdn.co/image/98006c221cbcc29bc9746757e69fa896fd0a5640',
+          url: 'https://i.scdn.co/image/98006c221cbcc29bc9746757e69fa896fd0a5640',
           width: 64
         }
       ],
@@ -9337,26 +9165,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 719,
-          url:
-            'https://i.scdn.co/image/02da1b78ba9cad76b662cff4d0fdf41f20bbc67d',
+          url: 'https://i.scdn.co/image/02da1b78ba9cad76b662cff4d0fdf41f20bbc67d',
           width: 1000
         },
         {
           height: 460,
-          url:
-            'https://i.scdn.co/image/be6d7f39b75ff62aadc113d4c2142291821bdc0d',
+          url: 'https://i.scdn.co/image/be6d7f39b75ff62aadc113d4c2142291821bdc0d',
           width: 640
         },
         {
           height: 144,
-          url:
-            'https://i.scdn.co/image/1f234198e2d01e415acdc058956993c89f842b32',
+          url: 'https://i.scdn.co/image/1f234198e2d01e415acdc058956993c89f842b32',
           width: 200
         },
         {
           height: 46,
-          url:
-            'https://i.scdn.co/image/f1a5f9fc9ad095d419313308b38f805e42c05dcf',
+          url: 'https://i.scdn.co/image/f1a5f9fc9ad095d419313308b38f805e42c05dcf',
           width: 64
         }
       ],
@@ -9379,26 +9203,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 1469,
-          url:
-            'https://i.scdn.co/image/b2d04f712c91bcf98a28ce1a8c2f674ddb724ec6',
+          url: 'https://i.scdn.co/image/b2d04f712c91bcf98a28ce1a8c2f674ddb724ec6',
           width: 1000
         },
         {
           height: 940,
-          url:
-            'https://i.scdn.co/image/4ca270764861f2e13851b8e5110bb96ba7f39359',
+          url: 'https://i.scdn.co/image/4ca270764861f2e13851b8e5110bb96ba7f39359',
           width: 640
         },
         {
           height: 294,
-          url:
-            'https://i.scdn.co/image/89ecdb230bcc12e980ce58fd88d20cc6dbc5b388',
+          url: 'https://i.scdn.co/image/89ecdb230bcc12e980ce58fd88d20cc6dbc5b388',
           width: 200
         },
         {
           height: 94,
-          url:
-            'https://i.scdn.co/image/2e615b79eb4c945b7a57e241448e681d7f2da8bd',
+          url: 'https://i.scdn.co/image/2e615b79eb4c945b7a57e241448e681d7f2da8bd',
           width: 64
         }
       ],
@@ -9421,26 +9241,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 809,
-          url:
-            'https://i.scdn.co/image/8e9c925577ff4d563f9f12324453be1b5d026494',
+          url: 'https://i.scdn.co/image/8e9c925577ff4d563f9f12324453be1b5d026494',
           width: 1000
         },
         {
           height: 518,
-          url:
-            'https://i.scdn.co/image/37b77aa15c67c4d8763a73301360d405715a7145',
+          url: 'https://i.scdn.co/image/37b77aa15c67c4d8763a73301360d405715a7145',
           width: 640
         },
         {
           height: 162,
-          url:
-            'https://i.scdn.co/image/3b2ae8fdc389ee165b7f5787fd91ae6604ff4fca',
+          url: 'https://i.scdn.co/image/3b2ae8fdc389ee165b7f5787fd91ae6604ff4fca',
           width: 200
         },
         {
           height: 52,
-          url:
-            'https://i.scdn.co/image/fb39aac889247b6528b3bbc85c1e2ef773ad2b47',
+          url: 'https://i.scdn.co/image/fb39aac889247b6528b3bbc85c1e2ef773ad2b47',
           width: 64
         }
       ],
@@ -9463,26 +9279,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 857,
-          url:
-            'https://i.scdn.co/image/10557069b43b1059e6490d062a5d21154a78d69d',
+          url: 'https://i.scdn.co/image/10557069b43b1059e6490d062a5d21154a78d69d',
           width: 689
         },
         {
           height: 796,
-          url:
-            'https://i.scdn.co/image/f6fa63eb8267c9381557adbb37119900c49c3734',
+          url: 'https://i.scdn.co/image/f6fa63eb8267c9381557adbb37119900c49c3734',
           width: 640
         },
         {
           height: 249,
-          url:
-            'https://i.scdn.co/image/634e2cd425103bfd8766a7f31adcaa0bdfedb3ac',
+          url: 'https://i.scdn.co/image/634e2cd425103bfd8766a7f31adcaa0bdfedb3ac',
           width: 200
         },
         {
           height: 80,
-          url:
-            'https://i.scdn.co/image/864692e8803ffa885e34cbcde41acb218019c17e',
+          url: 'https://i.scdn.co/image/864692e8803ffa885e34cbcde41acb218019c17e',
           width: 64
         }
       ],
@@ -9505,26 +9317,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 997,
-          url:
-            'https://i.scdn.co/image/beff5827580bcc4d129cbc0872768095eeba8c14',
+          url: 'https://i.scdn.co/image/beff5827580bcc4d129cbc0872768095eeba8c14',
           width: 1000
         },
         {
           height: 638,
-          url:
-            'https://i.scdn.co/image/dbabf703779789917c4dd1c0e54da62c7a45ce92',
+          url: 'https://i.scdn.co/image/dbabf703779789917c4dd1c0e54da62c7a45ce92',
           width: 640
         },
         {
           height: 199,
-          url:
-            'https://i.scdn.co/image/74761c343bec27c814b8e44e4bc095cbf1b674bb',
+          url: 'https://i.scdn.co/image/74761c343bec27c814b8e44e4bc095cbf1b674bb',
           width: 200
         },
         {
           height: 64,
-          url:
-            'https://i.scdn.co/image/0c30af5647c74fee14fb97981c23b336abbc9f21',
+          url: 'https://i.scdn.co/image/0c30af5647c74fee14fb97981c23b336abbc9f21',
           width: 64
         }
       ],
@@ -9547,26 +9355,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 1224,
-          url:
-            'https://i.scdn.co/image/f3f3a6df9ee1854a32a8a4e635820002c6ef32be',
+          url: 'https://i.scdn.co/image/f3f3a6df9ee1854a32a8a4e635820002c6ef32be',
           width: 1000
         },
         {
           height: 784,
-          url:
-            'https://i.scdn.co/image/4ebffb55a443fb401fe0233fd6c8bb42f381f235',
+          url: 'https://i.scdn.co/image/4ebffb55a443fb401fe0233fd6c8bb42f381f235',
           width: 640
         },
         {
           height: 245,
-          url:
-            'https://i.scdn.co/image/12876b206cc3e3d1133a674c8e02caee88ca5285',
+          url: 'https://i.scdn.co/image/12876b206cc3e3d1133a674c8e02caee88ca5285',
           width: 200
         },
         {
           height: 78,
-          url:
-            'https://i.scdn.co/image/4d3bf8fc93e3e0c7314c38142d38c74959c9f52d',
+          url: 'https://i.scdn.co/image/4d3bf8fc93e3e0c7314c38142d38c74959c9f52d',
           width: 64
         }
       ],
@@ -9589,26 +9393,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 1170,
-          url:
-            'https://i.scdn.co/image/1e7e3ddbe8c3862d32d35aef5e4a763718f1e370',
+          url: 'https://i.scdn.co/image/1e7e3ddbe8c3862d32d35aef5e4a763718f1e370',
           width: 1000
         },
         {
           height: 749,
-          url:
-            'https://i.scdn.co/image/172221e04fef2e038871248b3abdecbcf8f5c131',
+          url: 'https://i.scdn.co/image/172221e04fef2e038871248b3abdecbcf8f5c131',
           width: 640
         },
         {
           height: 234,
-          url:
-            'https://i.scdn.co/image/5ee1c7e5f1a45125ee8315d90ca62e6afb04cc25',
+          url: 'https://i.scdn.co/image/5ee1c7e5f1a45125ee8315d90ca62e6afb04cc25',
           width: 200
         },
         {
           height: 75,
-          url:
-            'https://i.scdn.co/image/afe5d30d0286526a60aa0d37c02d5864eb24f67b',
+          url: 'https://i.scdn.co/image/afe5d30d0286526a60aa0d37c02d5864eb24f67b',
           width: 64
         }
       ],
@@ -9631,20 +9431,17 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 587,
-          url:
-            'https://i.scdn.co/image/5ff43c4d5c1131fd5adcc4c3cab712a7ef044148',
+          url: 'https://i.scdn.co/image/5ff43c4d5c1131fd5adcc4c3cab712a7ef044148',
           width: 640
         },
         {
           height: 275,
-          url:
-            'https://i.scdn.co/image/18b454401b7bf1ae7fe7e713ee0406f9d3246727',
+          url: 'https://i.scdn.co/image/18b454401b7bf1ae7fe7e713ee0406f9d3246727',
           width: 300
         },
         {
           height: 59,
-          url:
-            'https://i.scdn.co/image/a7b0b3eeae2cfbf7419c2c3fa704992c39cf1c62',
+          url: 'https://i.scdn.co/image/a7b0b3eeae2cfbf7419c2c3fa704992c39cf1c62',
           width: 64
         }
       ],
@@ -9667,26 +9464,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 1100,
-          url:
-            'https://i.scdn.co/image/2cf68a5624e8a646d51760740d83be8a3361cb71',
+          url: 'https://i.scdn.co/image/2cf68a5624e8a646d51760740d83be8a3361cb71',
           width: 1000
         },
         {
           height: 704,
-          url:
-            'https://i.scdn.co/image/5a571c35e1840766e3f15dabb42d86adda26da90',
+          url: 'https://i.scdn.co/image/5a571c35e1840766e3f15dabb42d86adda26da90',
           width: 640
         },
         {
           height: 220,
-          url:
-            'https://i.scdn.co/image/d9f7f5448bfe1492337d78c1791ab442f9b8b56a',
+          url: 'https://i.scdn.co/image/d9f7f5448bfe1492337d78c1791ab442f9b8b56a',
           width: 200
         },
         {
           height: 70,
-          url:
-            'https://i.scdn.co/image/5b3f6e1161dff6d711d8d1b0c9a802096aa5b87b',
+          url: 'https://i.scdn.co/image/5b3f6e1161dff6d711d8d1b0c9a802096aa5b87b',
           width: 64
         }
       ],
@@ -9709,26 +9502,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 1250,
-          url:
-            'https://i.scdn.co/image/10d80af483070c9a1d4636a36ca2d1f89289c933',
+          url: 'https://i.scdn.co/image/10d80af483070c9a1d4636a36ca2d1f89289c933',
           width: 1000
         },
         {
           height: 800,
-          url:
-            'https://i.scdn.co/image/0b5b079ad92eac89fad895f309499ff772ce08c1',
+          url: 'https://i.scdn.co/image/0b5b079ad92eac89fad895f309499ff772ce08c1',
           width: 640
         },
         {
           height: 250,
-          url:
-            'https://i.scdn.co/image/d0a244ebffff84aa94682338ca70b5d0e18790fa',
+          url: 'https://i.scdn.co/image/d0a244ebffff84aa94682338ca70b5d0e18790fa',
           width: 200
         },
         {
           height: 80,
-          url:
-            'https://i.scdn.co/image/0fdfd8a3beef84b7bc9cf9191519f6192a54764e',
+          url: 'https://i.scdn.co/image/0fdfd8a3beef84b7bc9cf9191519f6192a54764e',
           width: 64
         }
       ],
@@ -9751,26 +9540,22 @@ const getArtistRelatedArtists: SpotifyApi.ArtistsRelatedArtistsResponse = {
       images: [
         {
           height: 1376,
-          url:
-            'https://i.scdn.co/image/b50aca00cc09b9f036171ea1c2a47a6db8aac968',
+          url: 'https://i.scdn.co/image/b50aca00cc09b9f036171ea1c2a47a6db8aac968',
           width: 1000
         },
         {
           height: 880,
-          url:
-            'https://i.scdn.co/image/da6f2d822801f0af81bde165540f8d6891404a3e',
+          url: 'https://i.scdn.co/image/da6f2d822801f0af81bde165540f8d6891404a3e',
           width: 640
         },
         {
           height: 275,
-          url:
-            'https://i.scdn.co/image/37985e105605e760eb7a86866cc8eeb94b513e23',
+          url: 'https://i.scdn.co/image/37985e105605e760eb7a86866cc8eeb94b513e23',
           width: 200
         },
         {
           height: 88,
-          url:
-            'https://i.scdn.co/image/7931338574dcf8c2ae09dded11f1668b0110c0b0',
+          url: 'https://i.scdn.co/image/7931338574dcf8c2ae09dded11f1668b0110c0b0',
           width: 64
         }
       ],
@@ -9893,8 +9678,7 @@ const severalAudioFeaturesResponse: SpotifyApi.MultipleAudioFeaturesResponse = {
 const featuredPlaylists: SpotifyApi.ListOfFeaturedPlaylistsResponse = {
   message: 'Enjoy a mellow afternoon.',
   playlists: {
-    href:
-      'https://api.spotify.com/v1/browse/featured-playlists?country=SE&timestamp=2015-12-25T15:10:15&offset=0&limit=2',
+    href: 'https://api.spotify.com/v1/browse/featured-playlists?country=SE&timestamp=2015-12-25T15:10:15&offset=0&limit=2',
     items: [
       {
         collaborative: false,
@@ -9902,14 +9686,12 @@ const featuredPlaylists: SpotifyApi.ListOfFeaturedPlaylistsResponse = {
           spotify:
             'http://open.spotify.com/user/spotify/playlist/16BpjqQV1Ey0HeDueNDSYz'
         },
-        href:
-          'https://api.spotify.com/v1/users/spotify/playlists/16BpjqQV1Ey0HeDueNDSYz',
+        href: 'https://api.spotify.com/v1/users/spotify/playlists/16BpjqQV1Ey0HeDueNDSYz',
         id: '16BpjqQV1Ey0HeDueNDSYz',
         images: [
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/6b282f0ad7f5de8c8f04a20268376be638e8241a',
+            url: 'https://i.scdn.co/image/6b282f0ad7f5de8c8f04a20268376be638e8241a',
             width: 300
           }
         ],
@@ -9927,8 +9709,7 @@ const featuredPlaylists: SpotifyApi.ListOfFeaturedPlaylistsResponse = {
         snapshot_id:
           'ymcdjXlXzZPZClmP0Pm4iuHaWk4r5OejEOoCOIstJdfxgYNljKWePUZm2v2PzHJT',
         tracks: {
-          href:
-            'https://api.spotify.com/v1/users/spotify/playlists/16BpjqQV1Ey0HeDueNDSYz/tracks',
+          href: 'https://api.spotify.com/v1/users/spotify/playlists/16BpjqQV1Ey0HeDueNDSYz/tracks',
           total: 111
         },
         type: 'playlist',
@@ -9940,14 +9721,12 @@ const featuredPlaylists: SpotifyApi.ListOfFeaturedPlaylistsResponse = {
           spotify:
             'http://open.spotify.com/user/spotify/playlist/7nUikuZL4MgIXS43cMpQZE'
         },
-        href:
-          'https://api.spotify.com/v1/users/spotify/playlists/7nUikuZL4MgIXS43cMpQZE',
+        href: 'https://api.spotify.com/v1/users/spotify/playlists/7nUikuZL4MgIXS43cMpQZE',
         id: '7nUikuZL4MgIXS43cMpQZE',
         images: [
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/7fbae403e487e03098c1050902e3fb83f9e4a606',
+            url: 'https://i.scdn.co/image/7fbae403e487e03098c1050902e3fb83f9e4a606',
             width: 300
           }
         ],
@@ -9965,8 +9744,7 @@ const featuredPlaylists: SpotifyApi.ListOfFeaturedPlaylistsResponse = {
         snapshot_id:
           'v2Y0q77RziNFIIFIdUrHIw6om2Wqx/kBny4u5REQYj3mcf8EFVVigOdzg8kRTJxU',
         tracks: {
-          href:
-            'https://api.spotify.com/v1/users/spotify/playlists/7nUikuZL4MgIXS43cMpQZE/tracks',
+          href: 'https://api.spotify.com/v1/users/spotify/playlists/7nUikuZL4MgIXS43cMpQZE/tracks',
           total: 22
         },
         type: 'playlist',
@@ -9974,8 +9752,7 @@ const featuredPlaylists: SpotifyApi.ListOfFeaturedPlaylistsResponse = {
       }
     ],
     limit: 2,
-    next:
-      'https://api.spotify.com/v1/browse/featured-playlists?country=SE&timestamp=2015-12-25T15:10:15&offset=2&limit=2',
+    next: 'https://api.spotify.com/v1/browse/featured-playlists?country=SE&timestamp=2015-12-25T15:10:15&offset=2&limit=2',
     offset: 0,
     previous: null,
     total: 13
@@ -9990,8 +9767,7 @@ const featuredPlaylists: SpotifyApi.ListOfFeaturedPlaylistsResponse = {
  */
 const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
   albums: {
-    href:
-      'https://api.spotify.com/v1/browse/new-releases?country=SE&offset=0&limit=20',
+    href: 'https://api.spotify.com/v1/browse/new-releases?country=SE&offset=0&limit=20',
     items: [
       {
         album_type: 'album',
@@ -10062,20 +9838,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/377d0c66cae914111f5ee721853dc68d2cc53556',
+            url: 'https://i.scdn.co/image/377d0c66cae914111f5ee721853dc68d2cc53556',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/54ec202ec205ea6430aefce2b644d934ff0a7036',
+            url: 'https://i.scdn.co/image/54ec202ec205ea6430aefce2b644d934ff0a7036',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/5897d86139c6aa6d579e85c7a49b876c70a59334',
+            url: 'https://i.scdn.co/image/5897d86139c6aa6d579e85c7a49b876c70a59334',
             width: 64
           }
         ],
@@ -10152,20 +9925,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/d6028aea974c75961cb9cdc2263f5d8a8a6582bd',
+            url: 'https://i.scdn.co/image/d6028aea974c75961cb9cdc2263f5d8a8a6582bd',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/adebae7bf6a4a441bc6a5a17ca840f77df6ed3b9',
+            url: 'https://i.scdn.co/image/adebae7bf6a4a441bc6a5a17ca840f77df6ed3b9',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/3b0ddfadf13b9f3e74da93fcb21e4183a4d9fcc8',
+            url: 'https://i.scdn.co/image/3b0ddfadf13b9f3e74da93fcb21e4183a4d9fcc8',
             width: 64
           }
         ],
@@ -10242,20 +10012,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/9cab76ad73ce2adbacbd118ebc632255ce7c1841',
+            url: 'https://i.scdn.co/image/9cab76ad73ce2adbacbd118ebc632255ce7c1841',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/a650b9dadd2b2d66ab9d7788abdcbfab45b2997d',
+            url: 'https://i.scdn.co/image/a650b9dadd2b2d66ab9d7788abdcbfab45b2997d',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/b00a9daeee0a66bd3723d723cce6134cf3c38303',
+            url: 'https://i.scdn.co/image/b00a9daeee0a66bd3723d723cce6134cf3c38303',
             width: 64
           }
         ],
@@ -10332,20 +10099,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/a7f271263055adb87353c76b2e5ebbdec07e92a9',
+            url: 'https://i.scdn.co/image/a7f271263055adb87353c76b2e5ebbdec07e92a9',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/8bc940347ba801f90614d9cda11f995b096cca52',
+            url: 'https://i.scdn.co/image/8bc940347ba801f90614d9cda11f995b096cca52',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/f945ab4ae2c9e9d85dcd6c81cfe012860db9c2bc',
+            url: 'https://i.scdn.co/image/f945ab4ae2c9e9d85dcd6c81cfe012860db9c2bc',
             width: 64
           }
         ],
@@ -10422,20 +10186,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/6ed84deed3993bbdfb644f91cb9db2a85b25da38',
+            url: 'https://i.scdn.co/image/6ed84deed3993bbdfb644f91cb9db2a85b25da38',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/b868b08257b96def9260e1a7e547be11bd8c26b0',
+            url: 'https://i.scdn.co/image/b868b08257b96def9260e1a7e547be11bd8c26b0',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/1760ab1210d0ebbda3094e6945db559b7483a1dd',
+            url: 'https://i.scdn.co/image/1760ab1210d0ebbda3094e6945db559b7483a1dd',
             width: 64
           }
         ],
@@ -10515,20 +10276,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/bf891e3702739cb350352dcac45e4243d809ca92',
+            url: 'https://i.scdn.co/image/bf891e3702739cb350352dcac45e4243d809ca92',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/4930f0ace2e239840f173487b74a16eb2d266eb5',
+            url: 'https://i.scdn.co/image/4930f0ace2e239840f173487b74a16eb2d266eb5',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/d3ece8847b11a0f45a307f60c74006aa01018728',
+            url: 'https://i.scdn.co/image/d3ece8847b11a0f45a307f60c74006aa01018728',
             width: 64
           }
         ],
@@ -10608,20 +10366,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/4f408ce56d89e4ed6cb350e3f93b76d1e4a55cc3',
+            url: 'https://i.scdn.co/image/4f408ce56d89e4ed6cb350e3f93b76d1e4a55cc3',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/29823623b87bff215519b9d744f55f47984cab18',
+            url: 'https://i.scdn.co/image/29823623b87bff215519b9d744f55f47984cab18',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/1e987283293d4a50e52e668649f9e79c4b236790',
+            url: 'https://i.scdn.co/image/1e987283293d4a50e52e668649f9e79c4b236790',
             width: 64
           }
         ],
@@ -10701,20 +10456,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 600,
-            url:
-              'https://i.scdn.co/image/2dacef968af7cd9bc10ad43c10a5866fdaa431fe',
+            url: 'https://i.scdn.co/image/2dacef968af7cd9bc10ad43c10a5866fdaa431fe',
             width: 600
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/860edb16f98ad8c422d65714c999c23c56bdb18a',
+            url: 'https://i.scdn.co/image/860edb16f98ad8c422d65714c999c23c56bdb18a',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/1302a1823a425d24f3f6effa9c149a445cf4e20d',
+            url: 'https://i.scdn.co/image/1302a1823a425d24f3f6effa9c149a445cf4e20d',
             width: 64
           }
         ],
@@ -10789,20 +10541,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/8c02adb97fe766ed2c7cc0e13e445bf987d1edf1',
+            url: 'https://i.scdn.co/image/8c02adb97fe766ed2c7cc0e13e445bf987d1edf1',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/c66a7ab5c04e88a6c7ad5ce9ec21dab15bbcd5e6',
+            url: 'https://i.scdn.co/image/c66a7ab5c04e88a6c7ad5ce9ec21dab15bbcd5e6',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/e9274182ce9999095da6118d83aec90834803ac3',
+            url: 'https://i.scdn.co/image/e9274182ce9999095da6118d83aec90834803ac3',
             width: 64
           }
         ],
@@ -10834,20 +10583,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/892bef68ecad8b6a07181c19ed565b1a7be12009',
+            url: 'https://i.scdn.co/image/892bef68ecad8b6a07181c19ed565b1a7be12009',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/0c3e2c96a9973a82e6ff78ba270421e2db65b4b0',
+            url: 'https://i.scdn.co/image/0c3e2c96a9973a82e6ff78ba270421e2db65b4b0',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/7fb9c038d2628fd2b7bef39610aced6f91d49cff',
+            url: 'https://i.scdn.co/image/7fb9c038d2628fd2b7bef39610aced6f91d49cff',
             width: 64
           }
         ],
@@ -10921,20 +10667,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/4d26ef97cbfe370350770332fdd45e1152425b4e',
+            url: 'https://i.scdn.co/image/4d26ef97cbfe370350770332fdd45e1152425b4e',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/e43b111ee4ed30b17ae40b1c73326a54df53ffc9',
+            url: 'https://i.scdn.co/image/e43b111ee4ed30b17ae40b1c73326a54df53ffc9',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/96c8941a9ead45c01e65fc615ed5a95f13af869f',
+            url: 'https://i.scdn.co/image/96c8941a9ead45c01e65fc615ed5a95f13af869f',
             width: 64
           }
         ],
@@ -11012,25 +10755,21 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/aedf44f75f661d3b15ccef4afe42d4460e9c1df3',
+            url: 'https://i.scdn.co/image/aedf44f75f661d3b15ccef4afe42d4460e9c1df3',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/b541b9adf17d67f0e5dc88b7b4a91c8f05271c79',
+            url: 'https://i.scdn.co/image/b541b9adf17d67f0e5dc88b7b4a91c8f05271c79',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/7e4bdb5457d31d12a0fe191500e1b75b370166f7',
+            url: 'https://i.scdn.co/image/7e4bdb5457d31d12a0fe191500e1b75b370166f7',
             width: 64
           }
         ],
-        name:
-          'Lay It All On Me (feat. Big Sean, Vic Mensa & Ed Sheeran) [Rudi VIP Mix]',
+        name: 'Lay It All On Me (feat. Big Sean, Vic Mensa & Ed Sheeran) [Rudi VIP Mix]',
         type: 'album',
         uri: 'spotify:album:6U4UXePoZz8jI0WAgOY0QK'
       },
@@ -11101,20 +10840,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/96a4ed623f6c79b305e06080a976244baefa36eb',
+            url: 'https://i.scdn.co/image/96a4ed623f6c79b305e06080a976244baefa36eb',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/14f3afa15d40d00db46baa6429fd79bed40a5cdd',
+            url: 'https://i.scdn.co/image/14f3afa15d40d00db46baa6429fd79bed40a5cdd',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/16875c5e3377ae90ea2f6ea9932977961b2ed1d5',
+            url: 'https://i.scdn.co/image/16875c5e3377ae90ea2f6ea9932977961b2ed1d5',
             width: 64
           }
         ],
@@ -11194,20 +10930,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 600,
-            url:
-              'https://i.scdn.co/image/03e10634c4c654cedf1129ddce00f90f35367bb4',
+            url: 'https://i.scdn.co/image/03e10634c4c654cedf1129ddce00f90f35367bb4',
             width: 600
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/aed4e0d36ed4f1b9622c7842b6208008a29f5c85',
+            url: 'https://i.scdn.co/image/aed4e0d36ed4f1b9622c7842b6208008a29f5c85',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/af2ad8bd173eac67935201982d357fc865f1ff7a',
+            url: 'https://i.scdn.co/image/af2ad8bd173eac67935201982d357fc865f1ff7a',
             width: 64
           }
         ],
@@ -11287,20 +11020,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/c08c07f4cee62d88f02c8e3cc9c2f3e3b05451c8',
+            url: 'https://i.scdn.co/image/c08c07f4cee62d88f02c8e3cc9c2f3e3b05451c8',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/9e1757f3f64c632bcab34d7ca586bd46a16999b5',
+            url: 'https://i.scdn.co/image/9e1757f3f64c632bcab34d7ca586bd46a16999b5',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/105fba4aa1f327324cf0fbdebe52ca6a394188d9',
+            url: 'https://i.scdn.co/image/105fba4aa1f327324cf0fbdebe52ca6a394188d9',
             width: 64
           }
         ],
@@ -11377,20 +11107,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/220fe52d445a678b92cacb418fecf9580ab41761',
+            url: 'https://i.scdn.co/image/220fe52d445a678b92cacb418fecf9580ab41761',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/ea4823e62f173366037eacd6cd5ee1406c5f05db',
+            url: 'https://i.scdn.co/image/ea4823e62f173366037eacd6cd5ee1406c5f05db',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/ef351095477677c88ee784939dffff5cf87cce7f',
+            url: 'https://i.scdn.co/image/ef351095477677c88ee784939dffff5cf87cce7f',
             width: 64
           }
         ],
@@ -11467,25 +11194,21 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/bc0d0ff74393abbb232eb04f0a4bb91439b1cbe1',
+            url: 'https://i.scdn.co/image/bc0d0ff74393abbb232eb04f0a4bb91439b1cbe1',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/e071dc624ca44264a8ace9a7bfb8bd1407428862',
+            url: 'https://i.scdn.co/image/e071dc624ca44264a8ace9a7bfb8bd1407428862',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/efd6dadf26d8a9a692478cdd19152e5cc833546e',
+            url: 'https://i.scdn.co/image/efd6dadf26d8a9a692478cdd19152e5cc833546e',
             width: 64
           }
         ],
-        name:
-          "Quentin Tarantino's The Hateful Eight (Original Motion Picture Soundtrack)",
+        name: "Quentin Tarantino's The Hateful Eight (Original Motion Picture Soundtrack)",
         type: 'album',
         uri: 'spotify:album:6YBCE5NFQQTVuZVhBCMnSe'
       },
@@ -11534,25 +11257,21 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/8f20aeb3ce6c9d7714bd76fc474220857ad9cfc3',
+            url: 'https://i.scdn.co/image/8f20aeb3ce6c9d7714bd76fc474220857ad9cfc3',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/1fba47df83950df286cf9cb607b6cf7ada2b0003',
+            url: 'https://i.scdn.co/image/1fba47df83950df286cf9cb607b6cf7ada2b0003',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/e7d622fd9257e62c267d0343db34840a7835b521',
+            url: 'https://i.scdn.co/image/e7d622fd9257e62c267d0343db34840a7835b521',
             width: 64
           }
         ],
-        name:
-          'Star Wars: The Force Awakens (Original Motion Picture Soundtrack)',
+        name: 'Star Wars: The Force Awakens (Original Motion Picture Soundtrack)',
         type: 'album',
         uri: 'spotify:album:4RndEmppoOEWuTGSFQOqJs'
       },
@@ -11625,20 +11344,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/7bbb0eb112150c76c27d6ed1fead3c53a02ca303',
+            url: 'https://i.scdn.co/image/7bbb0eb112150c76c27d6ed1fead3c53a02ca303',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/690157ca7a732698f46c815e295d2bafe6492d83',
+            url: 'https://i.scdn.co/image/690157ca7a732698f46c815e295d2bafe6492d83',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/1297f1ffa9875ed7e18f9a44d86768f75589bea2',
+            url: 'https://i.scdn.co/image/1297f1ffa9875ed7e18f9a44d86768f75589bea2',
             width: 64
           }
         ],
@@ -11715,20 +11431,17 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/c82b30ae6e4a240bd705e5c1111778d5425df98a',
+            url: 'https://i.scdn.co/image/c82b30ae6e4a240bd705e5c1111778d5425df98a',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/5f746a9db4250f544e24d0094a46422d521c6c90',
+            url: 'https://i.scdn.co/image/5f746a9db4250f544e24d0094a46422d521c6c90',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/19cd283556d61505b8066c0735916395c252c57a',
+            url: 'https://i.scdn.co/image/19cd283556d61505b8066c0735916395c252c57a',
             width: 64
           }
         ],
@@ -11738,8 +11451,7 @@ const newReleases: SpotifyApi.ListOfNewReleasesResponse = {
       }
     ],
     limit: 20,
-    next:
-      'https://api.spotify.com/v1/browse/new-releases?country=SE&offset=20&limit=20',
+    next: 'https://api.spotify.com/v1/browse/new-releases?country=SE&offset=20&limit=20',
     offset: 0,
     previous: null,
     total: 500
@@ -11761,8 +11473,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 275,
-            url:
-              'https://t.scdn.co/media/derived/toplists_11160599e6a04ac5d6f2757f5511778f_0_0_275_275.jpg',
+            url: 'https://t.scdn.co/media/derived/toplists_11160599e6a04ac5d6f2757f5511778f_0_0_275_275.jpg',
             width: 275
           }
         ],
@@ -11786,8 +11497,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: null,
-            url:
-              'https://t.scdn.co/media/categories/yearinmusic2015_274x274.png',
+            url: 'https://t.scdn.co/media/categories/yearinmusic2015_274x274.png',
             width: null
           }
         ],
@@ -11799,8 +11509,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/original/mood-274x274_976986a31ac8c49794cbdc7246fd5ad7_274x274.jpg',
+            url: 'https://t.scdn.co/media/original/mood-274x274_976986a31ac8c49794cbdc7246fd5ad7_274x274.jpg',
             width: 274
           }
         ],
@@ -11824,8 +11533,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/derived/pop-274x274_447148649685019f5e2a03a39e78ba52_0_0_274_274.jpg',
+            url: 'https://t.scdn.co/media/derived/pop-274x274_447148649685019f5e2a03a39e78ba52_0_0_274_274.jpg',
             width: 274
           }
         ],
@@ -11837,8 +11545,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/derived/trending-274x274_7b238f7217985e79d3664f2734347b98_0_0_274_274.jpg',
+            url: 'https://t.scdn.co/media/derived/trending-274x274_7b238f7217985e79d3664f2734347b98_0_0_274_274.jpg',
             width: 274
           }
         ],
@@ -11850,8 +11557,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/original/genre-images-square-274x274_5e50d72b846a198fcd2ca9b3aef5f0c8_274x274.jpg',
+            url: 'https://t.scdn.co/media/original/genre-images-square-274x274_5e50d72b846a198fcd2ca9b3aef5f0c8_274x274.jpg',
             width: 274
           }
         ],
@@ -11863,8 +11569,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/derived/rock_9ce79e0a4ef901bbd10494f5b855d3cc_0_0_274_274.jpg',
+            url: 'https://t.scdn.co/media/derived/rock_9ce79e0a4ef901bbd10494f5b855d3cc_0_0_274_274.jpg',
             width: 274
           }
         ],
@@ -11876,8 +11581,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/derived/indie-274x274_add35b2b767ff7f3897262ad86809bdb_0_0_274_274.jpg',
+            url: 'https://t.scdn.co/media/derived/indie-274x274_add35b2b767ff7f3897262ad86809bdb_0_0_274_274.jpg',
             width: 274
           }
         ],
@@ -11889,8 +11593,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/derived/edm-274x274_0ef612604200a9c14995432994455a6d_0_0_274_274.jpg',
+            url: 'https://t.scdn.co/media/derived/edm-274x274_0ef612604200a9c14995432994455a6d_0_0_274_274.jpg',
             width: 274
           }
         ],
@@ -11902,8 +11605,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/derived/chill-274x274_4c46374f007813dd10b37e8d8fd35b4b_0_0_274_274.jpg',
+            url: 'https://t.scdn.co/media/derived/chill-274x274_4c46374f007813dd10b37e8d8fd35b4b_0_0_274_274.jpg',
             width: 274
           }
         ],
@@ -11915,8 +11617,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/original/dinner_1b6506abba0ba52c54e6d695c8571078_274x274.jpg',
+            url: 'https://t.scdn.co/media/original/dinner_1b6506abba0ba52c54e6d695c8571078_274x274.jpg',
             width: 274
           }
         ],
@@ -11928,8 +11629,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/derived/sleep-274x274_0d4f836af8fab7bf31526968073e671c_0_0_274_274.jpg',
+            url: 'https://t.scdn.co/media/derived/sleep-274x274_0d4f836af8fab7bf31526968073e671c_0_0_274_274.jpg',
             width: 274
           }
         ],
@@ -11941,8 +11641,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/original/hip-274_0a661854d61e29eace5fe63f73495e68_274x274.jpg',
+            url: 'https://t.scdn.co/media/original/hip-274_0a661854d61e29eace5fe63f73495e68_274x274.jpg',
             width: 274
           }
         ],
@@ -11954,8 +11653,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/derived/latin-274x274_befbbd1fbb8e045491576e317cb16cdf_0_0_274_274.jpg',
+            url: 'https://t.scdn.co/media/derived/latin-274x274_befbbd1fbb8e045491576e317cb16cdf_0_0_274_274.jpg',
             width: 274
           }
         ],
@@ -11979,8 +11677,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/derived/r-b-274x274_fd56efa72f4f63764b011b68121581d8_0_0_274_274.jpg',
+            url: 'https://t.scdn.co/media/derived/r-b-274x274_fd56efa72f4f63764b011b68121581d8_0_0_274_274.jpg',
             width: 274
           }
         ],
@@ -11992,8 +11689,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/derived/icon-274x274_6a35972b380f65dc348e0c798fe626a4_0_0_274_274.jpg',
+            url: 'https://t.scdn.co/media/derived/icon-274x274_6a35972b380f65dc348e0c798fe626a4_0_0_274_274.jpg',
             width: 274
           }
         ],
@@ -12005,8 +11701,7 @@ const listOfCategories: SpotifyApi.MultipleCategoriesResponse = {
         icons: [
           {
             height: 274,
-            url:
-              'https://t.scdn.co/media/derived/folk-274x274_ced3f75528ac61faf505863f7d7fae64_0_0_274_274.jpg',
+            url: 'https://t.scdn.co/media/derived/folk-274x274_ced3f75528ac61faf505863f7d7fae64_0_0_274_274.jpg',
             width: 274
           }
         ],
@@ -12033,8 +11728,7 @@ const category: SpotifyApi.SingleCategoryResponse = {
   icons: [
     {
       height: 274,
-      url:
-        'https://t.scdn.co/media/derived/rock_9ce79e0a4ef901bbd10494f5b855d3cc_0_0_274_274.jpg',
+      url: 'https://t.scdn.co/media/derived/rock_9ce79e0a4ef901bbd10494f5b855d3cc_0_0_274_274.jpg',
       width: 274
     }
   ],
@@ -12050,8 +11744,7 @@ const category: SpotifyApi.SingleCategoryResponse = {
  */
 const categoryPlaylists: SpotifyApi.CategoryPlaylistsResponse = {
   playlists: {
-    href:
-      'https://api.spotify.com/v1/browse/categories/party/playlists?country=BR&offset=0&limit=2',
+    href: 'https://api.spotify.com/v1/browse/categories/party/playlists?country=BR&offset=0&limit=2',
     items: [
       {
         collaborative: false,
@@ -12059,14 +11752,12 @@ const categoryPlaylists: SpotifyApi.CategoryPlaylistsResponse = {
           spotify:
             'http://open.spotify.com/user/spotifybrazilian/playlist/6U9RHRz1G477YpMNeLy9uI'
         },
-        href:
-          'https://api.spotify.com/v1/users/spotifybrazilian/playlists/6U9RHRz1G477YpMNeLy9uI',
+        href: 'https://api.spotify.com/v1/users/spotifybrazilian/playlists/6U9RHRz1G477YpMNeLy9uI',
         id: '6U9RHRz1G477YpMNeLy9uI',
         images: [
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/510c519ae934ea4bb26219277f8c1a859e8cb01a',
+            url: 'https://i.scdn.co/image/510c519ae934ea4bb26219277f8c1a859e8cb01a',
             width: 300
           }
         ],
@@ -12084,8 +11775,7 @@ const categoryPlaylists: SpotifyApi.CategoryPlaylistsResponse = {
         snapshot_id:
           '+jMowNjnBWpQqnkgYk47IRKrEsXLxUXR348Mtg/+kZWjLkpS4HTADpzyV6X/iIJm',
         tracks: {
-          href:
-            'https://api.spotify.com/v1/users/spotifybrazilian/playlists/6U9RHRz1G477YpMNeLy9uI/tracks',
+          href: 'https://api.spotify.com/v1/users/spotifybrazilian/playlists/6U9RHRz1G477YpMNeLy9uI/tracks',
           total: 100
         },
         type: 'playlist',
@@ -12097,14 +11787,12 @@ const categoryPlaylists: SpotifyApi.CategoryPlaylistsResponse = {
           spotify:
             'http://open.spotify.com/user/spotifybrazilian/playlist/4k7EZPI3uKMz4aRRrLVfen'
         },
-        href:
-          'https://api.spotify.com/v1/users/spotifybrazilian/playlists/4k7EZPI3uKMz4aRRrLVfen',
+        href: 'https://api.spotify.com/v1/users/spotifybrazilian/playlists/4k7EZPI3uKMz4aRRrLVfen',
         id: '4k7EZPI3uKMz4aRRrLVfen',
         images: [
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/1ec2655266c18dc62a39a270cd89a875705733a2',
+            url: 'https://i.scdn.co/image/1ec2655266c18dc62a39a270cd89a875705733a2',
             width: 300
           }
         ],
@@ -12122,8 +11810,7 @@ const categoryPlaylists: SpotifyApi.CategoryPlaylistsResponse = {
         snapshot_id:
           'JWtQF9AcG8yXA/xIihTpZNxJuVdcJ0UwPZQrkRi8kP2om0nZJNg/WvwAz1TMBdlX',
         tracks: {
-          href:
-            'https://api.spotify.com/v1/users/spotifybrazilian/playlists/4k7EZPI3uKMz4aRRrLVfen/tracks',
+          href: 'https://api.spotify.com/v1/users/spotifybrazilian/playlists/4k7EZPI3uKMz4aRRrLVfen/tracks',
           total: 100
         },
         type: 'playlist',
@@ -12131,8 +11818,7 @@ const categoryPlaylists: SpotifyApi.CategoryPlaylistsResponse = {
       }
     ],
     limit: 2,
-    next:
-      'https://api.spotify.com/v1/browse/categories/party/playlists?country=BR&offset=2&limit=2',
+    next: 'https://api.spotify.com/v1/browse/categories/party/playlists?country=BR&offset=2&limit=2',
     offset: 0,
     previous: null,
     total: 79
@@ -12188,20 +11874,17 @@ const followedArtists: SpotifyApi.UsersFollowedArtistsResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/81716e1e7397e8213f943f6bc34df32025abbbf2',
+            url: 'https://i.scdn.co/image/81716e1e7397e8213f943f6bc34df32025abbbf2',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/4415b0213e0b4fa4c2ee54cb5fb8d547558c7c05',
+            url: 'https://i.scdn.co/image/4415b0213e0b4fa4c2ee54cb5fb8d547558c7c05',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/47d4847098235891b983de21ea2629015632cc89',
+            url: 'https://i.scdn.co/image/47d4847098235891b983de21ea2629015632cc89',
             width: 64
           }
         ],
@@ -12224,26 +11907,22 @@ const followedArtists: SpotifyApi.UsersFollowedArtistsResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/ce6f6717f07c969ec41f0c45bf29b9c1f312f9d4',
+            url: 'https://i.scdn.co/image/ce6f6717f07c969ec41f0c45bf29b9c1f312f9d4',
             width: 960
           },
           {
             height: 427,
-            url:
-              'https://i.scdn.co/image/bf35aa3fd5bbfdcefac0b1120bc950cc1903dab7',
+            url: 'https://i.scdn.co/image/bf35aa3fd5bbfdcefac0b1120bc950cc1903dab7',
             width: 640
           },
           {
             height: 133,
-            url:
-              'https://i.scdn.co/image/2ad4e34ef6341ac8c57c5d4a48507b70234d5bda',
+            url: 'https://i.scdn.co/image/2ad4e34ef6341ac8c57c5d4a48507b70234d5bda',
             width: 200
           },
           {
             height: 43,
-            url:
-              'https://i.scdn.co/image/b0a8ffe5baa974df1cf4f4abbf0ad4037eb14472',
+            url: 'https://i.scdn.co/image/b0a8ffe5baa974df1cf4f4abbf0ad4037eb14472',
             width: 64
           }
         ],
@@ -12253,8 +11932,7 @@ const followedArtists: SpotifyApi.UsersFollowedArtistsResponse = {
         uri: 'spotify:artist:1oM1vgebNTCZmVYwC3YYl8'
       }
     ],
-    next:
-      'https://api.spotify.com/v1/me/following?type=artist&after=1oM1vgebNTCZmVYwC3YYl8&limit=2',
+    next: 'https://api.spotify.com/v1/me/following?type=artist&after=1oM1vgebNTCZmVYwC3YYl8&limit=2',
     total: 10,
     cursors: {
       after: '1oM1vgebNTCZmVYwC3YYl8'
@@ -12338,20 +12016,17 @@ const getSavedTracks: SpotifyApi.UsersSavedTracksResponse = {
           images: [
             {
               height: 640,
-              url:
-                'https://i.scdn.co/image/c0fb10c0253dbd63dc063afb2dedc17922da72bb',
+              url: 'https://i.scdn.co/image/c0fb10c0253dbd63dc063afb2dedc17922da72bb',
               width: 640
             },
             {
               height: 300,
-              url:
-                'https://i.scdn.co/image/3bb609bb7cb6b63d90ac8cc9f30164cd1dba421e',
+              url: 'https://i.scdn.co/image/3bb609bb7cb6b63d90ac8cc9f30164cd1dba421e',
               width: 300
             },
             {
               height: 64,
-              url:
-                'https://i.scdn.co/image/c18d91c939997d3a33251fc7a85cbf552795ecb1',
+              url: 'https://i.scdn.co/image/c18d91c939997d3a33251fc7a85cbf552795ecb1',
               width: 64
             }
           ],
@@ -12405,20 +12080,17 @@ const getSavedTracks: SpotifyApi.UsersSavedTracksResponse = {
           images: [
             {
               height: 640,
-              url:
-                'https://i.scdn.co/image/c0fb10c0253dbd63dc063afb2dedc17922da72bb',
+              url: 'https://i.scdn.co/image/c0fb10c0253dbd63dc063afb2dedc17922da72bb',
               width: 640
             },
             {
               height: 300,
-              url:
-                'https://i.scdn.co/image/3bb609bb7cb6b63d90ac8cc9f30164cd1dba421e',
+              url: 'https://i.scdn.co/image/3bb609bb7cb6b63d90ac8cc9f30164cd1dba421e',
               width: 300
             },
             {
               height: 64,
-              url:
-                'https://i.scdn.co/image/c18d91c939997d3a33251fc7a85cbf552795ecb1',
+              url: 'https://i.scdn.co/image/c18d91c939997d3a33251fc7a85cbf552795ecb1',
               width: 64
             }
           ],
@@ -12472,20 +12144,17 @@ const getSavedTracks: SpotifyApi.UsersSavedTracksResponse = {
           images: [
             {
               height: 640,
-              url:
-                'https://i.scdn.co/image/c0fb10c0253dbd63dc063afb2dedc17922da72bb',
+              url: 'https://i.scdn.co/image/c0fb10c0253dbd63dc063afb2dedc17922da72bb',
               width: 640
             },
             {
               height: 300,
-              url:
-                'https://i.scdn.co/image/3bb609bb7cb6b63d90ac8cc9f30164cd1dba421e',
+              url: 'https://i.scdn.co/image/3bb609bb7cb6b63d90ac8cc9f30164cd1dba421e',
               width: 300
             },
             {
               height: 64,
-              url:
-                'https://i.scdn.co/image/c18d91c939997d3a33251fc7a85cbf552795ecb1',
+              url: 'https://i.scdn.co/image/c18d91c939997d3a33251fc7a85cbf552795ecb1',
               width: 64
             }
           ],
@@ -12539,20 +12208,17 @@ const getSavedTracks: SpotifyApi.UsersSavedTracksResponse = {
           images: [
             {
               height: 640,
-              url:
-                'https://i.scdn.co/image/c0fb10c0253dbd63dc063afb2dedc17922da72bb',
+              url: 'https://i.scdn.co/image/c0fb10c0253dbd63dc063afb2dedc17922da72bb',
               width: 640
             },
             {
               height: 300,
-              url:
-                'https://i.scdn.co/image/3bb609bb7cb6b63d90ac8cc9f30164cd1dba421e',
+              url: 'https://i.scdn.co/image/3bb609bb7cb6b63d90ac8cc9f30164cd1dba421e',
               width: 300
             },
             {
               height: 64,
-              url:
-                'https://i.scdn.co/image/c18d91c939997d3a33251fc7a85cbf552795ecb1',
+              url: 'https://i.scdn.co/image/c18d91c939997d3a33251fc7a85cbf552795ecb1',
               width: 64
             }
           ],
@@ -12606,20 +12272,17 @@ const getSavedTracks: SpotifyApi.UsersSavedTracksResponse = {
           images: [
             {
               height: 640,
-              url:
-                'https://i.scdn.co/image/c0fb10c0253dbd63dc063afb2dedc17922da72bb',
+              url: 'https://i.scdn.co/image/c0fb10c0253dbd63dc063afb2dedc17922da72bb',
               width: 640
             },
             {
               height: 300,
-              url:
-                'https://i.scdn.co/image/3bb609bb7cb6b63d90ac8cc9f30164cd1dba421e',
+              url: 'https://i.scdn.co/image/3bb609bb7cb6b63d90ac8cc9f30164cd1dba421e',
               width: 300
             },
             {
               height: 64,
-              url:
-                'https://i.scdn.co/image/c18d91c939997d3a33251fc7a85cbf552795ecb1',
+              url: 'https://i.scdn.co/image/c18d91c939997d3a33251fc7a85cbf552795ecb1',
               width: 64
             }
           ],
@@ -12735,13 +12398,11 @@ const usersSavedAlbums: SpotifyApi.UsersSavedAlbumsResponse = {
         ],
         copyrights: [
           {
-            text:
-              '(C) 2013 Soblue Music Group AB, Under exclusive license to Universal Music AB',
+            text: '(C) 2013 Soblue Music Group AB, Under exclusive license to Universal Music AB',
             type: 'C'
           },
           {
-            text:
-              '(P) 2013 Soblue Music Group AB, Under exclusive license to Universal Music AB',
+            text: '(P) 2013 Soblue Music Group AB, Under exclusive license to Universal Music AB',
             type: 'P'
           }
         ],
@@ -12757,20 +12418,17 @@ const usersSavedAlbums: SpotifyApi.UsersSavedAlbumsResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/ccbb1e3bea2461e69783895e880965b171e29f4c',
+            url: 'https://i.scdn.co/image/ccbb1e3bea2461e69783895e880965b171e29f4c',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/2210b7d23f320a2cab2736bd3b3b948415dd21d8',
+            url: 'https://i.scdn.co/image/2210b7d23f320a2cab2736bd3b3b948415dd21d8',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/609153aca7f4760136d97fbaccdb4ec0757e4c9e',
+            url: 'https://i.scdn.co/image/609153aca7f4760136d97fbaccdb4ec0757e4c9e',
             width: 64
           }
         ],
@@ -12779,8 +12437,7 @@ const usersSavedAlbums: SpotifyApi.UsersSavedAlbumsResponse = {
         release_date: '2013-01-01',
         release_date_precision: 'day',
         tracks: {
-          href:
-            'https://api.spotify.com/v1/albums/5m4VYOPoIpkV0XgOiRKkWC/tracks?offset=0&limit=50',
+          href: 'https://api.spotify.com/v1/albums/5m4VYOPoIpkV0XgOiRKkWC/tracks?offset=0&limit=50',
           items: [
             {
               artists: [
@@ -12789,8 +12446,7 @@ const usersSavedAlbums: SpotifyApi.UsersSavedAlbumsResponse = {
                     spotify:
                       'https://open.spotify.com/artist/58RMTlPJKbmpmVk1AmRK3h'
                   },
-                  href:
-                    'https://api.spotify.com/v1/artists/58RMTlPJKbmpmVk1AmRK3h',
+                  href: 'https://api.spotify.com/v1/artists/58RMTlPJKbmpmVk1AmRK3h',
                   id: '58RMTlPJKbmpmVk1AmRK3h',
                   name: 'Abidaz',
                   type: 'artist',
@@ -12801,8 +12457,7 @@ const usersSavedAlbums: SpotifyApi.UsersSavedAlbumsResponse = {
                     spotify:
                       'https://open.spotify.com/artist/1l63szZeUpN1m87MOD1u7K'
                   },
-                  href:
-                    'https://api.spotify.com/v1/artists/1l63szZeUpN1m87MOD1u7K',
+                  href: 'https://api.spotify.com/v1/artists/1l63szZeUpN1m87MOD1u7K',
                   id: '1l63szZeUpN1m87MOD1u7K',
                   name: 'Chapee',
                   type: 'artist',
@@ -12813,8 +12468,7 @@ const usersSavedAlbums: SpotifyApi.UsersSavedAlbumsResponse = {
                     spotify:
                       'https://open.spotify.com/artist/1VLf7Ncxb5Jga6eyd3jh6K'
                   },
-                  href:
-                    'https://api.spotify.com/v1/artists/1VLf7Ncxb5Jga6eyd3jh6K',
+                  href: 'https://api.spotify.com/v1/artists/1VLf7Ncxb5Jga6eyd3jh6K',
                   id: '1VLf7Ncxb5Jga6eyd3jh6K',
                   name: 'C.U.P',
                   type: 'artist',
@@ -12855,8 +12509,7 @@ const usersSavedAlbums: SpotifyApi.UsersSavedAlbumsResponse = {
                     spotify:
                       'https://open.spotify.com/artist/58RMTlPJKbmpmVk1AmRK3h'
                   },
-                  href:
-                    'https://api.spotify.com/v1/artists/58RMTlPJKbmpmVk1AmRK3h',
+                  href: 'https://api.spotify.com/v1/artists/58RMTlPJKbmpmVk1AmRK3h',
                   id: '58RMTlPJKbmpmVk1AmRK3h',
                   name: 'Abidaz',
                   type: 'artist',
@@ -12954,20 +12607,17 @@ const usersTopArtists: SpotifyApi.UsersTopArtistsResponse = {
       images: [
         {
           height: 640,
-          url:
-            'https://i.scdn.co/image/8ec6329ea80912effd2a7788a932bd59ff5842ff',
+          url: 'https://i.scdn.co/image/8ec6329ea80912effd2a7788a932bd59ff5842ff',
           width: 640
         },
         {
           height: 320,
-          url:
-            'https://i.scdn.co/image/cfc97d0e49529141efc22fb9aa766c2887d79ba2',
+          url: 'https://i.scdn.co/image/cfc97d0e49529141efc22fb9aa766c2887d79ba2',
           width: 320
         },
         {
           height: 160,
-          url:
-            'https://i.scdn.co/image/efb71bf852c51426bee57c42d1cfb9f46749df4e',
+          url: 'https://i.scdn.co/image/efb71bf852c51426bee57c42d1cfb9f46749df4e',
           width: 160
         }
       ],
@@ -12995,26 +12645,22 @@ const usersTopArtists: SpotifyApi.UsersTopArtistsResponse = {
       images: [
         {
           height: 714,
-          url:
-            'https://i.scdn.co/image/7a79a4f7ef164f418034d6fe5e53be24123610bf',
+          url: 'https://i.scdn.co/image/7a79a4f7ef164f418034d6fe5e53be24123610bf',
           width: 999
         },
         {
           height: 457,
-          url:
-            'https://i.scdn.co/image/9f1519e9e53a61d88655d9203f9524d363157b31',
+          url: 'https://i.scdn.co/image/9f1519e9e53a61d88655d9203f9524d363157b31',
           width: 640
         },
         {
           height: 143,
-          url:
-            'https://i.scdn.co/image/3c1436cf75d5c7f2ba027a914e4970a100e9150a',
+          url: 'https://i.scdn.co/image/3c1436cf75d5c7f2ba027a914e4970a100e9150a',
           width: 200
         },
         {
           height: 46,
-          url:
-            'https://i.scdn.co/image/d1711c38b18f473e805a296755931c99b9c85671',
+          url: 'https://i.scdn.co/image/d1711c38b18f473e805a296755931c99b9c85671',
           width: 64
         }
       ],
@@ -13051,25 +12697,21 @@ const usersTopTracks: SpotifyApi.UsersTopTracksResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/d013904153a1c3771a7f851132b090254c39a51b',
+            url: 'https://i.scdn.co/image/d013904153a1c3771a7f851132b090254c39a51b',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/84b9940cb99bf1072d553158c6e23426cb13b789',
+            url: 'https://i.scdn.co/image/84b9940cb99bf1072d553158c6e23426cb13b789',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/65234ee4a5155e1e9848d73c9a5d4167640c5442',
+            url: 'https://i.scdn.co/image/65234ee4a5155e1e9848d73c9a5d4167640c5442',
             width: 64
           }
         ],
-        name:
-          'CAN\'T STOP THE FEELING! (Original Song from DreamWorks Animation\'s "TROLLS")',
+        name: 'CAN\'T STOP THE FEELING! (Original Song from DreamWorks Animation\'s "TROLLS")',
         type: 'album',
         uri: 'spotify:album:40LbnfieVTWtHrK24WQeEB'
       },
@@ -13097,8 +12739,7 @@ const usersTopTracks: SpotifyApi.UsersTopTracksResponse = {
       href: 'https://api.spotify.com/v1/tracks/6JV2JOEocMgcZxYSZelKcc',
       id: '6JV2JOEocMgcZxYSZelKcc',
       is_playable: true,
-      name:
-        'CAN\'T STOP THE FEELING! (Original Song from DreamWorks Animation\'s "TROLLS")',
+      name: 'CAN\'T STOP THE FEELING! (Original Song from DreamWorks Animation\'s "TROLLS")',
       popularity: 89,
       preview_url:
         'https://p.scdn.co/mp3-preview/9127f47e7e5265f51ab9e1a8d5d8edb9b7cb91a5',
@@ -13117,20 +12758,17 @@ const usersTopTracks: SpotifyApi.UsersTopTracksResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/5ba38a31cba7dad300b8e0faa9855831e56d5aa8',
+            url: 'https://i.scdn.co/image/5ba38a31cba7dad300b8e0faa9855831e56d5aa8',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/f2ff9436752a06bdbb37f932526d30d0d48faa62',
+            url: 'https://i.scdn.co/image/f2ff9436752a06bdbb37f932526d30d0d48faa62',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/bf9b129dcae3ff55d28c6cb637a31fda11bf19c4',
+            url: 'https://i.scdn.co/image/bf9b129dcae3ff55d28c6cb637a31fda11bf19c4',
             width: 64
           }
         ],
@@ -13205,96 +12843,97 @@ const usersTopTracks: SpotifyApi.UsersTopTracksResponse = {
  * GET /v1/recommendations
  * https://developer.spotify.com/get-recommendations/
  */
-const recommendationsBasedOnSeeds: SpotifyApi.RecommendationsFromSeedsResponse = {
-  tracks: [
-    {
-      artists: [
-        {
-          external_urls: {
-            spotify: 'https://open.spotify.com/artist/134GdR5tUtxJrf8cpsfpyY'
+const recommendationsBasedOnSeeds: SpotifyApi.RecommendationsFromSeedsResponse =
+  {
+    tracks: [
+      {
+        artists: [
+          {
+            external_urls: {
+              spotify: 'https://open.spotify.com/artist/134GdR5tUtxJrf8cpsfpyY'
+            },
+            href: 'https://api.spotify.com/v1/artists/134GdR5tUtxJrf8cpsfpyY',
+            id: '134GdR5tUtxJrf8cpsfpyY',
+            name: 'Elliphant',
+            type: 'artist',
+            uri: 'spotify:artist:134GdR5tUtxJrf8cpsfpyY'
           },
-          href: 'https://api.spotify.com/v1/artists/134GdR5tUtxJrf8cpsfpyY',
-          id: '134GdR5tUtxJrf8cpsfpyY',
-          name: 'Elliphant',
-          type: 'artist',
-          uri: 'spotify:artist:134GdR5tUtxJrf8cpsfpyY'
+          {
+            external_urls: {
+              spotify: 'https://open.spotify.com/artist/1D2oK3cJRq97OXDzu77BFR'
+            },
+            href: 'https://api.spotify.com/v1/artists/1D2oK3cJRq97OXDzu77BFR',
+            id: '1D2oK3cJRq97OXDzu77BFR',
+            name: 'Ras Fraser Jr.',
+            type: 'artist',
+            uri: 'spotify:artist:1D2oK3cJRq97OXDzu77BFR'
+          }
+        ],
+        disc_number: 1,
+        duration_ms: 199133,
+        explicit: false,
+        external_urls: {
+          spotify: 'https://open.spotify.com/track/1TKYPzH66GwsqyJFKFkBHQ'
         },
-        {
-          external_urls: {
-            spotify: 'https://open.spotify.com/artist/1D2oK3cJRq97OXDzu77BFR'
-          },
-          href: 'https://api.spotify.com/v1/artists/1D2oK3cJRq97OXDzu77BFR',
-          id: '1D2oK3cJRq97OXDzu77BFR',
-          name: 'Ras Fraser Jr.',
-          type: 'artist',
-          uri: 'spotify:artist:1D2oK3cJRq97OXDzu77BFR'
-        }
-      ],
-      disc_number: 1,
-      duration_ms: 199133,
-      explicit: false,
-      external_urls: {
-        spotify: 'https://open.spotify.com/track/1TKYPzH66GwsqyJFKFkBHQ'
+        href: 'https://api.spotify.com/v1/tracks/1TKYPzH66GwsqyJFKFkBHQ',
+        id: '1TKYPzH66GwsqyJFKFkBHQ',
+        is_playable: true,
+        name: 'Music Is Life',
+        preview_url:
+          'https://p.scdn.co/mp3-preview/546099103387186dfe16743a33edd77e52cec738',
+        track_number: 1,
+        type: 'track',
+        uri: 'spotify:track:1TKYPzH66GwsqyJFKFkBHQ'
       },
-      href: 'https://api.spotify.com/v1/tracks/1TKYPzH66GwsqyJFKFkBHQ',
-      id: '1TKYPzH66GwsqyJFKFkBHQ',
-      is_playable: true,
-      name: 'Music Is Life',
-      preview_url:
-        'https://p.scdn.co/mp3-preview/546099103387186dfe16743a33edd77e52cec738',
-      track_number: 1,
-      type: 'track',
-      uri: 'spotify:track:1TKYPzH66GwsqyJFKFkBHQ'
-    },
-    {
-      artists: [
-        {
-          external_urls: {
-            spotify: 'https://open.spotify.com/artist/1VBflYyxBhnDc9uVib98rw'
-          },
-          href: 'https://api.spotify.com/v1/artists/1VBflYyxBhnDc9uVib98rw',
-          id: '1VBflYyxBhnDc9uVib98rw',
-          name: 'Icona Pop',
-          type: 'artist',
-          uri: 'spotify:artist:1VBflYyxBhnDc9uVib98rw'
-        }
-      ],
-      disc_number: 1,
-      duration_ms: 187026,
-      explicit: false,
-      external_urls: {
-        spotify: 'https://open.spotify.com/track/15iosIuxC3C53BgsM5Uggs'
+      {
+        artists: [
+          {
+            external_urls: {
+              spotify: 'https://open.spotify.com/artist/1VBflYyxBhnDc9uVib98rw'
+            },
+            href: 'https://api.spotify.com/v1/artists/1VBflYyxBhnDc9uVib98rw',
+            id: '1VBflYyxBhnDc9uVib98rw',
+            name: 'Icona Pop',
+            type: 'artist',
+            uri: 'spotify:artist:1VBflYyxBhnDc9uVib98rw'
+          }
+        ],
+        disc_number: 1,
+        duration_ms: 187026,
+        explicit: false,
+        external_urls: {
+          spotify: 'https://open.spotify.com/track/15iosIuxC3C53BgsM5Uggs'
+        },
+        href: 'https://api.spotify.com/v1/tracks/15iosIuxC3C53BgsM5Uggs',
+        id: '15iosIuxC3C53BgsM5Uggs',
+        is_playable: true,
+        name: 'All Night',
+        preview_url:
+          'https://p.scdn.co/mp3-preview/9ee589fa7fe4e96bad3483c20b3405fb59776424',
+        track_number: 2,
+        type: 'track',
+        uri: 'spotify:track:15iosIuxC3C53BgsM5Uggs'
+      }
+    ],
+    seeds: [
+      {
+        initialPoolSize: 500,
+        afterFilteringSize: 380,
+        afterRelinkingSize: 365,
+        href: 'https://api.spotify.com/v1/artists/4NHQUGzhtTLFvgF5SZesLK',
+        id: '4NHQUGzhtTLFvgF5SZesLK',
+        type: 'artist'
       },
-      href: 'https://api.spotify.com/v1/tracks/15iosIuxC3C53BgsM5Uggs',
-      id: '15iosIuxC3C53BgsM5Uggs',
-      is_playable: true,
-      name: 'All Night',
-      preview_url:
-        'https://p.scdn.co/mp3-preview/9ee589fa7fe4e96bad3483c20b3405fb59776424',
-      track_number: 2,
-      type: 'track',
-      uri: 'spotify:track:15iosIuxC3C53BgsM5Uggs'
-    }
-  ],
-  seeds: [
-    {
-      initialPoolSize: 500,
-      afterFilteringSize: 380,
-      afterRelinkingSize: 365,
-      href: 'https://api.spotify.com/v1/artists/4NHQUGzhtTLFvgF5SZesLK',
-      id: '4NHQUGzhtTLFvgF5SZesLK',
-      type: 'artist'
-    },
-    {
-      initialPoolSize: 250,
-      afterFilteringSize: 172,
-      afterRelinkingSize: 144,
-      href: 'https://api.spotify.com/v1/tracks/0c6xIDDpzE81m2q797ordA',
-      id: '0c6xIDDpzE81m2q797ordA',
-      type: 'track'
-    }
-  ]
-};
+      {
+        initialPoolSize: 250,
+        afterFilteringSize: 172,
+        afterRelinkingSize: 144,
+        href: 'https://api.spotify.com/v1/tracks/0c6xIDDpzE81m2q797ordA',
+        id: '0c6xIDDpzE81m2q797ordA',
+        type: 'track'
+      }
+    ]
+  };
 
 /**
  * Get available genre seeds
@@ -13441,8 +13080,7 @@ const availableGenreSeeds: SpotifyApi.AvailableGenreSeedsResponse = {
  */
 const searchAlbums: SpotifyApi.AlbumSearchResponse = {
   albums: {
-    href:
-      'https://api.spotify.com/v1/search?query=Californication&offset=20&limit=2&type=album',
+    href: 'https://api.spotify.com/v1/search?query=Californication&offset=20&limit=2&type=album',
     items: [
       {
         album_type: 'album',
@@ -13515,25 +13153,21 @@ const searchAlbums: SpotifyApi.AlbumSearchResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/7a048f1f93f967d3458361970a079648b231767f',
+            url: 'https://i.scdn.co/image/7a048f1f93f967d3458361970a079648b231767f',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/8cab5da41d6446e5878d92a25a04c4283a512647',
+            url: 'https://i.scdn.co/image/8cab5da41d6446e5878d92a25a04c4283a512647',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/4f4c4de0b215d8ae5d3d239fe4b4fc26e8fd9d8e',
+            url: 'https://i.scdn.co/image/4f4c4de0b215d8ae5d3d239fe4b4fc26e8fd9d8e',
             width: 64
           }
         ],
-        name:
-          'Californication (Karaoke Version) (Karaoke Hits of The Red Hot Chili Peppers)',
+        name: 'Californication (Karaoke Version) (Karaoke Hits of The Red Hot Chili Peppers)',
         type: 'album',
         uri: 'spotify:album:0ceQvLxLMxAo2VLtphFXnq'
       },
@@ -13609,32 +13243,27 @@ const searchAlbums: SpotifyApi.AlbumSearchResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/6d5dd24845ed51b795cb6d10898076989a0bdb87',
+            url: 'https://i.scdn.co/image/6d5dd24845ed51b795cb6d10898076989a0bdb87',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/e81dff6c380773f6fc1b5997ca5c2b5506b145e9',
+            url: 'https://i.scdn.co/image/e81dff6c380773f6fc1b5997ca5c2b5506b145e9',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/b5e832623b8fa8d4e4c91b4aa1cdc82a35e4c471',
+            url: 'https://i.scdn.co/image/b5e832623b8fa8d4e4c91b4aa1cdc82a35e4c471',
             width: 64
           }
         ],
-        name:
-          'Californication (Karaoke Version) (In the Style of Red Hot Chili Peppers)',
+        name: 'Californication (Karaoke Version) (In the Style of Red Hot Chili Peppers)',
         type: 'album',
         uri: 'spotify:album:65b1E2nNuRD2o0PVr8fFv1'
       }
     ],
     limit: 2,
-    next:
-      'https://api.spotify.com/v1/search?query=Californication&offset=22&limit=2&type=album',
+    next: 'https://api.spotify.com/v1/search?query=Californication&offset=22&limit=2&type=album',
     offset: 20,
     previous:
       'https://api.spotify.com/v1/search?query=Californication&offset=18&limit=2&type=album',
@@ -13650,8 +13279,7 @@ const searchAlbums: SpotifyApi.AlbumSearchResponse = {
  */
 const searchArtists: SpotifyApi.ArtistSearchResponse = {
   artists: {
-    href:
-      'https://api.spotify.com/v1/search?query=tania+bowra&offset=0&limit=20&type=artist',
+    href: 'https://api.spotify.com/v1/search?query=tania+bowra&offset=0&limit=20&type=artist',
     items: [
       {
         external_urls: {
@@ -13667,20 +13295,17 @@ const searchArtists: SpotifyApi.ArtistSearchResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/f2798ddab0c7b76dc2d270b65c4f67ddef7f6718',
+            url: 'https://i.scdn.co/image/f2798ddab0c7b76dc2d270b65c4f67ddef7f6718',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/b414091165ea0f4172089c2fc67bb35aa37cfc55',
+            url: 'https://i.scdn.co/image/b414091165ea0f4172089c2fc67bb35aa37cfc55',
             width: 300
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/8522fc78be4bf4e83fea8e67bb742e7d3dfe21b4',
+            url: 'https://i.scdn.co/image/8522fc78be4bf4e83fea8e67bb742e7d3dfe21b4',
             width: 64
           }
         ],
@@ -13706,8 +13331,7 @@ const searchArtists: SpotifyApi.ArtistSearchResponse = {
  */
 const searchPlaylists: SpotifyApi.PlaylistSearchResponse = {
   playlists: {
-    href:
-      'https://api.spotify.com/v1/search?query=Summer&offset=20&limit=2&type=playlist',
+    href: 'https://api.spotify.com/v1/search?query=Summer&offset=20&limit=2&type=playlist',
     items: [
       {
         collaborative: false,
@@ -13715,26 +13339,22 @@ const searchPlaylists: SpotifyApi.PlaylistSearchResponse = {
           spotify:
             'http://open.spotify.com/user/twistoffame/playlist/4atqr0nDMUxQFLd09yhk9w'
         },
-        href:
-          'https://api.spotify.com/v1/users/twistoffame/playlists/4atqr0nDMUxQFLd09yhk9w',
+        href: 'https://api.spotify.com/v1/users/twistoffame/playlists/4atqr0nDMUxQFLd09yhk9w',
         id: '4atqr0nDMUxQFLd09yhk9w',
         images: [
           {
             height: 640,
-            url:
-              'https://mosaic.scdn.co/640/4e1d108995a6947bfc6b1d728f0fcd5b4c5ec64444e09ba9156ae93324850b27f17fe7523178d05dfd3cac76a8f1f3cab516f06873eeec16977efdf0c3c226ca1b710078b9f2d9b01c9fdd0c7823c80d',
+            url: 'https://mosaic.scdn.co/640/4e1d108995a6947bfc6b1d728f0fcd5b4c5ec64444e09ba9156ae93324850b27f17fe7523178d05dfd3cac76a8f1f3cab516f06873eeec16977efdf0c3c226ca1b710078b9f2d9b01c9fdd0c7823c80d',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://mosaic.scdn.co/300/4e1d108995a6947bfc6b1d728f0fcd5b4c5ec64444e09ba9156ae93324850b27f17fe7523178d05dfd3cac76a8f1f3cab516f06873eeec16977efdf0c3c226ca1b710078b9f2d9b01c9fdd0c7823c80d',
+            url: 'https://mosaic.scdn.co/300/4e1d108995a6947bfc6b1d728f0fcd5b4c5ec64444e09ba9156ae93324850b27f17fe7523178d05dfd3cac76a8f1f3cab516f06873eeec16977efdf0c3c226ca1b710078b9f2d9b01c9fdd0c7823c80d',
             width: 300
           },
           {
             height: 60,
-            url:
-              'https://mosaic.scdn.co/60/4e1d108995a6947bfc6b1d728f0fcd5b4c5ec64444e09ba9156ae93324850b27f17fe7523178d05dfd3cac76a8f1f3cab516f06873eeec16977efdf0c3c226ca1b710078b9f2d9b01c9fdd0c7823c80d',
+            url: 'https://mosaic.scdn.co/60/4e1d108995a6947bfc6b1d728f0fcd5b4c5ec64444e09ba9156ae93324850b27f17fe7523178d05dfd3cac76a8f1f3cab516f06873eeec16977efdf0c3c226ca1b710078b9f2d9b01c9fdd0c7823c80d',
             width: 60
           }
         ],
@@ -13752,8 +13372,7 @@ const searchPlaylists: SpotifyApi.PlaylistSearchResponse = {
         snapshot_id:
           '4Hfz5J478TU3Iljnxc5qXAJt/mCS8Q92XNvbRJjd1CPDjiDAP4Aj+3PZKYT5VxZ6',
         tracks: {
-          href:
-            'https://api.spotify.com/v1/users/twistoffame/playlists/4atqr0nDMUxQFLd09yhk9w/tracks',
+          href: 'https://api.spotify.com/v1/users/twistoffame/playlists/4atqr0nDMUxQFLd09yhk9w/tracks',
           total: 116
         },
         type: 'playlist',
@@ -13765,26 +13384,22 @@ const searchPlaylists: SpotifyApi.PlaylistSearchResponse = {
           spotify:
             'http://open.spotify.com/user/1174077483/playlist/3fAKyVYIkAiinuipRUGJHj'
         },
-        href:
-          'https://api.spotify.com/v1/users/1174077483/playlists/3fAKyVYIkAiinuipRUGJHj',
+        href: 'https://api.spotify.com/v1/users/1174077483/playlists/3fAKyVYIkAiinuipRUGJHj',
         id: '3fAKyVYIkAiinuipRUGJHj',
         images: [
           {
             height: 640,
-            url:
-              'https://mosaic.scdn.co/640/5112bb05919320d47d5011d2479515392e995a208a46ad36789d2eba454e16caffca4fb994f5f64cf3cf87bfde0748d389702a69e0ba01f6091e2403f844302197c69972032ba43f3cc73e25f2f562e0',
+            url: 'https://mosaic.scdn.co/640/5112bb05919320d47d5011d2479515392e995a208a46ad36789d2eba454e16caffca4fb994f5f64cf3cf87bfde0748d389702a69e0ba01f6091e2403f844302197c69972032ba43f3cc73e25f2f562e0',
             width: 640
           },
           {
             height: 300,
-            url:
-              'https://mosaic.scdn.co/300/5112bb05919320d47d5011d2479515392e995a208a46ad36789d2eba454e16caffca4fb994f5f64cf3cf87bfde0748d389702a69e0ba01f6091e2403f844302197c69972032ba43f3cc73e25f2f562e0',
+            url: 'https://mosaic.scdn.co/300/5112bb05919320d47d5011d2479515392e995a208a46ad36789d2eba454e16caffca4fb994f5f64cf3cf87bfde0748d389702a69e0ba01f6091e2403f844302197c69972032ba43f3cc73e25f2f562e0',
             width: 300
           },
           {
             height: 60,
-            url:
-              'https://mosaic.scdn.co/60/5112bb05919320d47d5011d2479515392e995a208a46ad36789d2eba454e16caffca4fb994f5f64cf3cf87bfde0748d389702a69e0ba01f6091e2403f844302197c69972032ba43f3cc73e25f2f562e0',
+            url: 'https://mosaic.scdn.co/60/5112bb05919320d47d5011d2479515392e995a208a46ad36789d2eba454e16caffca4fb994f5f64cf3cf87bfde0748d389702a69e0ba01f6091e2403f844302197c69972032ba43f3cc73e25f2f562e0',
             width: 60
           }
         ],
@@ -13802,8 +13417,7 @@ const searchPlaylists: SpotifyApi.PlaylistSearchResponse = {
         snapshot_id:
           '4hO+Np6z7Pvla+BDmNGTP8cOuBjPcnY0YhpQdH9Kj2AvuvhyokjcIXLhw59Ufsof',
         tracks: {
-          href:
-            'https://api.spotify.com/v1/users/1174077483/playlists/3fAKyVYIkAiinuipRUGJHj/tracks',
+          href: 'https://api.spotify.com/v1/users/1174077483/playlists/3fAKyVYIkAiinuipRUGJHj/tracks',
           total: 162
         },
         type: 'playlist',
@@ -13811,8 +13425,7 @@ const searchPlaylists: SpotifyApi.PlaylistSearchResponse = {
       }
     ],
     limit: 2,
-    next:
-      'https://api.spotify.com/v1/search?query=Summer&offset=22&limit=2&type=playlist',
+    next: 'https://api.spotify.com/v1/search?query=Summer&offset=22&limit=2&type=playlist',
     offset: 20,
     previous:
       'https://api.spotify.com/v1/search?query=Summer&offset=18&limit=2&type=playlist',
@@ -13828,8 +13441,7 @@ const searchPlaylists: SpotifyApi.PlaylistSearchResponse = {
  */
 const searchTracks: SpotifyApi.TrackSearchResponse = {
   tracks: {
-    href:
-      'https://api.spotify.com/v1/search?query=Summer&offset=20&limit=2&type=track',
+    href: 'https://api.spotify.com/v1/search?query=Summer&offset=20&limit=2&type=track',
     items: [
       {
         album: {
@@ -13898,20 +13510,17 @@ const searchTracks: SpotifyApi.TrackSearchResponse = {
           images: [
             {
               height: 640,
-              url:
-                'https://i.scdn.co/image/4d26ef97cbfe370350770332fdd45e1152425b4e',
+              url: 'https://i.scdn.co/image/4d26ef97cbfe370350770332fdd45e1152425b4e',
               width: 640
             },
             {
               height: 300,
-              url:
-                'https://i.scdn.co/image/e43b111ee4ed30b17ae40b1c73326a54df53ffc9',
+              url: 'https://i.scdn.co/image/e43b111ee4ed30b17ae40b1c73326a54df53ffc9',
               width: 300
             },
             {
               height: 64,
-              url:
-                'https://i.scdn.co/image/96c8941a9ead45c01e65fc615ed5a95f13af869f',
+              url: 'https://i.scdn.co/image/96c8941a9ead45c01e65fc615ed5a95f13af869f',
               width: 64
             }
           ],
@@ -14088,20 +13697,17 @@ const searchTracks: SpotifyApi.TrackSearchResponse = {
           images: [
             {
               height: 640,
-              url:
-                'https://i.scdn.co/image/4d26ef97cbfe370350770332fdd45e1152425b4e',
+              url: 'https://i.scdn.co/image/4d26ef97cbfe370350770332fdd45e1152425b4e',
               width: 640
             },
             {
               height: 300,
-              url:
-                'https://i.scdn.co/image/e43b111ee4ed30b17ae40b1c73326a54df53ffc9',
+              url: 'https://i.scdn.co/image/e43b111ee4ed30b17ae40b1c73326a54df53ffc9',
               width: 300
             },
             {
               height: 64,
-              url:
-                'https://i.scdn.co/image/96c8941a9ead45c01e65fc615ed5a95f13af869f',
+              url: 'https://i.scdn.co/image/96c8941a9ead45c01e65fc615ed5a95f13af869f',
               width: 64
             }
           ],
@@ -14213,8 +13819,7 @@ const searchTracks: SpotifyApi.TrackSearchResponse = {
       }
     ],
     limit: 2,
-    next:
-      'https://api.spotify.com/v1/search?query=Summer&offset=22&limit=2&type=track',
+    next: 'https://api.spotify.com/v1/search?query=Summer&offset=22&limit=2&type=track',
     offset: 20,
     previous:
       'https://api.spotify.com/v1/search?query=Summer&offset=18&limit=2&type=track',
@@ -14482,20 +14087,17 @@ const tracks: SpotifyApi.MultipleTracksResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/8e13218039f81b000553e25522a7f0d7a0600f2e',
+            url: 'https://i.scdn.co/image/8e13218039f81b000553e25522a7f0d7a0600f2e',
             width: 629
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/8c1e066b5d1045038437d92815d49987f519e44f',
+            url: 'https://i.scdn.co/image/8c1e066b5d1045038437d92815d49987f519e44f',
             width: 295
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/d49268a8fc0768084f4750cf1647709e89a27172',
+            url: 'https://i.scdn.co/image/d49268a8fc0768084f4750cf1647709e89a27172',
             width: 63
           }
         ],
@@ -14661,20 +14263,17 @@ const tracks: SpotifyApi.MultipleTracksResponse = {
         images: [
           {
             height: 640,
-            url:
-              'https://i.scdn.co/image/8e13218039f81b000553e25522a7f0d7a0600f2e',
+            url: 'https://i.scdn.co/image/8e13218039f81b000553e25522a7f0d7a0600f2e',
             width: 629
           },
           {
             height: 300,
-            url:
-              'https://i.scdn.co/image/8c1e066b5d1045038437d92815d49987f519e44f',
+            url: 'https://i.scdn.co/image/8c1e066b5d1045038437d92815d49987f519e44f',
             width: 295
           },
           {
             height: 64,
-            url:
-              'https://i.scdn.co/image/d49268a8fc0768084f4750cf1647709e89a27172',
+            url: 'https://i.scdn.co/image/d49268a8fc0768084f4750cf1647709e89a27172',
             width: 63
           }
         ],
@@ -14794,8 +14393,7 @@ const userProfile: SpotifyApi.UserProfileResponse = {
   images: [
     {
       height: null,
-      url:
-        'http://profile-images.scdn.co/images/userprofile/default/3d8a0ed1317df75d99d152a60494a78bfd30c37f',
+      url: 'http://profile-images.scdn.co/images/userprofile/default/3d8a0ed1317df75d99d152a60494a78bfd30c37f',
       width: null
     }
   ],
@@ -14818,14 +14416,12 @@ const usersPlaylists: SpotifyApi.ListOfUsersPlaylistsResponse = {
         spotify:
           'http://open.spotify.com/user/wizzler/playlist/6yRf9SJ1YiAhNAu7UCwgXQ'
       },
-      href:
-        'https://api.spotify.com/v1/users/wizzler/playlists/6yRf9SJ1YiAhNAu7UCwgXQ',
+      href: 'https://api.spotify.com/v1/users/wizzler/playlists/6yRf9SJ1YiAhNAu7UCwgXQ',
       id: '6yRf9SJ1YiAhNAu7UCwgXQ',
       images: [
         {
           height: 640,
-          url:
-            'https://i.scdn.co/image/5c383056e25a3e3ec858151afb70afe763c00f9b',
+          url: 'https://i.scdn.co/image/5c383056e25a3e3ec858151afb70afe763c00f9b',
           width: 640
         }
       ],
@@ -14843,8 +14439,7 @@ const usersPlaylists: SpotifyApi.ListOfUsersPlaylistsResponse = {
       snapshot_id:
         'WlQppvajE5kH/Xt5cHfHxJ6mSsFckwYixA06q7y1asdUz+m5v7pq6xb1f0FiFa7I',
       tracks: {
-        href:
-          'https://api.spotify.com/v1/users/wizzler/playlists/6yRf9SJ1YiAhNAu7UCwgXQ/tracks',
+        href: 'https://api.spotify.com/v1/users/wizzler/playlists/6yRf9SJ1YiAhNAu7UCwgXQ/tracks',
         total: 1
       },
       type: 'playlist',
@@ -14856,14 +14451,12 @@ const usersPlaylists: SpotifyApi.ListOfUsersPlaylistsResponse = {
         spotify:
           'http://open.spotify.com/user/wizzler/playlist/3FJd21jWvCjGCLx7eKrext'
       },
-      href:
-        'https://api.spotify.com/v1/users/wizzler/playlists/3FJd21jWvCjGCLx7eKrext',
+      href: 'https://api.spotify.com/v1/users/wizzler/playlists/3FJd21jWvCjGCLx7eKrext',
       id: '3FJd21jWvCjGCLx7eKrext',
       images: [
         {
           height: 300,
-          url:
-            'https://i.scdn.co/image/15858d38fdac4af890dcc634f4946c5bf83c0915',
+          url: 'https://i.scdn.co/image/15858d38fdac4af890dcc634f4946c5bf83c0915',
           width: 300
         }
       ],
@@ -14881,8 +14474,7 @@ const usersPlaylists: SpotifyApi.ListOfUsersPlaylistsResponse = {
       snapshot_id:
         'LO0O/RGsDLEgeDC3xVR4HisMNsDqoPLE8QBRqllyvevTJ09tFWIUbjrYoEJbUhCa',
       tracks: {
-        href:
-          'https://api.spotify.com/v1/users/wizzler/playlists/3FJd21jWvCjGCLx7eKrext/tracks',
+        href: 'https://api.spotify.com/v1/users/wizzler/playlists/3FJd21jWvCjGCLx7eKrext/tracks',
         total: 33
       },
       type: 'playlist',
@@ -14911,14 +14503,12 @@ const currentUsersPlaylists: SpotifyApi.ListOfUsersPlaylistsResponse = {
         spotify:
           'http://open.spotify.com/user/wizzler/playlist/6yRf9SJ1YiAhNAu7UCwgXQ'
       },
-      href:
-        'https://api.spotify.com/v1/users/wizzler/playlists/6yRf9SJ1YiAhNAu7UCwgXQ',
+      href: 'https://api.spotify.com/v1/users/wizzler/playlists/6yRf9SJ1YiAhNAu7UCwgXQ',
       id: '6yRf9SJ1YiAhNAu7UCwgXQ',
       images: [
         {
           height: 640,
-          url:
-            'https://i.scdn.co/image/5c383056e25a3e3ec858151afb70afe763c00f9b',
+          url: 'https://i.scdn.co/image/5c383056e25a3e3ec858151afb70afe763c00f9b',
           width: 640
         }
       ],
@@ -14936,8 +14526,7 @@ const currentUsersPlaylists: SpotifyApi.ListOfUsersPlaylistsResponse = {
       snapshot_id:
         'WlQppvajE5kH/Xt5cHfHxJ6mSsFckwYixA06q7y1asdUz+m5v7pq6xb1f0FiFa7I',
       tracks: {
-        href:
-          'https://api.spotify.com/v1/users/wizzler/playlists/6yRf9SJ1YiAhNAu7UCwgXQ/tracks',
+        href: 'https://api.spotify.com/v1/users/wizzler/playlists/6yRf9SJ1YiAhNAu7UCwgXQ/tracks',
         total: 1
       },
       type: 'playlist',
@@ -14949,14 +14538,12 @@ const currentUsersPlaylists: SpotifyApi.ListOfUsersPlaylistsResponse = {
         spotify:
           'http://open.spotify.com/user/wizzler/playlist/3FJd21jWvCjGCLx7eKrext'
       },
-      href:
-        'https://api.spotify.com/v1/users/wizzler/playlists/3FJd21jWvCjGCLx7eKrext',
+      href: 'https://api.spotify.com/v1/users/wizzler/playlists/3FJd21jWvCjGCLx7eKrext',
       id: '3FJd21jWvCjGCLx7eKrext',
       images: [
         {
           height: 300,
-          url:
-            'https://i.scdn.co/image/15858d38fdac4af890dcc634f4946c5bf83c0915',
+          url: 'https://i.scdn.co/image/15858d38fdac4af890dcc634f4946c5bf83c0915',
           width: 300
         }
       ],
@@ -14974,8 +14561,7 @@ const currentUsersPlaylists: SpotifyApi.ListOfUsersPlaylistsResponse = {
       snapshot_id:
         'LO0O/RGsDLEgeDC3xVR4HisMNsDqoPLE8QBRqllyvevTJ09tFWIUbjrYoEJbUhCa',
       tracks: {
-        href:
-          'https://api.spotify.com/v1/users/wizzler/playlists/3FJd21jWvCjGCLx7eKrext/tracks',
+        href: 'https://api.spotify.com/v1/users/wizzler/playlists/3FJd21jWvCjGCLx7eKrext/tracks',
         total: 33
       },
       type: 'playlist',
@@ -15006,8 +14592,7 @@ const playlist: SpotifyApi.SinglePlaylistResponse = {
     href: null,
     total: 0
   },
-  href:
-    'https://api.spotify.com/v1/users/physicaltunes/playlists/0r6srTg2RFfBWba9WZ6Dlq',
+  href: 'https://api.spotify.com/v1/users/physicaltunes/playlists/0r6srTg2RFfBWba9WZ6Dlq',
   id: '0r6srTg2RFfBWba9WZ6Dlq',
   images: [
     {
@@ -15030,8 +14615,7 @@ const playlist: SpotifyApi.SinglePlaylistResponse = {
   snapshot_id:
     'Cy9RoIj+cxQzYP1IYy/QX3DT07he1nKjjk/R1LoR0FwVO9NErLfzJofaJzQYb2kq',
   tracks: {
-    href:
-      'https://api.spotify.com/v1/users/physicaltunes/playlists/0r6srTg2RFfBWba9WZ6Dlq/tracks?offset=0&limit=100',
+    href: 'https://api.spotify.com/v1/users/physicaltunes/playlists/0r6srTg2RFfBWba9WZ6Dlq/tracks?offset=0&limit=100',
     items: [
       {
         added_at: '2015-10-05T06:04:05Z',
@@ -15118,20 +14702,17 @@ const playlist: SpotifyApi.SinglePlaylistResponse = {
             images: [
               {
                 height: 640,
-                url:
-                  'https://i.scdn.co/image/4adbb659aac44f3eb198e0d7adb85dcf3faf2578',
+                url: 'https://i.scdn.co/image/4adbb659aac44f3eb198e0d7adb85dcf3faf2578',
                 width: 640
               },
               {
                 height: 300,
-                url:
-                  'https://i.scdn.co/image/42cda2065e164df3f923737f3f40b0a26c6b6bd5',
+                url: 'https://i.scdn.co/image/42cda2065e164df3f923737f3f40b0a26c6b6bd5',
                 width: 300
               },
               {
                 height: 64,
-                url:
-                  'https://i.scdn.co/image/6fdee9084e91faaa23bbf5880ad3cf5988aea438',
+                url: 'https://i.scdn.co/image/6fdee9084e91faaa23bbf5880ad3cf5988aea438',
                 width: 64
               }
             ],
@@ -15312,20 +14893,17 @@ const playlist: SpotifyApi.SinglePlaylistResponse = {
             images: [
               {
                 height: 575,
-                url:
-                  'https://i.scdn.co/image/b455d0dba3b95e1a2550d293e6e6443dc68c7a76',
+                url: 'https://i.scdn.co/image/b455d0dba3b95e1a2550d293e6e6443dc68c7a76',
                 width: 640
               },
               {
                 height: 270,
-                url:
-                  'https://i.scdn.co/image/5da3b3f3d5ac24aaaf2e4c9d7042d5091f6fef2e',
+                url: 'https://i.scdn.co/image/5da3b3f3d5ac24aaaf2e4c9d7042d5091f6fef2e',
                 width: 300
               },
               {
                 height: 58,
-                url:
-                  'https://i.scdn.co/image/ee18c4134b0979437f042ee7b3b4d4a78719bedc',
+                url: 'https://i.scdn.co/image/ee18c4134b0979437f042ee7b3b4d4a78719bedc',
                 width: 64
               }
             ],
@@ -15505,20 +15083,17 @@ const playlist: SpotifyApi.SinglePlaylistResponse = {
             images: [
               {
                 height: 640,
-                url:
-                  'https://i.scdn.co/image/43660a1f9fd70e3463a782e5f7948a54f4e4cc99',
+                url: 'https://i.scdn.co/image/43660a1f9fd70e3463a782e5f7948a54f4e4cc99',
                 width: 640
               },
               {
                 height: 300,
-                url:
-                  'https://i.scdn.co/image/517be4be20d34be9a9b27e1ff72d974a3ad86238',
+                url: 'https://i.scdn.co/image/517be4be20d34be9a9b27e1ff72d974a3ad86238',
                 width: 300
               },
               {
                 height: 64,
-                url:
-                  'https://i.scdn.co/image/427ac24b200fb7c6ae2a9d62ea499309702d8675',
+                url: 'https://i.scdn.co/image/427ac24b200fb7c6ae2a9d62ea499309702d8675',
                 width: 64
               }
             ],
@@ -15649,8 +15224,7 @@ const playlist: SpotifyApi.SinglePlaylistResponse = {
  * https://developer.spotify.com/web-api/get-playlists-tracks/
  */
 const playlistTracks: SpotifyApi.PlaylistTrackResponse = {
-  href:
-    'https://api.spotify.com/v1/users/spotify_espa%C3%B1a/playlists/21THa8j9TaSGuXYNBU5tsC/tracks?offset=0&limit=3',
+  href: 'https://api.spotify.com/v1/users/spotify_espa%C3%B1a/playlists/21THa8j9TaSGuXYNBU5tsC/tracks?offset=0&limit=3',
   items: [
     {
       added_at: '2015-12-09T23:12:56Z',
@@ -15734,20 +15308,17 @@ const playlistTracks: SpotifyApi.PlaylistTrackResponse = {
           images: [
             {
               height: 543,
-              url:
-                'https://i.scdn.co/image/e7fda36ee273b819e4aa12dd1d362c04fe1ec087',
+              url: 'https://i.scdn.co/image/e7fda36ee273b819e4aa12dd1d362c04fe1ec087',
               width: 640
             },
             {
               height: 255,
-              url:
-                'https://i.scdn.co/image/d7347a32de62dcb1bcac5fa4d0ad9d1d5c7e688e',
+              url: 'https://i.scdn.co/image/d7347a32de62dcb1bcac5fa4d0ad9d1d5c7e688e',
               width: 300
             },
             {
               height: 54,
-              url:
-                'https://i.scdn.co/image/bfb8f8395b8983013dea49d1f18563d4f22476ce',
+              url: 'https://i.scdn.co/image/bfb8f8395b8983013dea49d1f18563d4f22476ce',
               width: 64
             }
           ],
@@ -15941,20 +15512,17 @@ const playlistTracks: SpotifyApi.PlaylistTrackResponse = {
           images: [
             {
               height: 640,
-              url:
-                'https://i.scdn.co/image/f104b4e08885330e5747047635127a965b748d4d',
+              url: 'https://i.scdn.co/image/f104b4e08885330e5747047635127a965b748d4d',
               width: 640
             },
             {
               height: 300,
-              url:
-                'https://i.scdn.co/image/738aeecd73221be81a6277b9925b36ee078aa66d',
+              url: 'https://i.scdn.co/image/738aeecd73221be81a6277b9925b36ee078aa66d',
               width: 300
             },
             {
               height: 64,
-              url:
-                'https://i.scdn.co/image/f47c9a5a7eb92d86c9f1ad4bf599648cd3b76e8d',
+              url: 'https://i.scdn.co/image/f47c9a5a7eb92d86c9f1ad4bf599648cd3b76e8d',
               width: 64
             }
           ],
@@ -16090,20 +15658,17 @@ const playlistTracks: SpotifyApi.PlaylistTrackResponse = {
           images: [
             {
               height: 640,
-              url:
-                'https://i.scdn.co/image/6538912b146e0dd3a4d981801cc89216f1480648',
+              url: 'https://i.scdn.co/image/6538912b146e0dd3a4d981801cc89216f1480648',
               width: 640
             },
             {
               height: 300,
-              url:
-                'https://i.scdn.co/image/01d1c656b0af77059ca0450c30380c80f761cc15',
+              url: 'https://i.scdn.co/image/01d1c656b0af77059ca0450c30380c80f761cc15',
               width: 300
             },
             {
               height: 64,
-              url:
-                'https://i.scdn.co/image/2774d8f8aab91ea59688c5461e7c6cc8fe38af22',
+              url: 'https://i.scdn.co/image/2774d8f8aab91ea59688c5461e7c6cc8fe38af22',
               width: 64
             }
           ],
@@ -16156,8 +15721,7 @@ const playlistTracks: SpotifyApi.PlaylistTrackResponse = {
     }
   ],
   limit: 3,
-  next:
-    'https://api.spotify.com/v1/users/spotify_espa%C3%B1a/playlists/21THa8j9TaSGuXYNBU5tsC/tracks?offset=3&limit=3',
+  next: 'https://api.spotify.com/v1/users/spotify_espa%C3%B1a/playlists/21THa8j9TaSGuXYNBU5tsC/tracks?offset=3&limit=3',
   offset: 0,
   previous: null,
   total: 69
@@ -16180,8 +15744,7 @@ const newPlaylist: SpotifyApi.CreatePlaylistResponse = {
     href: null,
     total: 0
   },
-  href:
-    'https://api.spotify.com/v1/users/physicaltunes/playlists/7tlEEvpdUKuXsS1EAHYKnD',
+  href: 'https://api.spotify.com/v1/users/physicaltunes/playlists/7tlEEvpdUKuXsS1EAHYKnD',
   id: '7tlEEvpdUKuXsS1EAHYKnD',
   images: [],
   name: 'New Cool Playlist',
@@ -16198,8 +15761,7 @@ const newPlaylist: SpotifyApi.CreatePlaylistResponse = {
   snapshot_id:
     '6ZasQLSA1dudU/rJlMKbTESXYRont3Bh8XwhSCGfUI3+bDjCXG8CWycbzWo4mxGu',
   tracks: {
-    href:
-      'https://api.spotify.com/v1/users/physicaltunes/playlists/7tlEEvpdUKuXsS1EAHYKnD/tracks',
+    href: 'https://api.spotify.com/v1/users/physicaltunes/playlists/7tlEEvpdUKuXsS1EAHYKnD/tracks',
     items: [],
     limit: 100,
     next: null,
@@ -16278,95 +15840,97 @@ const checkUserFollowsPlaylist: SpotifyApi.UsersFollowPlaylistResponse = [
  * GET /v1/me/player/recently-played
  * https://developer.spotify.com/web-api/web-api-personalization-endpoints/get-recently-played/
  */
-const getMyRecentlyPlayedTracks: SpotifyApi.UsersRecentlyPlayedTracksResponse = {
-  items: [
-    {
-      track: {
-        artists: [
-          {
-            external_urls: {
-              spotify: 'https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb'
-            },
-            href: 'https://api.spotify.com/v1/artists/5INjqkS1o8h1imAzPqGZBb',
-            id: '5INjqkS1o8h1imAzPqGZBb',
-            name: 'Tame Impala',
-            type: 'artist',
-            uri: 'spotify:artist:5INjqkS1o8h1imAzPqGZBb'
-          }
-        ],
-        available_markets: ['CA', 'MX', 'US'],
-        disc_number: 1,
-        duration_ms: 108546,
-        explicit: false,
-        external_urls: {
-          spotify: 'https://open.spotify.com/track/2gNfxysfBRfl9Lvi9T3v6R'
+const getMyRecentlyPlayedTracks: SpotifyApi.UsersRecentlyPlayedTracksResponse =
+  {
+    items: [
+      {
+        track: {
+          artists: [
+            {
+              external_urls: {
+                spotify:
+                  'https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb'
+              },
+              href: 'https://api.spotify.com/v1/artists/5INjqkS1o8h1imAzPqGZBb',
+              id: '5INjqkS1o8h1imAzPqGZBb',
+              name: 'Tame Impala',
+              type: 'artist',
+              uri: 'spotify:artist:5INjqkS1o8h1imAzPqGZBb'
+            }
+          ],
+          available_markets: ['CA', 'MX', 'US'],
+          disc_number: 1,
+          duration_ms: 108546,
+          explicit: false,
+          external_urls: {
+            spotify: 'https://open.spotify.com/track/2gNfxysfBRfl9Lvi9T3v6R'
+          },
+          href: 'https://api.spotify.com/v1/tracks/2gNfxysfBRfl9Lvi9T3v6R',
+          id: '2gNfxysfBRfl9Lvi9T3v6R',
+          name: 'Disciples',
+          preview_url:
+            'https://p.scdn.co/mp3-preview/6023e5aac2123d098ce490488966b28838b14fa2',
+          track_number: 9,
+          type: 'track',
+          uri: 'spotify:track:2gNfxysfBRfl9Lvi9T3v6R'
         },
-        href: 'https://api.spotify.com/v1/tracks/2gNfxysfBRfl9Lvi9T3v6R',
-        id: '2gNfxysfBRfl9Lvi9T3v6R',
-        name: 'Disciples',
-        preview_url:
-          'https://p.scdn.co/mp3-preview/6023e5aac2123d098ce490488966b28838b14fa2',
-        track_number: 9,
-        type: 'track',
-        uri: 'spotify:track:2gNfxysfBRfl9Lvi9T3v6R'
+        played_at: '2016-12-13T20:44:04.589Z',
+        context: {
+          uri: 'spotify:artist:5INjqkS1o8h1imAzPqGZBb',
+          external_urls: {
+            spotify: 'https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb'
+          },
+          href: 'https://api.spotify.com/v1/artists/5INjqkS1o8h1imAzPqGZBb',
+          type: 'artist'
+        }
       },
-      played_at: '2016-12-13T20:44:04.589Z',
-      context: {
-        uri: 'spotify:artist:5INjqkS1o8h1imAzPqGZBb',
-        external_urls: {
-          spotify: 'https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb'
+      {
+        track: {
+          artists: [
+            {
+              external_urls: {
+                spotify:
+                  'https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb'
+              },
+              href: 'https://api.spotify.com/v1/artists/5INjqkS1o8h1imAzPqGZBb',
+              id: '5INjqkS1o8h1imAzPqGZBb',
+              name: 'Tame Impala',
+              type: 'artist',
+              uri: 'spotify:artist:5INjqkS1o8h1imAzPqGZBb'
+            }
+          ],
+          available_markets: ['CA', 'MX', 'US'],
+          disc_number: 1,
+          duration_ms: 467586,
+          explicit: false,
+          external_urls: {
+            spotify: 'https://open.spotify.com/track/2X485T9Z5Ly0xyaghN73ed'
+          },
+          href: 'https://api.spotify.com/v1/tracks/2X485T9Z5Ly0xyaghN73ed',
+          id: '2X485T9Z5Ly0xyaghN73ed',
+          name: 'Let It Happen',
+          preview_url:
+            'https://p.scdn.co/mp3-preview/05dee1ad0d2a6fa4ad07fbd24ae49d58468e8194',
+          track_number: 1,
+          type: 'track',
+          uri: 'spotify:track:2X485T9Z5Ly0xyaghN73ed'
         },
-        href: 'https://api.spotify.com/v1/artists/5INjqkS1o8h1imAzPqGZBb',
-        type: 'artist'
+        played_at: '2016-12-13T20:42:17.016Z',
+        context: {
+          uri: 'spotify:artist:5INjqkS1o8h1imAzPqGZBb',
+          external_urls: {
+            spotify: 'https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb'
+          },
+          href: 'https://api.spotify.com/v1/artists/5INjqkS1o8h1imAzPqGZBb',
+          type: 'artist'
+        }
       }
+    ],
+    next: 'https://api.spotify.com/v1/me/player/recently-played?before=1481661737016&limit=2',
+    cursors: {
+      after: '1481661844589',
+      before: '1481661737016'
     },
-    {
-      track: {
-        artists: [
-          {
-            external_urls: {
-              spotify: 'https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb'
-            },
-            href: 'https://api.spotify.com/v1/artists/5INjqkS1o8h1imAzPqGZBb',
-            id: '5INjqkS1o8h1imAzPqGZBb',
-            name: 'Tame Impala',
-            type: 'artist',
-            uri: 'spotify:artist:5INjqkS1o8h1imAzPqGZBb'
-          }
-        ],
-        available_markets: ['CA', 'MX', 'US'],
-        disc_number: 1,
-        duration_ms: 467586,
-        explicit: false,
-        external_urls: {
-          spotify: 'https://open.spotify.com/track/2X485T9Z5Ly0xyaghN73ed'
-        },
-        href: 'https://api.spotify.com/v1/tracks/2X485T9Z5Ly0xyaghN73ed',
-        id: '2X485T9Z5Ly0xyaghN73ed',
-        name: 'Let It Happen',
-        preview_url:
-          'https://p.scdn.co/mp3-preview/05dee1ad0d2a6fa4ad07fbd24ae49d58468e8194',
-        track_number: 1,
-        type: 'track',
-        uri: 'spotify:track:2X485T9Z5Ly0xyaghN73ed'
-      },
-      played_at: '2016-12-13T20:42:17.016Z',
-      context: {
-        uri: 'spotify:artist:5INjqkS1o8h1imAzPqGZBb',
-        external_urls: {
-          spotify: 'https://open.spotify.com/artist/5INjqkS1o8h1imAzPqGZBb'
-        },
-        href: 'https://api.spotify.com/v1/artists/5INjqkS1o8h1imAzPqGZBb',
-        type: 'artist'
-      }
-    }
-  ],
-  next:
-    'https://api.spotify.com/v1/me/player/recently-played?before=1481661737016&limit=2',
-  cursors: {
-    after: '1481661844589',
-    before: '1481661737016'
-  },
-  limit: 2,
-  href: 'https://api.spotify.com/v1/me/player/recently-played?limit=2'
-};
+    limit: 2,
+    href: 'https://api.spotify.com/v1/me/player/recently-played?limit=2'
+  };
