@@ -95,6 +95,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     addToMySavedTracks(
@@ -113,6 +114,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     removeFromMySavedTracks(
@@ -131,6 +133,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     containsMySavedTracks(
@@ -164,6 +167,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     addToMySavedAlbums(
@@ -182,6 +186,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     removeFromMySavedAlbums(
@@ -200,6 +205,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     containsMySavedAlbums(
@@ -268,6 +274,7 @@ declare namespace SpotifyWebApi {
      * to find their user id (e.g. spotify:user:<here_is_the_user_id>)
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is an empty value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     followUsers(
@@ -284,6 +291,7 @@ declare namespace SpotifyWebApi {
      * to find their artist id (e.g. spotify:artist:<here_is_the_artist_id>)
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is an empty value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     followArtists(
@@ -302,6 +310,7 @@ declare namespace SpotifyWebApi {
      * whether you want the playlist to be followed privately ({public: false})
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is an empty value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     followPlaylist(
@@ -319,6 +328,7 @@ declare namespace SpotifyWebApi {
      * to find their user id (e.g. spotify:user:<here_is_the_user_id>)
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is an empty value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     unfollowUsers(
@@ -335,6 +345,7 @@ declare namespace SpotifyWebApi {
      * to find their artist id (e.g. spotify:artist:<here_is_the_artist_id>)
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is an empty value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     unfollowArtists(
@@ -351,6 +362,7 @@ declare namespace SpotifyWebApi {
      * to find the playlist id (e.g. spotify:user:xxxx:playlist:<here_is_the_playlist_id>)
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is an empty value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     unfollowPlaylist(
@@ -368,6 +380,7 @@ declare namespace SpotifyWebApi {
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is an array of boolean values that indicate
      * whether the user is following the users sent in the request.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     isFollowingUsers(
@@ -385,6 +398,7 @@ declare namespace SpotifyWebApi {
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is an array of boolean values that indicate
      * whether the user is following the artists sent in the request.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     isFollowingArtists(
@@ -404,6 +418,7 @@ declare namespace SpotifyWebApi {
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is an array of boolean values that indicate
      * whether the users are following the playlist sent in the request.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     areFollowingPlaylist(
@@ -439,6 +454,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getUser(
@@ -458,10 +474,15 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getUserPlaylists(
-      userId?: string,
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.ListOfUsersPlaylistsResponse>
+    ): Promise<SpotifyApi.ListOfUsersPlaylistsResponse>;
+    getUserPlaylists(
+      userId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ListOfUsersPlaylistsResponse>
     ): Promise<SpotifyApi.ListOfUsersPlaylistsResponse>;
@@ -494,6 +515,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getPlaylistTracks(
@@ -528,6 +550,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     createPlaylist(
@@ -565,6 +588,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     addTracksToPlaylist(
@@ -584,6 +608,7 @@ declare namespace SpotifyWebApi {
      * @param {Array<string>} uris An array of Spotify URIs for the tracks
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     replaceTracksInPlaylist(
@@ -605,6 +630,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options An object with optional parameters (range_length, snapshot_id)
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     reorderTracksInPlaylist(
@@ -627,6 +653,7 @@ declare namespace SpotifyWebApi {
      * string) and `positions` (which is an array of integers).
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     removeTracksFromPlaylist(
@@ -648,6 +675,7 @@ declare namespace SpotifyWebApi {
      * @param {string} snapshotId The playlist's snapshot ID against which you want to make the changes
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     removeTracksFromPlaylistWithSnapshotId(
@@ -669,6 +697,7 @@ declare namespace SpotifyWebApi {
      * @param {string} snapshotId The playlist's snapshot ID against which you want to make the changes
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     removeTracksFromPlaylistInPositions(
@@ -742,6 +771,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getAlbums(
@@ -778,6 +808,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getTracks(
@@ -814,6 +845,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getArtists(
@@ -851,6 +883,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getArtistTopTracks(
@@ -870,6 +903,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated Access is restricted to apps with extended quota since Spotify's November 2024 platform changes. See https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getArtistRelatedArtists(
@@ -886,6 +920,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getFeaturedPlaylists(
@@ -901,6 +936,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getNewReleases(
@@ -916,6 +952,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getCategories(
@@ -932,6 +969,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getCategory(
@@ -949,6 +987,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getCategoryPlaylists(
@@ -985,6 +1024,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getShows(
@@ -1018,6 +1058,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     addToMySavedShows(
@@ -1036,6 +1077,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     removeFromMySavedShows(
@@ -1054,6 +1096,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     containsMySavedShows(
@@ -1108,6 +1151,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getEpisodes(
@@ -1232,6 +1276,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated Access is restricted to apps with extended quota since Spotify's November 2024 platform changes. See https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     searchEpisodes(
@@ -1261,6 +1306,7 @@ declare namespace SpotifyWebApi {
      * to find the track id (e.g. spotify:track:<here_is_the_track_id>)
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated Access is restricted to apps with extended quota since Spotify's November 2024 platform changes. See https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getAudioFeaturesForTrack(
@@ -1277,6 +1323,7 @@ declare namespace SpotifyWebApi {
      * to find their track id (e.g. spotify:track:<here_is_the_track_id>)
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated Access is restricted to apps with extended quota since Spotify's November 2024 platform changes. See https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getAudioFeaturesForTracks(
@@ -1292,6 +1339,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} options A JSON object with options that can be passed
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated Access is restricted to apps with extended quota since Spotify's November 2024 platform changes. See https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getRecommendations(
@@ -1306,6 +1354,7 @@ declare namespace SpotifyWebApi {
      *
      * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
      * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated Access is restricted to apps with extended quota since Spotify's November 2024 platform changes. See https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getAvailableGenreSeeds(
@@ -1581,6 +1630,316 @@ declare namespace SpotifyWebApi {
     setShuffle(state: boolean, callback: VoidResultsCallback): void;
 
     /**
+     * Fetches multiple audiobooks from the Spotify catalog.
+     * See [Get Several Audiobooks](https://developer.spotify.com/documentation/web-api/reference/get-multiple-audiobooks/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {Array<string>} audiobookIds The ids of the audiobooks
+     * @param {Object} options A JSON object with options that can be passed
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    getAudiobooks(
+      audiobookIds: string[],
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.MultipleAudiobooksResponse>
+    ): Promise<SpotifyApi.MultipleAudiobooksResponse>;
+
+    /**
+     * Fetches an audiobook from the Spotify catalog.
+     * See [Get an Audiobook](https://developer.spotify.com/documentation/web-api/reference/get-an-audiobook/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {string} audiobookId The id of the audiobook
+     * @param {Object} options A JSON object with options that can be passed
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    getAudiobook(
+      audiobookId: string,
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.SingleAudiobookResponse>
+    ): Promise<SpotifyApi.SingleAudiobookResponse>;
+
+    /**
+     * Fetches the chapters of an audiobook from the Spotify catalog.
+     * See [Get Audiobook Chapters](https://developer.spotify.com/documentation/web-api/reference/get-audiobook-chapters/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {string} audiobookId The id of the audiobook
+     * @param {Object} options A JSON object with options that can be passed
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    getAudiobookChapters(
+      audiobookId: string,
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.AudiobookChaptersResponse>
+    ): Promise<SpotifyApi.AudiobookChaptersResponse>;
+
+    /**
+     * Fetches a chapter from the Spotify catalog.
+     * See [Get a Chapter](https://developer.spotify.com/documentation/web-api/reference/get-a-chapter/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {string} chapterId The id of the chapter
+     * @param {Object} options A JSON object with options that can be passed
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    getChapter(
+      chapterId: string,
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.SingleChapterResponse>
+    ): Promise<SpotifyApi.SingleChapterResponse>;
+
+    /**
+     * Fetches multiple chapters from the Spotify catalog.
+     * See [Get Several Chapters](https://developer.spotify.com/documentation/web-api/reference/get-multiple-chapters/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {Array<string>} chapterIds The ids of the chapters
+     * @param {Object} options A JSON object with options that can be passed
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @deprecated The endpoint this method wraps was removed for new apps in Spotify's February 2026 Web API update. See https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    getChapters(
+      chapterIds: string[],
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.MultipleChaptersResponse>
+    ): Promise<SpotifyApi.MultipleChaptersResponse>;
+
+    /**
+     * Fetches current user's saved audiobooks.
+     * See [Get User's Saved Audiobooks](https://developer.spotify.com/documentation/web-api/reference/get-users-saved-audiobooks/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {Object} options A JSON object with options that can be passed
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    getMySavedAudiobooks(
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.ListOfUsersSavedAudiobooksResponse>
+    ): Promise<SpotifyApi.ListOfUsersSavedAudiobooksResponse>;
+
+    /**
+     * Fetches current user's saved episodes.
+     * See [Get User's Saved Episodes](https://developer.spotify.com/documentation/web-api/reference/get-users-saved-episodes/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {Object} options A JSON object with options that can be passed
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    getMySavedEpisodes(
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.ListOfUsersSavedEpisodesResponse>
+    ): Promise<SpotifyApi.ListOfUsersSavedEpisodesResponse>;
+
+    /**
+     * Saves a list of items to the current user's library.
+     * See [Save Items to Library](https://developer.spotify.com/documentation/web-api/reference/save-library-items/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {Array<string>} uris The Spotify URIs of the items to save
+     * @param {Object} options A JSON object with options that can be passed
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    saveItemsToMyLibrary(
+      uris: string[],
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.VoidResponse>
+    ): Promise<SpotifyApi.VoidResponse>;
+
+    /**
+     * Removes a list of items from the current user's library.
+     * See [Remove Items from Library](https://developer.spotify.com/documentation/web-api/reference/remove-library-items/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {Array<string>} uris The Spotify URIs of the items to remove
+     * @param {Object} options A JSON object with options that can be passed
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    removeItemsFromMyLibrary(
+      uris: string[],
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.VoidResponse>
+    ): Promise<SpotifyApi.VoidResponse>;
+
+    /**
+     * Checks whether one or more items are saved in the current user's library.
+     * See [Check User's Saved Items](https://developer.spotify.com/documentation/web-api/reference/check-library-contains/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {Array<string>} uris The Spotify URIs of the items to check
+     * @param {Object} options A JSON object with options that can be passed
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    containsMySavedItems(
+      uris: string[],
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.CheckUsersSavedItemsResponse>
+    ): Promise<SpotifyApi.CheckUsersSavedItemsResponse>;
+
+    /**
+     * Gets the items (tracks and episodes) of a playlist.
+     * See [Get Playlist Items](https://developer.spotify.com/documentation/web-api/reference/get-playlists-items/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {string} playlistId The id of the playlist
+     * @param {Object} options A JSON object with options that can be passed
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    getPlaylistItems(
+      playlistId: string,
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.PlaylistItemsResponse>
+    ): Promise<SpotifyApi.PlaylistItemsResponse>;
+
+    /**
+     * Adds items (tracks and/or episodes) to a playlist.
+     * See [Add Items to Playlist](https://developer.spotify.com/documentation/web-api/reference/add-items-to-playlist/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {string} playlistId The id of the playlist
+     * @param {Array<string>} uris An array of Spotify URIs of the tracks or episodes to add
+     * @param {Object} options A JSON object with optional parameters (position, fields)
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    addItemsToPlaylist(
+      playlistId: string,
+      uris: string[],
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+    ): Promise<SpotifyApi.PlaylistSnapshotResponse>;
+
+    /**
+     * Replaces all the items of a playlist.
+     * See [Reorder or Replace Playlist Items](https://developer.spotify.com/documentation/web-api/reference/reorder-or-replace-playlists-items/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {string} playlistId The id of the playlist
+     * @param {Array<string>} uris An array of Spotify URIs of the tracks or episodes that should replace the existing items
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    replaceItemsInPlaylist(
+      playlistId: string,
+      uris: string[],
+      callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+    ): Promise<SpotifyApi.PlaylistSnapshotResponse>;
+
+    /**
+     * Reorders items in a playlist.
+     * See [Reorder or Replace Playlist Items](https://developer.spotify.com/documentation/web-api/reference/reorder-or-replace-playlists-items/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {string} playlistId The id of the playlist
+     * @param {number} rangeStart The position of the first item to be reordered
+     * @param {number} insertBefore The position where the items should be inserted
+     * @param {Object} options An object with optional parameters (range_length, snapshot_id)
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    reorderItemsInPlaylist(
+      playlistId: string,
+      rangeStart: number,
+      insertBefore: number,
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+    ): Promise<SpotifyApi.PlaylistSnapshotResponse>;
+
+    /**
+     * Removes items (tracks and/or episodes) from a playlist.
+     * See [Remove Playlist Items](https://developer.spotify.com/documentation/web-api/reference/remove-playlist-items/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {string} playlistId The id of the playlist
+     * @param {Array<string>} uris An array of Spotify URIs of the tracks or episodes to remove
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    removeItemsFromPlaylist(
+      playlistId: string,
+      uris: string[],
+      callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+    ): Promise<SpotifyApi.PlaylistSnapshotResponse>;
+
+    /**
+     * Removes items (tracks and/or episodes) from a playlist, specifying a snapshot id.
+     * See [Remove Playlist Items](https://developer.spotify.com/documentation/web-api/reference/remove-playlist-items/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {string} playlistId The id of the playlist
+     * @param {Array<string>} uris An array of Spotify URIs of the tracks or episodes to remove
+     * @param {string} snapshotId The playlist's snapshot ID against which you want to make the changes
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    removeItemsFromPlaylistWithSnapshotId(
+      playlistId: string,
+      uris: string[],
+      snapshotId: string,
+      callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+    ): Promise<SpotifyApi.PlaylistSnapshotResponse>;
+
+    /**
+     * Gets the user's playing queue.
+     * See [Get the User's Queue](https://developer.spotify.com/documentation/web-api/reference/get-queue/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {Object} options A JSON object with options that can be passed
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    getMyCurrentQueue(
+      options?: Object,
+      callback?: ResultsCallback<SpotifyApi.UsersQueueResponse>
+    ): Promise<SpotifyApi.UsersQueueResponse>;
+
+    /**
+     * Search for audiobooks.
+     * See [Search for an Item](https://developer.spotify.com/documentation/web-api/search/) on
+     * the Spotify Developer site for more information about the endpoint.
+     *
+     * @param {string} query The search query
+     * @param {Object} options A JSON object with options that can be passed
+     * @param {function(Object,Object)} callback An optional callback that receives 2 parameters. The first
+     * one is the error object (null if no error), and the second is the value if the request succeeded.
+     * @return {Object} Null if a callback is provided, a `Promise` object otherwise
+     */
+    searchAudiobooks(
+      query: string,
+      options?: SpotifyApi.SearchForItemParameterObject,
+      callback?: ResultsCallback<SpotifyApi.AudiobookSearchResponse>
+    ): Promise<SpotifyApi.AudiobookSearchResponse>;
+
+    /**
      * Gets the access token in use.
      *
      * @return {string} accessToken The access token
@@ -1605,6 +1964,7 @@ declare namespace SpotifyWebApi {
      * @param {Object} PromiseImplementation A Promises/A+ valid implementation
      * @throws {Error} If the implementation being set doesn't conform with Promises/A+
      * @return {void}
+     * @deprecated since v2.0.0 - the library always uses the native Promise implementation; this is a no-op.
      */
     setPromiseImplementation(promiseImplementation: Object): void;
   }
