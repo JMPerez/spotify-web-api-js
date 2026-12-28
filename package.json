@@ -23,8 +23,7 @@
     "jsdoc": "^4.0.5",
     "lint-staged": "^17.7.1",
     "prettier": "^3.10.3",
-    "q": "^2.0.3",
-    "sinon": "^19.0.5",
+    "sinon": "^22.1.0",
     "typescript": "^7.1.2"
   },
   "jest": {
@@ -47,7 +46,8 @@
   },
   "files": [
     "src/*.js",
-    "src/typings/*.d.ts"
+    "src/typings/*.d.ts",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=18"

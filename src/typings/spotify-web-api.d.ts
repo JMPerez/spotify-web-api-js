@@ -1,4 +1,4 @@
-// Type definitions for spotify-web-api-js v1.3.0
+// Type definitions for spotify-web-api-js v2.0.0
 // Project: https://github.com/JMPerez/spotify-web-api-js
 // Definitions by: Niels Kristian Hansen Skovmand <https://github.com/skovmand>
 

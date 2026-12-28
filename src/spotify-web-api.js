@@ -2423,3 +2423,10 @@ if (typeof module === 'object' && typeof module.exports === 'object') {
   module.exports.default = SpotifyWebApi;
   module.exports.WebApiError = WebApiError;
 }
+
+// Preserve the classic-script-tag behaviour of v1, where the library was
+// exposed as window.SpotifyWebApi (top-level `var`). Class declarations
+// do not create a property on the global object, so attach it manually.
+if (typeof window !== 'undefined') {
+  window.SpotifyWebApi = SpotifyWebApi;
+}

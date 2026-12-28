@@ -2466,6 +2466,13 @@ describe('Basic tests', function () {
       );
     });
 
+    it('should expose the wrapper as window.SpotifyWebApi (script-tag parity with v1)', async function () {
+      // v1 attached the wrapper to window implicitly through a top-level
+      // `var`; ES2015 class declarations don't, so it is attached manually.
+      expect(typeof window.SpotifyWebApi).toBe('function');
+      expect(new window.SpotifyWebApi().getAccessToken()).toBe(null);
+    });
+
     it('should keep separate access tokens for separate instances (#216)', async function () {
       var api1 = new SpotifyWebApi();
       var api2 = new SpotifyWebApi();

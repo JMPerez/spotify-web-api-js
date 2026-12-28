@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (unreleased)
+## 2.0.0
 
 ### Breaking changes
 
@@ -10,6 +10,10 @@
 - The access token is now instance state: multiple instances of the wrapper no longer share credentials (fixes #216).
 - Library save/remove methods (`addToMySavedTracks`, `removeFromMySavedTracks`, `addToMySavedAlbums`, `removeFromMySavedAlbums`, `addToMySavedShows`, `removeFromMySavedShows`) now send `{"ids": [...]}` in the request body, which is what the Spotify Web API expects (extends #229, fixes #228; previously they sent a bare JSON array and failed with a 400).
 - `'+'` between combined search filter terms is no longer encoded as `%2B` (fixes #209).
+
+### Compatibility note for `<script>` tag usage
+
+v1 exposed the library as `window.SpotifyWebApi` implicitly (top-level `var` in a classic script). ES2015 `class` declarations don't create window properties, so v2 attaches it explicitly: the global behaves exactly like before.
 
 ### New endpoints
 
@@ -36,7 +40,7 @@ Added for the audiobooks/chapters content types and Spotify's February 2026 Web 
 
 ### Tests and tooling
 
-- Test harness stubs `fetch` instead of using sinon's fake XMLHttpRequest (removed in sinon 20+); sinon upgraded to 19 now that fake XHR is no longer needed.
+- Test harness stubs `fetch` instead of using sinon's fake XMLHttpRequest (removed in sinon 20+); sinon upgraded to the latest major now that fake XHR is no longer needed.
 - 132 tests (up from 112), including regression tests for every fix above.
 - jest 30, eslint 10 (flat config), prettier 3, husky 9, lint-staged 17, jsdoc (replacing the abandoned doxdox), coveralls dropped, CI on Node 22, zero `npm audit` findings.
 
