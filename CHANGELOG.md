@@ -1,0 +1,47 @@
+# Changelog
+
+## 2.0.0 (unreleased)
+
+### Breaking changes
+
+- Requests now use the standard `fetch` API instead of XMLHttpRequest. Modern browsers and Node 18+ are supported; legacy browsers (IE11) are not.
+- `setPromiseImplementation` is now a no-op kept for backwards compatibility. The library always uses the native `Promise`.
+- Promise rejections (and the first argument of callbacks) are now `WebApiError` objects carrying `status` (HTTP status code) and `body` (the parsed error response, if any), instead of the raw request object.
+- The access token is now instance state: multiple instances of the wrapper no longer share credentials (fixes #216).
+- Library save/remove methods (`addToMySavedTracks`, `removeFromMySavedTracks`, `addToMySavedAlbums`, `removeFromMySavedAlbums`, `addToMySavedShows`, `removeFromMySavedShows`) now send `{"ids": [...]}` in the request body, which is what the Spotify Web API expects (extends #229, fixes #228; previously they sent a bare JSON array and failed with a 400).
+- `'+'` between combined search filter terms is no longer encoded as `%2B` (fixes #209).
+
+### New endpoints
+
+Added for the audiobooks/chapters content types and Spotify's February 2026 Web API update (see #231, #230):
+
+- `getAudiobooks`, `getAudiobook`, `getAudiobookChapters`, `getChapter`, `getChapters`
+- `getMySavedAudiobooks`, `getMySavedEpisodes`
+- `saveItemsToMyLibrary`, `removeItemsFromMyLibrary`, `containsMySavedItems` (PUT/DELETE/GET `/me/library`, `/me/library/contains`)
+- `getPlaylistItems`, `addItemsToPlaylist`, `replaceItemsInPlaylist`, `reorderItemsInPlaylist`, `removeItemsFromPlaylist`, `removeItemsFromPlaylistWithSnapshotId` (`/playlists/{id}/items`)
+- `getMyCurrentQueue` (GET `/me/player/queue`; with thanks to @busybox11 and @RickGove, see #223 and #227)
+- `searchAudiobooks`
+
+### Deprecations
+
+47 methods wrapping endpoints that Spotify removed for new apps in its [February 2026 Web API update](https://developer.spotify.com/documentation/web-api/references/changes/february-2026) or restricted in its [November 2024 platform changes](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) are marked `@deprecated` (JSDoc and TypeScript definitions), with pointers to their replacements. They still work for apps with extended quota. Affected: browse endpoints, per-type library save/remove/contains, follow/unfollow, playlist `/tracks` routes, batch look-ups, other-user profile routes, related artists, recommendations, audio features/analysis.
+
+### TypeScript typings
+
+- Declarations for all new methods; `getUserPlaylists` overloads now reflect the optional-`userId` behaviour (fixes #181).
+- New objects: `AuthorObject`, `AudiobookObjectSimplified/Full`, `ChapterObjectSimplified/Full`, `SavedAudiobookObject`, `SavedEpisodeObject`, `PlaylistItemObject`, `UsersQueueResponse`, `AudiobookSearchResponse`; audiobooks added to `SearchResponse`.
+- `AlbumObjectSimplified` now includes `release_date`/`release_date_precision` (fixes #225).
+- Nullable fields now match real API responses: `followers.href`, `preview_url`, playlist `public`, image `height`/`width`, `display_name`, playlist `description`, paging `next`/`previous` (#226).
+- The typings are now type-checked in CI (`npm run test:types`, strict mode).
+
+### Tests and tooling
+
+- Test harness stubs `fetch` instead of using sinon's fake XMLHttpRequest (removed in sinon 20+); sinon upgraded to 19 now that fake XHR is no longer needed.
+- 132 tests (up from 112), including regression tests for every fix above.
+- jest 30, eslint 10 (flat config), prettier 3, husky 9, lint-staged 17, jsdoc (replacing the abandoned doxdox), coveralls dropped, CI on Node 22, zero `npm audit` findings.
+
+## 1.5.2 (2021)
+
+- Fixed getting the auth token from the URL on IE/Edge.
+
+(For older releases see the commit history.)

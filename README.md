@@ -1,71 +1,67 @@
-# Spotify Web API JS [![Build Status](https://travis-ci.org/JMPerez/spotify-web-api-js.svg?branch=master)](https://travis-ci.org/JMPerez/spotify-web-api-js) [![Coverage Status](https://coveralls.io/repos/JMPerez/spotify-web-api-js/badge.svg)](https://coveralls.io/r/JMPerez/spotify-web-api-js) [![Greenkeeper badge](https://badges.greenkeeper.io/JMPerez/spotify-web-api-js.svg)](https://greenkeeper.io/) <a href="https://www.buymeacoffee.com/jmp"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=jmp&button_colour=BD5FFF&font_colour=ffffff&font_family=Poppins&outline_colour=000000&coffee_colour=FFDD00" height="20"></a>
+# Spotify Web API JS [![Node.js CI](https://github.com/JMPerez/spotify-web-api-js/actions/workflows/build.yaml/badge.svg)](https://github.com/JMPerez/spotify-web-api-js/actions/workflows/build.yaml) <a href="https://www.buymeacoffee.com/jmp"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=jmp&button_colour=BD5FFF&font_colour=ffffff&font_family=Poppins&outline_colour=000000&coffee_colour=FFDD00" height="20"></a>
 
-This is a lightweight wrapper for the [Spotify Web API](https://developer.spotify.com/web-api/) ([2.6kB gzipped + compressed](https://cost-of-modules.herokuapp.com/result?p=spotify-web-api-js)). It includes helper functions for **all Spotify's endpoints**, such as fetching metadata (search and look-up of albums, artists, tracks, playlists, new releases, podcasts) and user's information (follow users, artists and playlists, and saved tracks management).
+This is a lightweight wrapper for the [Spotify Web API](https://developer.spotify.com/documentation/web-api/). It includes helper functions for **all Spotify's endpoints**, such as fetching metadata (search and look-up of albums, artists, tracks, playlists, shows, episodes, audiobooks) and user's information (your library, playlists, and playback management).
 
-It doesn't have any dependencies and supports callbacks and promises. It is intended to be run on a browser, but if you want to use Node.JS to make the requests, please check [spotify-web-api-node](https://github.com/thelinmichael/spotify-web-api-node).
+It doesn't have any dependencies and supports callbacks and promises. It is intended to be run in the browser, but if you want to use Node.JS to make the requests, please check [spotify-web-api-node](https://github.com/thelinmichael/spotify-web-api-node).
 
 A list of selected wrappers for different languages and environments is available on the Developer site's [Libraries page](https://developer.spotify.com/web-api/code-examples/).
 
 The wrapper includes helper functions to do the following:
 
-#### Music and Podcast metadata
+#### Music, Podcast, and Audiobook metadata
 
 - Albums, artists, tracks and playlists
-- Audio features and audio analysis for tracks
-- Albums for a specific artist
-- Top tracks for a specific artist
-- Artists similar to a specific artist
 - Shows and episodes (podcasts)
+- Audiobooks and audiobook chapters
+- Albums for a specific artist
 
 #### Profiles
 
-- User's emails, product type, display name, birthdate, image
+- User's display name, followers, and profile image
 
 #### Search
 
-- Albums, artists, tracks, playlists, shows, and episodes
+- Albums, artists, tracks, playlists, shows, episodes, and audiobooks
 
 #### Playlist Management
 
 - Get a user's playlists
 - Create playlists
 - Change playlist details
-- Add tracks to a playlist
-- Remove tracks from a playlist
-- Replace tracks in a playlist
-- Reorder tracks in a playlist
+- Get, add, remove, replace, and reorder a playlist's items (tracks and episodes)
 - Upload custom playlist cover image
 
 #### User's Library
 
-- Add, remove, and get tracks on a user's library
-- Check if a track is in the signed in user's library
-- Add, remove, and get shows (podcasts) on a user's library
+- Save, remove, and check any type of item (tracks, albums, shows, episodes, audiobooks, artists, users, playlists) in your library using Spotify URIs
+- Get your saved tracks, albums, shows, episodes, and audiobooks
 
 #### Personalization
 
 - Get a user’s top artists and tracks based on calculated affinity
 - Get current user’s recently played tracks
 
-#### Browse
-
-- Get new releases
-- Get featured playlists
-- Get a list of categories
-- Get a category
-- Get a category's playlists
-- Get recommendations based on seeds
-- Get available genre seeds
-
 #### Follow
 
-- Follow and unfollow users
-- Follow and unfollow artists
-- Check if the logged in user follows a user or artist
-- Follow a playlist
-- Unfollow a playlist
 - Get followed artists
-- Check if users are following a Playlist
+
+### A note on deprecated endpoints
+
+Spotify's [February 2026 Web API platform security update](https://developer.spotify.com/documentation/web-api/references/changes/february-2026) removed several endpoints from the API (browse, batch look-ups, per-type library endpoints, playlist `/tracks` routes, follow endpoints, and other-user profile routes), and its [November 2024 changes](https://developer.spotify.com/blog/2024-11-27-changes-to-the-web-api) restricted access to related artists, recommendations, and audio features/analysis.
+
+The wrapper keeps the methods wrapping those endpoints for backwards compatibility with apps that have extended quota, but they are marked `@deprecated` in the JSDoc and in the TypeScript definitions, together with the method that replaces them. See the [migration guide](https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide) for more information.
+
+## What's new in v2
+
+Version 2 modernizes the internals while keeping the public API compatible for almost all use cases. The breaking changes:
+
+- **Requests use `fetch` instead of XMLHttpRequest.** Modern browsers and Node 18+ are supported; legacy browsers (IE11) are not.
+- **`setPromiseImplementation` is a no-op.** The library always uses the native `Promise`. Calls to it keep working but do nothing.
+- **Rejections are `WebApiError` objects** with `status` (HTTP status code) and `body` (parsed error response, if any) properties, instead of the raw request object.
+- **Multiple instances are independent.** The access token is instance state, so two instances no longer share credentials (see [#216](https://github.com/JMPerez/spotify-web-api-js/issues/216)).
+- **Save/remove library methods send `{"ids": [...]}`** in the request body, fixing 400 errors from Spotify (see [#228](https://github.com/JMPerez/spotify-web-api-js/issues/228)).
+
+It also adds methods for the endpoints introduced since 1.5.2: audiobooks, chapters, saved episodes, the consolidated library endpoints (`saveItemsToMyLibrary`, `removeItemsFromMyLibrary`, `containsMySavedItems`), the playlist items endpoints (`getPlaylistItems`, `addItemsToPlaylist`, `replaceItemsInPlaylist`, `reorderItemsInPlaylist`, `removeItemsFromPlaylist`), `getMyCurrentQueue`, and `searchAudiobooks`.
 
 #### Player
 
@@ -82,12 +78,13 @@ The wrapper includes helper functions to do the following:
 - Set volume for user's playback
 - Toggle shuffle for user's playback
 - Queue a track or an episode
+- Get the user's playback queue
 
 ## Installation
 
-Install via node (since the requests are made using XMLHttpRequest, you will need a tool like Browserify to run this on a browser):
-
     $ npm install -S spotify-web-api-js
+
+Requests are made using the standard [`fetch` API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API), available in all modern browsers and Node 18+.
 
 Then, in your javascript file
 
@@ -101,10 +98,7 @@ or by making a copy of the `src/spotify-web-api.js` file
 
 ## Usage
 
-We recommend you have a look at the [documentation](https://jmperezperez.com/spotify-web-api-js/) to get an overview of the supported
-.
-
-The wrapper supports callback functions, as well as [Promises](http://www.html5rocks.com/en/tutorials/es6/promises/) (you can also use [a polyfill](https://github.com/jakearchibald/es6-promise)), and Promises/A+ libraries such as [Q](https://github.com/kriskowal/q) and [when](https://github.com/cujojs/when).
+The wrapper supports callback functions as well as [Promises](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) (native).
 
 First, instantiate the wrapper.
 
@@ -118,13 +112,7 @@ If you have an access token, you can set it doing:
 spotifyApi.setAccessToken('<here_your_access_token>');
 ```
 
-When you set an access token, it will be used for signing your requests. An access token is required for all endpoints.
-
-If you want to use a Promises/A+ library, you can set it:
-
-```js
-spotifyApi.setPromiseImplementation(Q);
-```
+When you set an access token, it will be used for signing your requests. An access token is required for all endpoints. Each instance keeps its own access token, so you can use several instances with different tokens at the same time.
 
 Here you see how to get basic information using a function like `getArtistAlbums`:
 
@@ -135,7 +123,7 @@ spotifyApi.getArtistAlbums('43ZHCT0cAZBISjO8DG9PnE', function (err, data) {
   else console.log('Artist albums', data);
 });
 
-// get Elvis' albums, using Promises through Promise, Q or when
+// get Elvis' albums, using Promises
 spotifyApi.getArtistAlbums('43ZHCT0cAZBISjO8DG9PnE').then(
   function (data) {
     console.log('Artist albums', data);
@@ -146,7 +134,7 @@ spotifyApi.getArtistAlbums('43ZHCT0cAZBISjO8DG9PnE').then(
 );
 ```
 
-The promises also expose an `abort` method that aborts the XMLHttpRequest. This is useful to cancel
+The promises also expose an `abort` method that aborts the underlying request. This is useful to cancel
 requests that were made earlier and could be resolved out-of-sync:
 
 ```js
@@ -202,7 +190,7 @@ spotifyApi
 
 ### More examples
 
-_Note: The following examples use Promises/Q/when as the return object._
+_Note: The following examples use Promises as the return object._
 
 Here you can see more examples of the usage of this wrapper:
 
@@ -391,10 +379,6 @@ let spotify = new SpotifyWebApi();
 
 ## Running tests
 
-In order to run the tests, run:
+In order to run the tests, run (lint, unit tests with coverage, and the TypeScript typings check):
 
     $ npm test
-
-If you want to check out the coverage, run:
-
-    $ npm run test:coverage
