@@ -18,7 +18,8 @@ export default [
       globals: {
         window: 'readonly',
         console: 'readonly',
-        XMLHttpRequest: 'readonly'
+        fetch: 'readonly',
+        AbortController: 'readonly'
       }
     },
     rules: {
@@ -50,7 +51,8 @@ export default [
         setTimeout: 'readonly',
         clearTimeout: 'readonly',
         Promise: 'readonly',
-        XMLHttpRequest: 'readonly'
+        XMLHttpRequest: 'readonly',
+        __dirname: 'readonly'
       }
     }
   }

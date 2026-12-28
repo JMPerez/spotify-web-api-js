@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "audiobook": {
+        "id": "7iHfbu1YPACw4o52IfbZlm",
+        "name": "Example Audiobook",
+        "type": "audiobook",
+        "uri": "spotify:audiobook:7iHfbu1YPACw4o52IfbZlm"
+      },
+      "chapter_number": 1,
+      "description": "Chapter one",
+      "duration_ms": 240000,
+      "id": "3Pvs6pOfLmW0c3iW0Sa8fs",
+      "languages": ["en"],
+      "name": "Chapter 1",
+      "type": "chapter",
+      "uri": "spotify:chapter:3Pvs6pOfLmW0c3iW0Sa8fs"
+    }
+  ],
+  "limit": 20,
+  "offset": 0,
+  "next": null,
+  "previous": null,
+  "total": 1
+}

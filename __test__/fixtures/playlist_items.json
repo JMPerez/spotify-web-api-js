@@ -1,0 +1,40 @@
+{
+  "href": "https://api.spotify.com/v1/playlists/5ol7ferE2L3UzWocS0SiaT/items?offset=0&limit=100",
+  "items": [
+    {
+      "added_at": "2014-08-06T11:28:11Z",
+      "added_by": {
+        "uri": "spotify:user:wizzler"
+      },
+      "is_local": false,
+      "item": {
+        "album": {
+          "album_type": "album",
+          "id": "4iV5W9uYEdYUVa79Axb7Rh",
+          "name": "Example Album",
+          "type": "album",
+          "uri": "spotify:album:4iV5W9uYEdYUVa79Axb7Rh"
+        },
+        "artists": [
+          {
+            "id": "4iV5W9uYEdYUVa79Axb7Rh",
+            "name": "Example Artist",
+            "type": "artist",
+            "uri": "spotify:artist:4iV5W9uYEdYUVa79Axb7Rh"
+          }
+        ],
+        "duration_ms": 207000,
+        "id": "3f9zqUnrnIq0LANhmnaF0V",
+        "is_local": false,
+        "name": "Example Track",
+        "type": "track",
+        "uri": "spotify:track:3f9zqUnrnIq0LANhmnaF0V"
+      }
+    }
+  ],
+  "limit": 100,
+  "next": null,
+  "offset": 0,
+  "previous": null,
+  "total": 1
+}

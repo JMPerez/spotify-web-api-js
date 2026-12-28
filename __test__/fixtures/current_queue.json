@@ -1,0 +1,50 @@
+{
+  "currently_playing": {
+    "album": {
+      "album_type": "album",
+      "id": "6TJmQnO44YE5BtTxH8pop1",
+      "name": "Hot Fuss",
+      "type": "album",
+      "uri": "spotify:album:6TJmQnO44YE5BtTxH8pop1"
+    },
+    "artists": [
+      {
+        "id": "0C0XlULifJtAgn6ZNCW2eu",
+        "name": "The Killers",
+        "type": "artist",
+        "uri": "spotify:artist:0C0XlULifJtAgn6ZNCW2eu"
+      }
+    ],
+    "duration_ms": 197160,
+    "id": "1lDWb6b6ieDQ2xT7ewTC3G",
+    "is_local": false,
+    "name": "Somebody Told Me",
+    "type": "track",
+    "uri": "spotify:track:1lDWb6b6ieDQ2xT7ewTC3G"
+  },
+  "queue": [
+    {
+      "album": {
+        "album_type": "album",
+        "id": "6TJmQnO44YE5BtTxH8pop1",
+        "name": "Hot Fuss",
+        "type": "album",
+        "uri": "spotify:album:6TJmQnO44YE5BtTxH8pop1"
+      },
+      "artists": [
+        {
+          "id": "0C0XlULifJtAgn6ZNCW2eu",
+          "name": "The Killers",
+          "type": "artist",
+          "uri": "spotify:artist:0C0XlULifJtAgn6ZNCW2eu"
+        }
+      ],
+      "duration_ms": 222120,
+      "id": "0C0XlULifJtAgn6ZNCW2eu1",
+      "is_local": false,
+      "name": "Mr. Brightside",
+      "type": "track",
+      "uri": "spotify:track:0C0XlULifJtAgn6ZNCW2eu1"
+    }
+  ]
+}

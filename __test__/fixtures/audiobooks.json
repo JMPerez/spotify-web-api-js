@@ -1,0 +1,20 @@
+{
+  "audiobooks": [
+    {
+      "authors": [{ "name": "Jane Doe" }],
+      "id": "7iHfbu1YPACw4o52IfbZlm",
+      "name": "Example Audiobook",
+      "total_chapters": 12,
+      "type": "audiobook",
+      "uri": "spotify:audiobook:7iHfbu1YPACw4o52IfbZlm"
+    },
+    {
+      "authors": [{ "name": "John Smith" }],
+      "id": "18iHfbu1YPACw4o52IfbZlm",
+      "name": "Another Audiobook",
+      "total_chapters": 8,
+      "type": "audiobook",
+      "uri": "spotify:audiobook:18iHfbu1YPACw4o52IfbZlm"
+    }
+  ]
+}

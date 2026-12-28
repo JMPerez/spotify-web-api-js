@@ -1,24 +1,63 @@
 'use strict';
 var fixtures = require('./fixtures');
+
+// jsdom does not implement fetch; provide a placeholder that the
+// beforeEach hook replaces with a stub capturing each request.
+if (typeof global.fetch === 'undefined') {
+  global.fetch = function () {};
+}
 var sinon = require('sinon');
 var SpotifyWebApi = require('../src/spotify-web-api');
-var Q = require('q');
 
 describe('Basic tests', function () {
   var that = {};
+  var flush = function () {
+    return new Promise(function (resolve) {
+      setTimeout(resolve, 0);
+    });
+  };
   beforeEach(function () {
     that.requests = [];
-    that.xhr = sinon.useFakeXMLHttpRequest();
-    that.xhr.onCreate = function (xhr) {
-      that.requests.push(xhr);
-    };
+    that.fetchStub = sinon
+      .stub(global, 'fetch')
+      .callsFake(function (url, init) {
+        init = init || {};
+        var request = {
+          url: typeof url === 'string' ? url : url.toString(),
+          method: init.method || 'GET',
+          requestBody: init.body || null,
+          requestHeaders: init.headers || {},
+          status: 0,
+          aborted: false
+        };
+        var promise = new Promise(function (resolve, reject) {
+          request.respond = function (status, headers, body) {
+            request.status = status;
+            resolve({
+              status: status,
+              ok: status >= 200 && status < 300,
+              text: function () {
+                return Promise.resolve(body || '');
+              }
+            });
+          };
+          if (init.signal) {
+            init.signal.addEventListener('abort', function () {
+              request.aborted = true;
+              reject(new Error('Aborted'));
+            });
+          }
+        });
+        that.requests.push(request);
+        return promise;
+      });
   });
 
   afterEach(function () {
-    that.xhr.restore();
+    that.fetchStub.restore();
   });
 
-  it('should return the access token', function () {
+  it('should return the access token', async function () {
     var api = new SpotifyWebApi();
     expect(api.getAccessToken()).toBe(null);
     api.setAccessToken('Some access token');
@@ -26,7 +65,7 @@ describe('Basic tests', function () {
   });
 
   describe('Using callbacks', function () {
-    it('should get a track', function () {
+    it('should get a track', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getTrack('3Qm86XLflmIXVm1wcwkgDK', callback);
@@ -35,6 +74,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.track)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.track)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -42,7 +82,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get multiple tracks', function () {
+    it('should get multiple tracks', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getTracks(
@@ -54,6 +94,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.tracks)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.tracks)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -61,7 +102,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get an album', function () {
+    it('should get an album', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getAlbum('0sNOF9WDwhWunNAHPD3Baj', callback);
@@ -70,6 +111,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.album)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.album)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -77,7 +119,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should get an albums's tracks", function () {
+    it("should get an albums's tracks", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getAlbumTracks('0sNOF9WDwhWunNAHPD3Baj', callback);
@@ -86,6 +128,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.album_tracks)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.album_tracks)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -93,7 +136,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get multiple albums', function () {
+    it('should get multiple albums', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getAlbums(
@@ -105,6 +148,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.albums)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.albums)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -112,7 +156,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get an artist', function () {
+    it('should get an artist', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getArtist('0LcJLqbBmaGUft1e9Mm8HV', callback);
@@ -121,6 +165,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.artist)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.artist)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -128,7 +173,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should get an artist's albums", function () {
+    it("should get an artist's albums", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getArtistAlbums('5YyScSZOuBHpoFhGvHFedc', callback);
@@ -137,6 +182,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.artist_albums)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.artist_albums)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -144,7 +190,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should get 2 artist's albums", function () {
+    it("should get 2 artist's albums", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getArtistAlbums('5YyScSZOuBHpoFhGvHFedc', { limit: 2 }, callback);
@@ -153,6 +199,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.artist_albums_limit_2)
       );
+      await flush();
       expect(
         callback.calledWith(null, fixtures.artist_albums_limit_2)
       ).toBeTruthy();
@@ -162,7 +209,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should get an artist's top tracks", function () {
+    it("should get an artist's top tracks", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getArtistTopTracks('5YyScSZOuBHpoFhGvHFedc', 'ES', callback);
@@ -171,6 +218,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.artist_top_tracks)
       );
+      await flush();
       expect(
         callback.calledWith(null, fixtures.artist_top_tracks)
       ).toBeTruthy();
@@ -180,7 +228,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should get an artist's related artists", function () {
+    it("should get an artist's related artists", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getArtistRelatedArtists('6J6yx1t3nwIDyPXk5xa7O8', callback);
@@ -189,6 +237,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.artist_related_artists)
       );
+      await flush();
       expect(
         callback.calledWith(null, fixtures.artist_related_artists)
       ).toBeTruthy();
@@ -198,7 +247,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get multiple artists', function () {
+    it('should get multiple artists', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getArtists(
@@ -210,6 +259,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.artists)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.artists)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -217,7 +267,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should search for several types', function () {
+    it('should search for several types', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.search('muse', ['track', 'artist'], { limit: 1 }, callback);
@@ -226,6 +276,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.search)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.search)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -233,7 +284,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should search for albums', function () {
+    it('should search for albums', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.searchAlbums('The Best Of Keane', callback);
@@ -242,6 +293,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.search_album)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.search_album)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -249,7 +301,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should search for artists', function () {
+    it('should search for artists', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.searchArtists('David Bowie', callback);
@@ -258,6 +310,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.search_artist)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.search_artist)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -265,7 +318,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should search for tracks', function () {
+    it('should search for tracks', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.searchTracks('Mr. Brightside', callback);
@@ -274,6 +327,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.search_track)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.search_track)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -281,7 +335,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should search for playlists', function () {
+    it('should search for playlists', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.searchPlaylists('music', { offset: 0, limit: 5 }, callback);
@@ -290,6 +344,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.search_playlist)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.search_playlist)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -297,7 +352,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should search for shows', function () {
+    it('should search for shows', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.searchShows('sweden', { offset: 0, limit: 1 }, callback);
@@ -306,6 +361,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.search_show)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.search_show)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -313,7 +369,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should search for episodes', function () {
+    it('should search for episodes', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.searchEpisodes('web performance', { offset: 0, limit: 1 }, callback);
@@ -322,6 +378,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.search_episode)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.search_episode)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -329,7 +386,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get a show', function () {
+    it('should get a show', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getShow('7qV2tMPbnZu18p2h0w6vvR', callback);
@@ -338,6 +395,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.show)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.show)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -345,7 +403,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get several shows', function () {
+    it('should get several shows', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getShows(
@@ -357,6 +415,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.shows)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.shows)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -364,7 +423,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should get a show's episodes", function () {
+    it("should get a show's episodes", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getShowEpisodes(
@@ -377,6 +436,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.show_episodes)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.show_episodes)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -384,7 +444,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get an episode', function () {
+    it('should get an episode', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getEpisode('47nrkWxUkjYqkfJrAIYeAI', callback);
@@ -393,6 +453,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.episode)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.episode)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -400,7 +461,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get several episodes', function () {
+    it('should get several episodes', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getEpisodes(
@@ -412,6 +473,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.episodes)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.episodes)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -419,7 +481,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should get user's saved shows", function () {
+    it("should get user's saved shows", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -429,6 +491,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.user_saved_shows)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.user_saved_shows)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -436,7 +499,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should add shows to user's saved shows", function () {
+    it("should add shows to user's saved shows", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -449,6 +512,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(200, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe('https://api.spotify.com/v1/me/shows');
@@ -456,7 +520,7 @@ describe('Basic tests', function () {
       expect(that.requests[0].status).toBe(200);
     });
 
-    it("should remove shows from user's saved shows", function () {
+    it("should remove shows from user's saved shows", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -469,6 +533,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(200, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe('https://api.spotify.com/v1/me/shows');
@@ -476,7 +541,7 @@ describe('Basic tests', function () {
       expect(that.requests[0].status).toBe(200);
     });
 
-    it("should check if a show is in the user's saved shows", function () {
+    it("should check if a show is in the user's saved shows", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -493,6 +558,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify([true, true, false])
       );
+      await flush();
       expect(callback.calledWith(null, [true, true, false])).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -500,7 +566,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get a track using a token', function () {
+    it('should get a track using a token', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('Some access token');
@@ -510,6 +576,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.track)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.track)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -520,7 +587,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should make a request to a generic API url', function () {
+    it('should make a request to a generic API url', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getGeneric(
@@ -532,6 +599,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.track)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.track)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -539,7 +607,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should return an error when looking up a wrong id', function () {
+    it('should return an error when looking up a wrong id', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getAlbum('asdyi1uy', callback);
@@ -548,6 +616,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.error_id_not_found)
       );
+      await flush();
       expect(callback.calledWith(sinon.match(Error), null)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -555,7 +624,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get information about a user', function () {
+    it('should get information about a user', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getUser('jmperezperez', callback);
@@ -564,6 +633,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.user)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.user)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -571,7 +641,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get information about a user with a "#" character and encode it properly', function () {
+    it('should get information about a user with a "#" character and encode it properly', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getUser('#matze23', callback);
@@ -581,7 +651,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get information about the current logged in user', function () {
+    it('should get information about the current logged in user', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -591,12 +661,13 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.me)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.me)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe('https://api.spotify.com/v1/me');
     });
 
-    it("should get user's saved tracks", function () {
+    it("should get user's saved tracks", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -606,6 +677,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.user_saved_tracks)
       );
+      await flush();
       expect(
         callback.calledWith(null, fixtures.user_saved_tracks)
       ).toBeTruthy();
@@ -613,7 +685,7 @@ describe('Basic tests', function () {
       expect(that.requests[0].url).toBe('https://api.spotify.com/v1/me/tracks');
     });
 
-    it("should add tracks to user's saved tracks", function () {
+    it("should add tracks to user's saved tracks", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -622,6 +694,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(200, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe('https://api.spotify.com/v1/me/tracks');
@@ -629,7 +702,7 @@ describe('Basic tests', function () {
       expect(that.requests[0].status).toBe(200);
     });
 
-    it("should remove tracks from user's saved tracks", function () {
+    it("should remove tracks from user's saved tracks", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -638,6 +711,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(200, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe('https://api.spotify.com/v1/me/tracks');
@@ -645,7 +719,7 @@ describe('Basic tests', function () {
       expect(that.requests[0].status).toBe(200);
     });
 
-    it("should check if a track is in the user's saved tracks", function () {
+    it("should check if a track is in the user's saved tracks", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -658,6 +732,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify([true, true])
       );
+      await flush();
       expect(callback.calledWith(null, [true, true])).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -665,7 +740,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should get user's saved albums", function () {
+    it("should get user's saved albums", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -675,6 +750,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.user_saved_albums)
       );
+      await flush();
       expect(
         callback.calledWith(null, fixtures.user_saved_albums)
       ).toBeTruthy();
@@ -682,7 +758,7 @@ describe('Basic tests', function () {
       expect(that.requests[0].url).toBe('https://api.spotify.com/v1/me/albums');
     });
 
-    it("should add albums to user's saved albums", function () {
+    it("should add albums to user's saved albums", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -691,6 +767,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(200, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe('https://api.spotify.com/v1/me/albums');
@@ -698,7 +775,7 @@ describe('Basic tests', function () {
       expect(that.requests[0].status).toBe(200);
     });
 
-    it("should remove albums from user's saved albums", function () {
+    it("should remove albums from user's saved albums", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -707,6 +784,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(200, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe('https://api.spotify.com/v1/me/albums');
@@ -714,7 +792,7 @@ describe('Basic tests', function () {
       expect(that.requests[0].status).toBe(200);
     });
 
-    it("should check if a album is in the user's saved albums", function () {
+    it("should check if a album is in the user's saved albums", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -727,6 +805,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify([true, true])
       );
+      await flush();
       expect(callback.calledWith(null, [true, true])).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -734,7 +813,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should get user's top artists", function () {
+    it("should get user's top artists", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -744,6 +823,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.user_top_artists)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.user_top_artists)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -751,7 +831,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should get user's top tracks", function () {
+    it("should get user's top tracks", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -761,6 +841,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.user_top_tracks)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.user_top_tracks)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -768,7 +849,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should get user's recently played tracks", function () {
+    it("should get user's recently played tracks", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -778,6 +859,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.recently_played_tracks)
       );
+      await flush();
       expect(
         callback.calledWith(null, fixtures.recently_played_tracks)
       ).toBeTruthy();
@@ -787,7 +869,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should get user's playlists", function () {
+    it("should get user's playlists", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -797,6 +879,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.user_playlists)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.user_playlists)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -804,7 +887,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should get current user's playlists", function () {
+    it("should get current user's playlists", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -814,6 +897,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.user_playlists)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.user_playlists)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -821,7 +905,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should get current user's playlists with options", function () {
+    it("should get current user's playlists with options", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -831,6 +915,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.user_playlists)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.user_playlists)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -838,7 +923,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get a playlist', function () {
+    it('should get a playlist', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -848,6 +933,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.playlist)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.playlist)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -855,7 +941,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get the tracks of a playlist', function () {
+    it('should get the tracks of a playlist', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -865,6 +951,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.playlist_tracks)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.playlist_tracks)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -872,7 +959,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get cover image of a playlist', function () {
+    it('should get cover image of a playlist', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -882,6 +969,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.playlist_cover_image)
       );
+      await flush();
       expect(
         callback.calledWith(null, fixtures.playlist_cover_image)
       ).toBeTruthy();
@@ -891,7 +979,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should create a playlist', function () {
+    it('should create a playlist', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -905,6 +993,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.user_new_playlist)
       );
+      await flush();
       expect(
         callback.calledWith(null, fixtures.user_new_playlist)
       ).toBeTruthy();
@@ -914,7 +1003,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it("should update a playlist's details", function () {
+    it("should update a playlist's details", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -927,6 +1016,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(200, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -934,7 +1024,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should add tracks to a playlist', function () {
+    it('should add tracks to a playlist', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -944,6 +1034,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(201, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -956,7 +1047,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should add tracks to a playlist, specifying position', function () {
+    it('should add tracks to a playlist, specifying position', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -967,6 +1058,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(201, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -979,7 +1071,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should remove tracks from a playlist', function () {
+    it('should remove tracks from a playlist', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -989,6 +1081,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(200, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -1003,7 +1096,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should remove tracks from a playlist specifying a position', function () {
+    it('should remove tracks from a playlist specifying a position', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -1013,6 +1106,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(200, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -1032,7 +1126,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should remove tracks from a playlist using a snapshot id', function () {
+    it('should remove tracks from a playlist using a snapshot id', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -1043,6 +1137,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(200, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -1058,7 +1153,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should remove tracks from a playlist using a snapshot id specifying a position', function () {
+    it('should remove tracks from a playlist using a snapshot id specifying a position', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -1069,6 +1164,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(200, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -1089,7 +1185,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should remove tracks from a playlist specifying just their positions and snapshot id', function () {
+    it('should remove tracks from a playlist specifying just their positions and snapshot id', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -1100,6 +1196,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(200, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -1115,7 +1212,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should replace the tracks in a playlist', function () {
+    it('should replace the tracks in a playlist', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -1125,6 +1222,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(200, { 'Content-Type': 'application/json' }, '');
+      await flush();
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -1139,7 +1237,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should reorder tracks in a playlist', function () {
+    it('should reorder tracks in a playlist', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -1149,6 +1247,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify({ snapshot_id: 'AsNaPsHoTiD' })
       );
+      await flush();
       expect(
         callback.calledWith(null, { snapshot_id: 'AsNaPsHoTiD' })
       ).toBeTruthy();
@@ -1166,7 +1265,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should reorder tracks in a playlist with optional parameters', function () {
+    it('should reorder tracks in a playlist with optional parameters', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setAccessToken('<example_access_token>');
@@ -1182,6 +1281,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify({ snapshot_id: 'AsNaPsHoTiD' })
       );
+      await flush();
       expect(
         callback.calledWith(null, { snapshot_id: 'AsNaPsHoTiD' })
       ).toBeTruthy();
@@ -1200,7 +1300,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should upload a custom playlist cover image', function () {
+    it('should upload a custom playlist cover image', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       var imageDataWithEncoding =
@@ -1213,6 +1313,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(202);
+      await flush();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
         'https://api.spotify.com/v1/playlists/7Kud0O2IdWLbEGgvBkW9di/images'
@@ -1225,7 +1326,7 @@ describe('Basic tests', function () {
       expect(that.requests[0].requestBody).toBe(imageDataWithoutEncoding);
     });
 
-    it('should get featured playlists', function () {
+    it('should get featured playlists', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getFeaturedPlaylists(
@@ -1241,6 +1342,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.featured_playlists)
       );
+      await flush();
       expect(
         callback.calledWith(null, fixtures.featured_playlists)
       ).toBeTruthy();
@@ -1250,7 +1352,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get new releases', function () {
+    it('should get new releases', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getNewReleases({ country: 'SE' }, callback);
@@ -1259,6 +1361,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.new_releases)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.new_releases)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -1266,7 +1369,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get list of categories', function () {
+    it('should get list of categories', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getCategories(
@@ -1281,6 +1384,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.browse_categories)
       );
+      await flush();
       expect(
         callback.calledWith(null, fixtures.browse_categories)
       ).toBeTruthy();
@@ -1290,7 +1394,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get the dinner category', function () {
+    it('should get the dinner category', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getCategory(
@@ -1306,6 +1410,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.category)
       );
+      await flush();
       expect(callback.calledWith(null, fixtures.category)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe(
@@ -1313,7 +1418,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get the dinner category playlists', function () {
+    it('should get the dinner category playlists', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getCategoryPlaylists(
@@ -1328,6 +1433,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.category_playlists)
       );
+      await flush();
       expect(
         callback.calledWith(null, fixtures.category_playlists)
       ).toBeTruthy();
@@ -1337,11 +1443,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should follow several other users', function () {
+    it('should follow several other users', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.followUsers(['userid01', 'userid02'], callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1350,7 +1457,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should check whether a user is following several other users', function () {
+    it('should check whether a user is following several other users', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.isFollowingUsers(['userid01', 'userid02'], callback);
@@ -1359,6 +1466,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.follow_is_following_users)
       );
+      await flush();
       expect(
         callback.calledWith(null, fixtures.follow_is_following_users)
       ).toBeTruthy();
@@ -1368,11 +1476,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should unfollow several other users', function () {
+    it('should unfollow several other users', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.unfollowUsers(['userid01', 'userid02'], callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('DELETE');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1381,11 +1490,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should follow artists', function () {
+    it('should follow artists', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.followArtists(['artistid01', 'artistid02'], callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1394,7 +1504,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should check whether a user is following several other artists', function () {
+    it('should check whether a user is following several other artists', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.isFollowingArtists(['artistid01'], callback);
@@ -1403,6 +1513,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.follow_is_following_artists)
       );
+      await flush();
       expect(
         callback.calledWith(null, fixtures.follow_is_following_artists)
       ).toBeTruthy();
@@ -1412,11 +1523,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should unfollow several artists', function () {
+    it('should unfollow several artists', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.unfollowArtists(['artistid01', 'artistid02'], callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('DELETE');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1425,11 +1537,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should follow a playlist publicly', function () {
+    it('should follow a playlist publicly', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.followPlaylist('2ujjMpFriZ2nayLmrD1Jgl', callback);
       that.requests[0].respond(200);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1438,11 +1551,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should follow a playlist privately', function () {
+    it('should follow a playlist privately', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.followPlaylist('2ujjMpFriZ2nayLmrD1Jgl', { public: false }, callback);
       that.requests[0].respond(200);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1451,7 +1565,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should check whether users are following a playlist', function () {
+    it('should check whether users are following a playlist', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.areFollowingPlaylist(
@@ -1464,6 +1578,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.follow_are_following_playlist)
       );
+      await flush();
       expect(that.requests[0].method).toBe('GET');
       expect(
         callback.calledWith(null, fixtures.follow_are_following_playlist)
@@ -1474,11 +1589,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should unfollow a playlist', function () {
+    it('should unfollow a playlist', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.unfollowPlaylist('2ujjMpFriZ2nayLmrD1Jgl', callback);
       that.requests[0].respond(200);
+      await flush();
       expect(that.requests[0].method).toBe('DELETE');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1487,7 +1603,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get followed artists', function () {
+    it('should get followed artists', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getFollowedArtists(callback);
@@ -1496,6 +1612,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.followed_artists)
       );
+      await flush();
       expect(that.requests[0].method).toBe('GET');
       expect(callback.calledWith(null, fixtures.followed_artists)).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1504,7 +1621,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get the audio features for a track', function () {
+    it('should get the audio features for a track', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getAudioFeaturesForTrack('3Qm86XLflmIXVm1wcwkgDK', callback);
@@ -1513,6 +1630,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.track_audio_features)
       );
+      await flush();
       expect(that.requests[0].method).toBe('GET');
       expect(
         callback.calledWith(null, fixtures.track_audio_features)
@@ -1523,7 +1641,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get the audio features for several tracks', function () {
+    it('should get the audio features for several tracks', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getAudioFeaturesForTracks(['3Qm86XLflmIXVm1wcwkgDK'], callback);
@@ -1532,6 +1650,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.tracks_audio_features)
       );
+      await flush();
       expect(that.requests[0].method).toBe('GET');
       expect(
         callback.calledWith(null, fixtures.tracks_audio_features)
@@ -1542,7 +1661,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get the audio analysis for a track', function () {
+    it('should get the audio analysis for a track', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getAudioAnalysisForTrack('3Qm86XLflmIXVm1wcwkgDK', callback);
@@ -1551,6 +1670,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.track_audio_analysis)
       );
+      await flush();
       expect(that.requests[0].method).toBe('GET');
       expect(
         callback.calledWith(null, fixtures.track_audio_analysis)
@@ -1561,7 +1681,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get recommendations', function () {
+    it('should get recommendations', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getRecommendations(
@@ -1579,6 +1699,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.recommendations)
       );
+      await flush();
       expect(that.requests[0].method).toBe('GET');
       expect(callback.calledWith(null, fixtures.recommendations)).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1587,7 +1708,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get available genre seeds', function () {
+    it('should get available genre seeds', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getAvailableGenreSeeds(callback);
@@ -1596,6 +1717,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.genre_seeds)
       );
+      await flush();
       expect(that.requests[0].method).toBe('GET');
       expect(callback.calledWith(null, fixtures.genre_seeds)).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1604,7 +1726,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get available devices', function () {
+    it('should get available devices', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getMyDevices(callback);
@@ -1613,6 +1735,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.available_devices)
       );
+      await flush();
       expect(that.requests[0].method).toBe('GET');
       expect(
         callback.calledWith(null, fixtures.available_devices)
@@ -1623,7 +1746,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should get current playback', function () {
+    it('should get current playback', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getMyCurrentPlaybackState(callback);
@@ -1632,13 +1755,14 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.current_playback)
       );
+      await flush();
       expect(that.requests[0].method).toBe('GET');
       expect(callback.calledWith(null, fixtures.current_playback)).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe('https://api.spotify.com/v1/me/player');
     });
 
-    it('should get current playing track', function () {
+    it('should get current playing track', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.getMyCurrentPlayingTrack(callback);
@@ -1647,6 +1771,7 @@ describe('Basic tests', function () {
         { 'Content-Type': 'application/json' },
         JSON.stringify(fixtures.current_playing_track)
       );
+      await flush();
       expect(that.requests[0].method).toBe('GET');
       expect(
         callback.calledWith(null, fixtures.current_playing_track)
@@ -1657,22 +1782,24 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should transfer playback', function () {
+    it('should transfer playback', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.transferMyPlayback(['my_device_id'], callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
       expect(that.requests[0].url).toBe('https://api.spotify.com/v1/me/player');
     });
 
-    it('should play', function () {
+    it('should play', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.play(callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1681,7 +1808,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should play on a certain device', function () {
+    it('should play on a certain device', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.play(
@@ -1693,6 +1820,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1707,11 +1835,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should queue a track', function () {
+    it('should queue a track', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.queue('spotify:track:2Oehrcv4Kov0SuIgWyQY9e', {}, callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('POST');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1720,7 +1849,7 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should queue a track on a certain device', function () {
+    it('should queue a track on a certain device', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.queue(
@@ -1731,6 +1860,7 @@ describe('Basic tests', function () {
         callback
       );
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('POST');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1739,11 +1869,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should pause', function () {
+    it('should pause', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.pause({ device_id: 'my_device_id' }, callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1752,11 +1883,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should skip to next', function () {
+    it('should skip to next', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.skipToNext({ device_id: 'my_device_id' }, callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('POST');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1765,11 +1897,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should skip to previous', function () {
+    it('should skip to previous', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.skipToPrevious({ device_id: 'my_device_id' }, callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('POST');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1778,11 +1911,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should seek', function () {
+    it('should seek', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.seek(2000, callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1791,11 +1925,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should seek on a certain device', function () {
+    it('should seek on a certain device', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.seek(2000, { device_id: 'my_device_id' }, callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1804,11 +1939,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should set repeat', function () {
+    it('should set repeat', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setRepeat('track', { device_id: 'my_device_id' }, callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1817,11 +1953,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should unset repeat', function () {
+    it('should unset repeat', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setRepeat('off', { device_id: 'my_device_id' }, callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1830,11 +1967,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should set volume', function () {
+    it('should set volume', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setVolume(80, { device_id: 'my_device_id' }, callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1843,11 +1981,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should set shuffle', function () {
+    it('should set shuffle', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setShuffle(true, { device_id: 'my_device_id' }, callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1856,11 +1995,12 @@ describe('Basic tests', function () {
       );
     });
 
-    it('should unset shuffle', function () {
+    it('should unset shuffle', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
       api.setShuffle(false, { device_id: 'my_device_id' }, callback);
       that.requests[0].respond(204);
+      await flush();
       expect(that.requests[0].method).toBe('PUT');
       expect(callback.calledWith(null, '')).toBeTruthy();
       expect(that.requests.length).toBe(1);
@@ -1869,70 +2009,6 @@ describe('Basic tests', function () {
       );
     });
   });
-
-  describe('Using Promises/A+ through Q.js', function () {
-    it('should get a track and use the provided promise implementation', function () {
-      var api = new SpotifyWebApi();
-      api.setPromiseImplementation(Q);
-      var result = api.getTrack('3Qm86XLflmIXVm1wcwkgDK');
-      that.requests[0].respond(
-        200,
-        { 'Content-Type': 'application/json' },
-        JSON.stringify(fixtures.track)
-      );
-      return result.then(function (data) {
-        expect(data).toEqual(fixtures.track);
-      });
-    });
-
-    it('should get a track and use only the callback function if it is provided', function () {
-      var api = new SpotifyWebApi();
-      api.setPromiseImplementation(Q);
-      var callback = sinon.spy();
-      var result = api.getTrack('3Qm86XLflmIXVm1wcwkgDK', callback);
-      that.requests[0].respond(
-        200,
-        { 'Content-Type': 'application/json' },
-        JSON.stringify(fixtures.track)
-      );
-      expect(callback.calledWith(null, fixtures.track)).toBeTruthy();
-      expect(result).toBeNull();
-    });
-
-    it('should return an error when looking up a wrong id and use the provided promise implementation', function (done) {
-      var api = new SpotifyWebApi();
-      api.setPromiseImplementation(Q);
-      var result = api.getAlbum('asdyi1uy');
-      that.requests[0].respond(
-        404,
-        { 'Content-Type': 'application/json' },
-        JSON.stringify(fixtures.error_id_not_found)
-      );
-      result.fail(function (error) {
-        expect(error.status).toBe(404);
-        done();
-      });
-
-      expect(that.requests.length).toBe(1);
-      expect(that.requests[0].url).toBe(
-        'https://api.spotify.com/v1/albums/asdyi1uy'
-      );
-    });
-
-    it('should be able to abort a request', function (done) {
-      var api = new SpotifyWebApi();
-      api.setPromiseImplementation(Q);
-      var result = api.getAlbum('asdyi1uy');
-
-      setTimeout(function () {
-        expect(that.requests[0].aborted).toBeTruthy();
-        done();
-      }, 20);
-
-      result.abort();
-    });
-  });
-
   describe('Using Promises/A+ through Promise', function () {
     var api = new SpotifyWebApi();
     it('should get a track and use the provided promise implementation', function (done) {
@@ -1954,7 +2030,7 @@ describe('Basic tests', function () {
       }
     });
 
-    it('should get a track and use only the callback function if it is provided', function () {
+    it('should get a track and use only the callback function if it is provided', async function () {
       if (window.Promise) {
         var api = new SpotifyWebApi();
         var callback = sinon.spy();
@@ -1964,6 +2040,7 @@ describe('Basic tests', function () {
           { 'Content-Type': 'application/json' },
           JSON.stringify(fixtures.track)
         );
+        await flush();
         expect(callback.calledWith(null, fixtures.track)).toBeTruthy();
         expect(result).toBeNull();
       }
@@ -1978,7 +2055,7 @@ describe('Basic tests', function () {
           { 'Content-Type': 'application/json' },
           JSON.stringify(fixtures.error_id_not_found)
         );
-        result.fail(function (error) {
+        result.catch(function (error) {
           expect(error.status).toBe(404);
           done();
         });
@@ -2001,21 +2078,440 @@ describe('Basic tests', function () {
           done();
         }, 20);
 
+        result.catch(function () {});
         result.abort();
       } else {
         done();
       }
     });
   });
-
-  describe('Using Promises/A+ through a not supported promise implementation', function () {
-    it('should throw an error when setting a not supported promise implementation', function () {
+  describe('New endpoints introduced in v2', function () {
+    it('should get an audiobook', async function () {
+      var callback = sinon.spy();
       var api = new SpotifyWebApi();
-      var setPromise = function () {
-        var wrongImplementation = function () {};
-        api.setPromiseImplementation(wrongImplementation);
-      };
-      expect(setPromise).toThrow();
+      api.getAudiobook('7iHfbu1YPACw4o52IfbZlm', callback);
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify(fixtures.audiobook)
+      );
+      await flush();
+      expect(callback.calledWith(null, fixtures.audiobook)).toBeTruthy();
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/audiobooks/7iHfbu1YPACw4o52IfbZlm'
+      );
+    });
+
+    it('should get multiple audiobooks', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.getAudiobooks(
+        ['7iHfbu1YPACw4o52IfbZlm', '18iHfbu1YPACw4o52IfbZlm'],
+        callback
+      );
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify(fixtures.audiobooks)
+      );
+      await flush();
+      expect(callback.calledWith(null, fixtures.audiobooks)).toBeTruthy();
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/audiobooks/?ids=7iHfbu1YPACw4o52IfbZlm%2C18iHfbu1YPACw4o52IfbZlm'
+      );
+    });
+
+    it('should get the chapters of an audiobook', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.getAudiobookChapters('7iHfbu1YPACw4o52IfbZlm', callback);
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify(fixtures.chapters)
+      );
+      await flush();
+      expect(callback.calledWith(null, fixtures.chapters)).toBeTruthy();
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/audiobooks/7iHfbu1YPACw4o52IfbZlm/chapters'
+      );
+    });
+
+    it('should get a chapter', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.getChapter('3Pvs6pOfLmW0c3iW0Sa8fs', callback);
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify(JSON.parse(fixtures.chapters).items[0])
+      );
+      await flush();
+      expect(
+        callback.calledWith(null, JSON.parse(fixtures.chapters).items[0])
+      ).toBeTruthy();
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/chapters/3Pvs6pOfLmW0c3iW0Sa8fs'
+      );
+    });
+
+    it('should get multiple chapters', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.getChapters(['3Pvs6pOfLmW0c3iW0Sa8fs'], callback);
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify(fixtures.chapters)
+      );
+      await flush();
+      expect(callback.calledWith(null, fixtures.chapters)).toBeTruthy();
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/chapters/?ids=3Pvs6pOfLmW0c3iW0Sa8fs'
+      );
+    });
+
+    it("should get the user's saved audiobooks", async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.getMySavedAudiobooks(callback);
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify(fixtures.saved_audiobooks)
+      );
+      await flush();
+      expect(callback.calledWith(null, fixtures.saved_audiobooks)).toBeTruthy();
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/me/audiobooks'
+      );
+    });
+
+    it("should get the user's saved episodes", async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.getMySavedEpisodes(callback);
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify(fixtures.saved_episodes)
+      );
+      await flush();
+      expect(callback.calledWith(null, fixtures.saved_episodes)).toBeTruthy();
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/me/episodes'
+      );
+    });
+
+    it('should save items to my library using uris', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.saveItemsToMyLibrary(
+        ['spotify:track:4iV5W9uYEdYUVa79Axb7Rh'],
+        callback
+      );
+      that.requests[0].respond(200);
+      await flush();
+      expect(callback.calledWith(null, '')).toBeTruthy();
+      expect(that.requests[0].method).toBe('PUT');
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/me/library?uris=spotify%3Atrack%3A4iV5W9uYEdYUVa79Axb7Rh'
+      );
+    });
+
+    it('should remove items from my library using uris', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.removeItemsFromMyLibrary(
+        ['spotify:track:4iV5W9uYEdYUVa79Axb7Rh'],
+        callback
+      );
+      that.requests[0].respond(200);
+      await flush();
+      expect(callback.calledWith(null, '')).toBeTruthy();
+      expect(that.requests[0].method).toBe('DELETE');
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/me/library?uris=spotify%3Atrack%3A4iV5W9uYEdYUVa79Axb7Rh'
+      );
+    });
+
+    it('should check if items are saved in my library', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.containsMySavedItems(
+        [
+          'spotify:track:4iV5W9uYEdYUVa79Axb7Rh',
+          'spotify:album:4aawyAB9vmqN3uQ7FjRGTy'
+        ],
+        callback
+      );
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify(fixtures.library_contains)
+      );
+      await flush();
+      expect(callback.calledWith(null, fixtures.library_contains)).toBeTruthy();
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/me/library/contains?uris=spotify%3Atrack%3A4iV5W9uYEdYUVa79Axb7Rh%2Cspotify%3Aalbum%3A4aawyAB9vmqN3uQ7FjRGTy'
+      );
+    });
+
+    it('should get the items of a playlist', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.getPlaylistItems('5ol7ferE2L3UzWocS0SiaT', callback);
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify(fixtures.playlist_items)
+      );
+      await flush();
+      expect(callback.calledWith(null, fixtures.playlist_items)).toBeTruthy();
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/playlists/5ol7ferE2L3UzWocS0SiaT/items'
+      );
+    });
+
+    it('should add items to a playlist', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.addItemsToPlaylist(
+        '5ol7ferE2L3UzWocS0SiaT',
+        ['spotify:track:4iV5W9uYEdYUVa79Axb7Rh'],
+        { position: 0 },
+        callback
+      );
+      that.requests[0].respond(
+        201,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify({ snapshot_id: 'abc' })
+      );
+      await flush();
+      expect(callback.calledWith(null, { snapshot_id: 'abc' })).toBeTruthy();
+      expect(that.requests[0].method).toBe('POST');
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/playlists/5ol7ferE2L3UzWocS0SiaT/items?position=0'
+      );
+      expect(that.requests[0].requestBody).toBe(
+        JSON.stringify({
+          uris: ['spotify:track:4iV5W9uYEdYUVa79Axb7Rh']
+        })
+      );
+    });
+
+    it('should replace the items of a playlist', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.replaceItemsInPlaylist(
+        '5ol7ferE2L3UzWocS0SiaT',
+        ['spotify:track:4iV5W9uYEdYUVa79Axb7Rh'],
+        callback
+      );
+      that.requests[0].respond(
+        201,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify({ snapshot_id: 'abc' })
+      );
+      await flush();
+      expect(that.requests[0].method).toBe('PUT');
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/playlists/5ol7ferE2L3UzWocS0SiaT/items'
+      );
+      expect(that.requests[0].requestBody).toBe(
+        JSON.stringify({ uris: ['spotify:track:4iV5W9uYEdYUVa79Axb7Rh'] })
+      );
+    });
+
+    it('should reorder items in a playlist', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.reorderItemsInPlaylist('5ol7ferE2L3UzWocS0SiaT', 0, 3, callback);
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify({ snapshot_id: 'abc' })
+      );
+      await flush();
+      expect(that.requests[0].method).toBe('PUT');
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/playlists/5ol7ferE2L3UzWocS0SiaT/items'
+      );
+      expect(that.requests[0].requestBody).toBe(
+        JSON.stringify({ range_start: 0, insert_before: 3 })
+      );
+    });
+
+    it('should remove items from a playlist', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.removeItemsFromPlaylist(
+        '5ol7ferE2L3UzWocS0SiaT',
+        ['spotify:track:4iV5W9uYEdYUVa79Axb7Rh'],
+        callback
+      );
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify({ snapshot_id: 'abc' })
+      );
+      await flush();
+      expect(that.requests[0].method).toBe('DELETE');
+      expect(that.requests[0].requestBody).toBe(
+        JSON.stringify({
+          items: [{ uri: 'spotify:track:4iV5W9uYEdYUVa79Axb7Rh' }]
+        })
+      );
+    });
+
+    it('should remove items from a playlist specifying a snapshot id', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.removeItemsFromPlaylistWithSnapshotId(
+        '5ol7ferE2L3UzWocS0SiaT',
+        ['spotify:track:4iV5W9uYEdYUVa79Axb7Rh'],
+        'abc',
+        callback
+      );
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify({ snapshot_id: 'abc' })
+      );
+      await flush();
+      expect(that.requests[0].method).toBe('DELETE');
+      expect(that.requests[0].requestBody).toBe(
+        JSON.stringify({
+          items: [{ uri: 'spotify:track:4iV5W9uYEdYUVa79Axb7Rh' }],
+          snapshot_id: 'abc'
+        })
+      );
+    });
+
+    it("should get the user's current queue", async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.getMyCurrentQueue(callback);
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify(fixtures.current_queue)
+      );
+      await flush();
+      expect(callback.calledWith(null, fixtures.current_queue)).toBeTruthy();
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/me/player/queue'
+      );
+    });
+
+    it('should search audiobooks', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.searchAudiobooks('Bible', callback);
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify(fixtures.audiobooks)
+      );
+      await flush();
+      expect(callback.calledWith(null, fixtures.audiobooks)).toBeTruthy();
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/search/?q=Bible&type=audiobook'
+      );
+    });
+  });
+
+  describe('Regression tests for v2 fixes', function () {
+    it('should send an object with an ids property when adding tracks to my saved tracks (#228)', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.addToMySavedTracks(['1ryJP6qCpF1mBv0vXS8fyq'], callback);
+      that.requests[0].respond(200);
+      await flush();
+      expect(that.requests[0].requestBody).toBe(
+        JSON.stringify({ ids: ['1ryJP6qCpF1mBv0vXS8fyq'] })
+      );
+    });
+
+    it('should send an object with an ids property when removing tracks from my saved tracks', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.removeFromMySavedTracks(['1ryJP6qCpF1mBv0vXS8fyq'], callback);
+      that.requests[0].respond(200);
+      await flush();
+      expect(that.requests[0].requestBody).toBe(
+        JSON.stringify({ ids: ['1ryJP6qCpF1mBv0vXS8fyq'] })
+      );
+    });
+
+    it('should send an object with an ids property when adding albums to my saved albums', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.addToMySavedAlbums(['1ryJP6qCpF1mBv0vXS8fyq'], callback);
+      that.requests[0].respond(200);
+      await flush();
+      expect(that.requests[0].requestBody).toBe(
+        JSON.stringify({ ids: ['1ryJP6qCpF1mBv0vXS8fyq'] })
+      );
+    });
+
+    it('should send an object with an ids property when adding shows to my saved shows', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.addToMySavedShows(['1ryJP6qCpF1mBv0vXS8fyq'], callback);
+      that.requests[0].respond(200);
+      await flush();
+      expect(that.requests[0].requestBody).toBe(
+        JSON.stringify({ ids: ['1ryJP6qCpF1mBv0vXS8fyq'] })
+      );
+    });
+
+    it('should keep separate access tokens for separate instances (#216)', async function () {
+      var api1 = new SpotifyWebApi();
+      var api2 = new SpotifyWebApi();
+      api1.setAccessToken('token_one');
+      api2.setAccessToken('token_two');
+      expect(api1.getAccessToken()).toBe('token_one');
+      expect(api2.getAccessToken()).toBe('token_two');
+
+      api1.getMe();
+      api2.getMe();
+      expect(that.requests[0].requestHeaders.Authorization).toBe(
+        'Bearer token_one'
+      );
+      expect(that.requests[1].requestHeaders.Authorization).toBe(
+        'Bearer token_two'
+      );
+    });
+
+    it('should not encode the plus sign in search queries (#209)', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.searchTracks('track:Lithium+artist:Nirvana', callback);
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify(fixtures.search_track)
+      );
+      await flush();
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/search/?q=track%3ALithium+artist%3ANirvana&type=track'
+      );
+    });
+
+    it('should reject with an error carrying status and body', async function () {
+      var api = new SpotifyWebApi();
+      var rejection = api.getAlbum('asdyi1uy');
+      that.requests[0].respond(
+        404,
+        { 'Content-Type': 'application/json' },
+        fixtures.error_id_not_found
+      );
+      await expect(rejection).rejects.toMatchObject({
+        status: 404,
+        name: 'WebApiError',
+        body: JSON.parse(fixtures.error_id_not_found)
+      });
     });
   });
 });
