@@ -30,15 +30,19 @@ const _extend = (target, ...objects) => {
 
 const _buildUrl = (url, parameters) => {
   const qs = Object.keys(parameters || {})
-    .map(
-      (key) =>
-        encodeURIComponent(key) + '=' + encodeURIComponent(parameters[key])
-    )
+    .map((key) => {
+      const encodedValue = encodeURIComponent(parameters[key]);
+      // Spotify's search treats a literal '+' in the `q` parameter as the
+      // AND operator between filters, but a %2B-encoded plus as a literal
+      // plus character (see #209). Restore the raw '+' for `q` only, so
+      // every other parameter stays standards-compliant.
+      const value =
+        key === 'q' ? encodedValue.replace(/%2B/g, '+') : encodedValue;
+      return encodeURIComponent(key) + '=' + value;
+    })
     .join('&');
   if (qs.length > 0) {
-    // Spotify expects a literal '+' between combined search filters (see
-    // issue #209); encodeURIComponent encodes it as %2B, so restore it.
-    return url + '?' + qs.replace(/%2B/g, '+');
+    return url + '?' + qs;
   }
   return url;
 };
@@ -47,6 +51,12 @@ const _buildUrl = (url, parameters) => {
  * Class representing the API
  */
 class SpotifyWebApi {
+  /**
+   * The error class used for failed requests, exposed for
+   * `instanceof SpotifyWebApi.WebApiError` checks.
+   */
+  static WebApiError = WebApiError;
+
   /**
    * Creates an instance of the wrapper
    * @constructor
@@ -75,14 +85,17 @@ class SpotifyWebApi {
       if (this._accessToken) {
         headers.Authorization = 'Bearer ' + this._accessToken;
       }
-      if (requestData.contentType) {
-        headers['Content-Type'] = requestData.contentType;
-      }
       let body = null;
-      if (type !== 'GET' && typeof requestData.postData !== 'undefined') {
-        body = requestData.contentType
-          ? requestData.postData
-          : JSON.stringify(requestData.postData);
+      if (type !== 'GET' && requestData.postData) {
+        if (requestData.contentType) {
+          headers['Content-Type'] = requestData.contentType;
+          body = requestData.postData;
+        } else {
+          // Match v1's behaviour: JSON bodies are sent with the
+          // application/json content type.
+          headers['Content-Type'] = 'application/json';
+          body = JSON.stringify(requestData.postData);
+        }
       }
       return fetch(_buildUrl(requestData.url, requestData.params), {
         method: type,
@@ -111,9 +124,12 @@ class SpotifyWebApi {
     };
 
     if (callback) {
-      perform()
-        .then((data) => callback(null, data))
-        .catch((error) => callback(error, null));
+      // Two separate handlers so that an exception thrown inside the
+      // user's success callback is not routed back into it as an error.
+      perform().then(
+        (data) => callback(null, data),
+        (error) => callback(error, null)
+      );
       return null;
     }
     const promise = perform();
@@ -2421,5 +2437,11 @@ class SpotifyWebApi {
 if (typeof module === 'object' && typeof module.exports === 'object') {
   module.exports = SpotifyWebApi;
   module.exports.default = SpotifyWebApi;
-  module.exports.WebApiError = WebApiError;
+}
+
+// Preserve the classic-script-tag behaviour of v1, where the library was
+// exposed as window.SpotifyWebApi (top-level `var`). Class declarations
+// do not create a property on the global object, so attach it manually.
+if (typeof window !== 'undefined') {
+  window.SpotifyWebApi = SpotifyWebApi;
 }
