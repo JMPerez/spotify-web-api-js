@@ -2158,14 +2158,17 @@ describe('Basic tests', function () {
     it('should get multiple chapters', async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();
+      var multipleChaptersResponse = {
+        chapters: [JSON.parse(fixtures.chapters).items[0]]
+      };
       api.getChapters(['3Pvs6pOfLmW0c3iW0Sa8fs'], callback);
       that.requests[0].respond(
         200,
         { 'Content-Type': 'application/json' },
-        JSON.stringify(fixtures.chapters)
+        JSON.stringify(multipleChaptersResponse)
       );
       await flush();
-      expect(callback.calledWith(null, fixtures.chapters)).toBeTruthy();
+      expect(callback.calledWith(null, multipleChaptersResponse)).toBeTruthy();
       expect(that.requests[0].url).toBe(
         'https://api.spotify.com/v1/chapters/?ids=3Pvs6pOfLmW0c3iW0Sa8fs'
       );
@@ -2431,6 +2434,9 @@ describe('Basic tests', function () {
       expect(that.requests[0].requestBody).toBe(
         JSON.stringify({ ids: ['1ryJP6qCpF1mBv0vXS8fyq'] })
       );
+      expect(that.requests[0].requestHeaders['Content-Type']).toBe(
+        'application/json'
+      );
     });
 
     it('should send an object with an ids property when removing tracks from my saved tracks', async function () {
@@ -2503,6 +2509,21 @@ describe('Basic tests', function () {
       await flush();
       expect(that.requests[0].url).toBe(
         'https://api.spotify.com/v1/search/?q=track%3ALithium+artist%3ANirvana&type=track'
+      );
+    });
+
+    it('should keep the plus sign encoded in every parameter except q', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.searchTracks('muse', { foo: 'a+b' }, callback);
+      that.requests[0].respond(
+        200,
+        { 'Content-Type': 'application/json' },
+        JSON.stringify(fixtures.search_track)
+      );
+      await flush();
+      expect(that.requests[0].url).toBe(
+        'https://api.spotify.com/v1/search/?q=muse&type=track&foo=a%2Bb'
       );
     });
 

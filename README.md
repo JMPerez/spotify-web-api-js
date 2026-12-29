@@ -175,7 +175,7 @@ spotifyApi.getArtistAlbums(
   }
 );
 
-// using Promises through Promise, Q or when - get Elvis' albums in range [20...29]
+// using Promises - get Elvis' albums in range [20...29]
 spotifyApi
   .getArtistAlbums('43ZHCT0cAZBISjO8DG9PnE', { limit: 10, offset: 20 })
   .then(

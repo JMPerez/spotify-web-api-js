@@ -10,7 +10,7 @@ export default SpotifyWebApi;
 
 declare namespace SpotifyWebApi {
   interface VoidResultsCallback {
-    (error: ErrorObject): any;
+    (error: WebApiError): any;
   }
 
   /**
@@ -18,17 +18,27 @@ declare namespace SpotifyWebApi {
    * one is the error object (null if no error), and the second is the value if the request succeeded.
    */
   interface ResultsCallback<T> {
-    (error: ErrorObject, value: T): any;
+    (error: WebApiError, value: T): any;
   }
 
   /**
-   * Describes the regular error object: https://developer.spotify.com/web-api/user-guide/#error-details
+   * Describes the error passed as the first parameter of callbacks and used
+   * to reject promises when a request fails. Since v2 it is an instance of
+   * the WebApiError class (exposed as SpotifyWebApi.WebApiError), which
+   * extends Error and carries the HTTP status code and the parsed error
+   * body (see https://developer.spotify.com/documentation/web-api/concepts/api-errors).
    */
-  interface ErrorObject {
+  interface WebApiError extends Error {
+    name: 'WebApiError';
     status: number;
-    response: string;
-    statusText: string;
+    body: Object | null;
   }
+
+  /**
+   * @deprecated since v2.0.0 - use WebApiError instead. Kept as an alias
+   * so that code referencing the v1 error type keeps compiling.
+   */
+  type ErrorObject = WebApiError;
 
   /**
    * Describes the static side of SpotifyApi.
@@ -36,6 +46,7 @@ declare namespace SpotifyWebApi {
    */
   interface SpotifyWebApiJsStatic {
     new (): SpotifyWebApiJs;
+    WebApiError: new (status: number, body: Object | null) => WebApiError;
   }
 
   /**
@@ -478,11 +489,11 @@ declare namespace SpotifyWebApi {
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getUserPlaylists(
+      userId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ListOfUsersPlaylistsResponse>
     ): Promise<SpotifyApi.ListOfUsersPlaylistsResponse>;
     getUserPlaylists(
-      userId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ListOfUsersPlaylistsResponse>
     ): Promise<SpotifyApi.ListOfUsersPlaylistsResponse>;
