@@ -1,0 +1,188 @@
+// Type tests for the wrapper's own declarations (src/typings/spotify-web-api.d.ts).
+// Run with the same command as the object-model tests:
+//   npm run test:types
+//
+// These tests exist to catch typing regressions, especially the loss of
+// contextual typing for callbacks: every callback below is declared
+// WITHOUT parameter annotations, so `tsc --strict` reports implicit any
+// errors if the callback-only overloads are missing or broken.
+
+import SpotifyWebApi from './spotify-web-api';
+
+const api = new SpotifyWebApi();
+api.setAccessToken('<access_token>');
+
+// ---------------------------------------------------------------------------
+// Callback-only calls must type the callback parameters contextually.
+// ---------------------------------------------------------------------------
+
+api.getMe((err, user) => {
+  const displayName: string | null | undefined = user.display_name;
+  console.log(err === null, displayName);
+});
+
+api.getMySavedTracks((err, savedTracks) => {
+  const total: number = savedTracks.total;
+  console.log(err, total);
+});
+
+api.getAlbum('0sNOF9WDwhWunNAHPD3Baj', (err, album) => {
+  const name: string = album.name;
+  console.log(err, name);
+});
+
+api.getAlbums(['0sNOF9WDwhWunNAHPD3Baj'], (err, albums) => {
+  const count: number = albums.albums.length;
+  console.log(err, count);
+});
+
+api.getPlaylistTracks('5ol7ferE2L3UzWocS0SiaT', (err, tracks) => {
+  const total: number = tracks.total;
+  console.log(err, total);
+});
+
+api.getPlaylistItems('5ol7ferE2L3UzWocS0SiaT', (err, items) => {
+  const total: number = items.total;
+  console.log(err, total);
+});
+
+api.getMyCurrentQueue((err, queue) => {
+  const name: string | null = queue.currently_playing
+    ? queue.currently_playing.name
+    : null;
+  console.log(err, name);
+});
+
+api.getMySavedAudiobooks((err, saved) => {
+  const total: number = saved.total;
+  console.log(err, total);
+});
+
+api.seek(30000, (err) => {
+  console.log(err);
+});
+
+api.setVolume(50, (err) => {
+  console.log(err);
+});
+
+api.play((err) => {
+  console.log(err);
+});
+
+// Weak-typed options (SearchForItemParameterObject) must not swallow a
+// callback either - this was a hard type error before the overloads.
+api.searchTracks('muse', (err, results) => {
+  const total: number = results.tracks.total;
+  console.log(err, total);
+});
+
+api.searchAudiobooks('Bible', (err, results) => {
+  const total: number = results.audiobooks.total;
+  console.log(err, total);
+});
+
+api.getRecommendations((err, recommendations) => {
+  const count: number = recommendations.tracks.length;
+  console.log(err, count);
+});
+
+// changePlaylistDetails accepts the callback in the `data` position.
+api.changePlaylistDetails('5ol7ferE2L3UzWocS0SiaT', (err) => {
+  console.log(err);
+});
+
+// ---------------------------------------------------------------------------
+// Options-based calls must keep working alongside the new overloads.
+// ---------------------------------------------------------------------------
+
+api.getMe({ market: 'ES' }).then((user) => {
+  const uri: string = user.uri;
+  console.log(uri);
+});
+
+api.getAlbum('0sNOF9WDwhWunNAHPD3Baj', { market: 'ES' }).then((album) => {
+  const id: string = album.id;
+  console.log(id);
+});
+
+api.getAlbum('0sNOF9WDwhWunNAHPD3Baj', { market: 'ES' }, (err, album) => {
+  const id: string = album.id;
+  console.log(err, id);
+});
+
+api.searchTracks('muse', { limit: 5 }).then((results) => {
+  const total: number = results.tracks.total;
+  console.log(total);
+});
+
+api.searchTracks('muse', { limit: 5 }, (err, results) => {
+  const total: number = results.tracks.total;
+  console.log(err, total);
+});
+
+// getUserPlaylists: both argument shapes, with and without a user id.
+api.getUserPlaylists('jmperez').then((playlists) => {
+  const total: number = playlists.total;
+  console.log(total);
+});
+api.getUserPlaylists('jmperez', { limit: 5 }, (err, playlists) => {
+  const total: number = playlists.total;
+  console.log(err, total);
+});
+api.getUserPlaylists('jmperez', (err, playlists) => {
+  const total: number = playlists.total;
+  console.log(err, total);
+});
+api.getUserPlaylists({ limit: 5 }).then((playlists) => {
+  const total: number = playlists.total;
+  console.log(total);
+});
+api.getUserPlaylists((err, playlists) => {
+  const total: number = playlists.total;
+  console.log(err, total);
+});
+
+// search() accepts all documented item types.
+api.search('muse', ['album', 'artist', 'playlist', 'track']).then((res) => {
+  console.log(res.albums?.total, res.artists?.total);
+});
+api
+  .search('muse', ['show', 'episode', 'audiobook'], { limit: 5 })
+  .then((res) => {
+    console.log(res.shows?.total, res.episodes?.total, res.audiobooks?.total);
+  });
+
+// ---------------------------------------------------------------------------
+// Error typing: WebApiError is exposed for instanceof checks and is the
+// type carried by callbacks and rejections.
+// ---------------------------------------------------------------------------
+
+api.getAlbum('bad-id').catch((err) => {
+  if (err instanceof SpotifyWebApi.WebApiError) {
+    const status: number = err.status;
+    const message: string = err.message;
+    const name: 'WebApiError' = err.name;
+    console.log(status, message, name);
+  }
+});
+
+api.getAlbum('bad-id', (err) => {
+  if (err) {
+    const status: number = err.status;
+    const body: Object | null = err.body;
+    console.log(status, body);
+  }
+});
+
+// The v1 ErrorObject alias still compiles.
+const legacyError: SpotifyWebApi.ErrorObject | null = null;
+console.log(legacyError === null);
+
+// The abortable promise shape.
+const promise = api.getAlbum('0sNOF9WDwhWunNAHPD3Baj');
+console.log(typeof promise.abort);
+promise.then((album) => {
+  const name: string = album.name;
+  console.log(name);
+});

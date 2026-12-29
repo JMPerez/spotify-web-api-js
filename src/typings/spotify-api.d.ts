@@ -1364,7 +1364,9 @@ declare namespace SpotifyApi {
   interface ListOfUsersSavedEpisodesResponse extends PagingObject<SavedEpisodeObject> {}
   interface CheckUsersSavedItemsResponse extends Array<boolean> {}
   interface PlaylistItemsResponse extends PagingObject<PlaylistItemObject> {}
-  interface AudiobookSearchResponse extends PagingObject<AudiobookObjectSimplified> {}
+  interface AudiobookSearchResponse {
+    audiobooks: PagingObject<AudiobookObjectSimplified>;
+  }
 
   type ContextObjectType = 'artist' | 'playlist' | 'album';
   type PlaybackRepeatState = 'off' | 'track' | 'context';

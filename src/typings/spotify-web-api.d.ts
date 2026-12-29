@@ -41,6 +41,14 @@ declare namespace SpotifyWebApi {
   type ErrorObject = WebApiError;
 
   /**
+   * The promise returned by wrapper methods when no callback is provided,
+   * with an additional abort() method that cancels the underlying request.
+   */
+  interface AbortablePromise<T> extends Promise<T> {
+    abort(): void;
+  }
+
+  /**
    * Describes the static side of SpotifyApi.
    * Only possibility is to get a new instance of the SpotifyApi.
    */
@@ -64,7 +72,7 @@ declare namespace SpotifyWebApi {
     getGeneric(
       url: string,
       callback?: ResultsCallback<Object>
-    ): Promise<Object>;
+    ): AbortablePromise<Object>;
 
     /**
      * Fetches information about the current user.
@@ -77,9 +85,12 @@ declare namespace SpotifyWebApi {
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getMe(
+      callback?: ResultsCallback<SpotifyApi.CurrentUsersProfileResponse>
+    ): AbortablePromise<SpotifyApi.CurrentUsersProfileResponse>;
+    getMe(
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.CurrentUsersProfileResponse>
-    ): Promise<SpotifyApi.CurrentUsersProfileResponse>;
+    ): AbortablePromise<SpotifyApi.CurrentUsersProfileResponse>;
 
     /**
      * Fetches current user's saved tracks.
@@ -92,9 +103,12 @@ declare namespace SpotifyWebApi {
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getMySavedTracks(
+      callback?: ResultsCallback<SpotifyApi.UsersSavedTracksResponse>
+    ): AbortablePromise<SpotifyApi.UsersSavedTracksResponse>;
+    getMySavedTracks(
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.UsersSavedTracksResponse>
-    ): Promise<SpotifyApi.UsersSavedTracksResponse>;
+    ): AbortablePromise<SpotifyApi.UsersSavedTracksResponse>;
 
     /**
      * Adds a list of tracks to the current user's saved tracks.
@@ -111,9 +125,13 @@ declare namespace SpotifyWebApi {
      */
     addToMySavedTracks(
       trackIds: string[],
+      callback?: ResultsCallback<SpotifyApi.SaveTracksForUserResponse>
+    ): AbortablePromise<SpotifyApi.SaveTracksForUserResponse>;
+    addToMySavedTracks(
+      trackIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.SaveTracksForUserResponse>
-    ): Promise<SpotifyApi.SaveTracksForUserResponse>;
+    ): AbortablePromise<SpotifyApi.SaveTracksForUserResponse>;
 
     /**
      * Remove a list of tracks from the current user's saved tracks.
@@ -130,9 +148,13 @@ declare namespace SpotifyWebApi {
      */
     removeFromMySavedTracks(
       trackIds: string[],
+      callback?: ResultsCallback<SpotifyApi.RemoveUsersSavedTracksResponse>
+    ): AbortablePromise<SpotifyApi.RemoveUsersSavedTracksResponse>;
+    removeFromMySavedTracks(
+      trackIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.RemoveUsersSavedTracksResponse>
-    ): Promise<SpotifyApi.RemoveUsersSavedTracksResponse>;
+    ): AbortablePromise<SpotifyApi.RemoveUsersSavedTracksResponse>;
 
     /**
      * Checks if the current user's saved tracks contains a certain list of tracks.
@@ -149,9 +171,13 @@ declare namespace SpotifyWebApi {
      */
     containsMySavedTracks(
       trackIds: string[],
+      callback?: ResultsCallback<SpotifyApi.CheckUsersSavedTracksResponse>
+    ): AbortablePromise<SpotifyApi.CheckUsersSavedTracksResponse>;
+    containsMySavedTracks(
+      trackIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.CheckUsersSavedTracksResponse>
-    ): Promise<SpotifyApi.CheckUsersSavedTracksResponse>;
+    ): AbortablePromise<SpotifyApi.CheckUsersSavedTracksResponse>;
 
     /**
      * Get a list of the albums saved in the current Spotify user's "Your Music" library.
@@ -164,9 +190,12 @@ declare namespace SpotifyWebApi {
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getMySavedAlbums(
+      callback?: ResultsCallback<SpotifyApi.UsersSavedAlbumsResponse>
+    ): AbortablePromise<SpotifyApi.UsersSavedAlbumsResponse>;
+    getMySavedAlbums(
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.UsersSavedAlbumsResponse>
-    ): Promise<SpotifyApi.UsersSavedAlbumsResponse>;
+    ): AbortablePromise<SpotifyApi.UsersSavedAlbumsResponse>;
 
     /**
      * Save one or more albums to the current user's "Your Music" library.
@@ -183,9 +212,13 @@ declare namespace SpotifyWebApi {
      */
     addToMySavedAlbums(
       albumIds: string[],
+      callback?: ResultsCallback<SpotifyApi.SaveAlbumsForUserResponse>
+    ): AbortablePromise<SpotifyApi.SaveAlbumsForUserResponse>;
+    addToMySavedAlbums(
+      albumIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.SaveAlbumsForUserResponse>
-    ): Promise<SpotifyApi.SaveAlbumsForUserResponse>;
+    ): AbortablePromise<SpotifyApi.SaveAlbumsForUserResponse>;
 
     /**
      * Remove one or more albums from the current user's "Your Music" library.
@@ -202,9 +235,13 @@ declare namespace SpotifyWebApi {
      */
     removeFromMySavedAlbums(
       albumIds: string[],
+      callback?: ResultsCallback<SpotifyApi.RemoveAlbumsForUserResponse>
+    ): AbortablePromise<SpotifyApi.RemoveAlbumsForUserResponse>;
+    removeFromMySavedAlbums(
+      albumIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.RemoveAlbumsForUserResponse>
-    ): Promise<SpotifyApi.RemoveAlbumsForUserResponse>;
+    ): AbortablePromise<SpotifyApi.RemoveAlbumsForUserResponse>;
 
     /**
      * Check if one or more albums is already saved in the current Spotify user's "Your Music" library.
@@ -221,9 +258,13 @@ declare namespace SpotifyWebApi {
      */
     containsMySavedAlbums(
       albumIds: string[],
+      callback?: ResultsCallback<SpotifyApi.CheckUserSavedAlbumsResponse>
+    ): AbortablePromise<SpotifyApi.CheckUserSavedAlbumsResponse>;
+    containsMySavedAlbums(
+      albumIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.CheckUserSavedAlbumsResponse>
-    ): Promise<SpotifyApi.CheckUserSavedAlbumsResponse>;
+    ): AbortablePromise<SpotifyApi.CheckUserSavedAlbumsResponse>;
 
     /**
      * Get the current user’s top artists based on calculated affinity.
@@ -236,9 +277,12 @@ declare namespace SpotifyWebApi {
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getMyTopArtists(
+      callback?: ResultsCallback<SpotifyApi.UsersTopArtistsResponse>
+    ): AbortablePromise<SpotifyApi.UsersTopArtistsResponse>;
+    getMyTopArtists(
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.UsersTopArtistsResponse>
-    ): Promise<SpotifyApi.UsersTopArtistsResponse>;
+    ): AbortablePromise<SpotifyApi.UsersTopArtistsResponse>;
 
     /**
      * Get the current user’s top tracks based on calculated affinity.
@@ -251,9 +295,12 @@ declare namespace SpotifyWebApi {
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getMyTopTracks(
+      callback?: ResultsCallback<SpotifyApi.UsersTopTracksResponse>
+    ): AbortablePromise<SpotifyApi.UsersTopTracksResponse>;
+    getMyTopTracks(
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.UsersTopTracksResponse>
-    ): Promise<SpotifyApi.UsersTopTracksResponse>;
+    ): AbortablePromise<SpotifyApi.UsersTopTracksResponse>;
 
     /**
      * Get tracks from the current user’s recently played tracks.
@@ -267,7 +314,7 @@ declare namespace SpotifyWebApi {
      */
     getMyRecentlyPlayedTracks(
       options?: SpotifyApi.RecentlyPlayedParameterObject
-    ): Promise<SpotifyApi.UsersRecentlyPlayedTracksResponse>;
+    ): AbortablePromise<SpotifyApi.UsersRecentlyPlayedTracksResponse>;
     getMyRecentlyPlayedTracks(
       options: SpotifyApi.RecentlyPlayedParameterObject,
       callback: ResultsCallback<SpotifyApi.UsersRecentlyPlayedTracksResponse>
@@ -291,7 +338,7 @@ declare namespace SpotifyWebApi {
     followUsers(
       userIds: string[],
       callback?: ResultsCallback<SpotifyApi.FollowArtistsOrUsersResponse>
-    ): Promise<SpotifyApi.FollowArtistsOrUsersResponse>;
+    ): AbortablePromise<SpotifyApi.FollowArtistsOrUsersResponse>;
 
     /**
      * Adds the current user as a follower of one or more artists.
@@ -308,7 +355,7 @@ declare namespace SpotifyWebApi {
     followArtists(
       artistIds: string[],
       callback?: ResultsCallback<SpotifyApi.FollowArtistsOrUsersResponse>
-    ): Promise<SpotifyApi.FollowArtistsOrUsersResponse>;
+    ): AbortablePromise<SpotifyApi.FollowArtistsOrUsersResponse>;
 
     /**
      * Add the current user as a follower of one playlist.
@@ -326,9 +373,13 @@ declare namespace SpotifyWebApi {
      */
     followPlaylist(
       playlistId: string,
+      callback?: ResultsCallback<SpotifyApi.FollowPlaylistResponse>
+    ): AbortablePromise<SpotifyApi.FollowPlaylistResponse>;
+    followPlaylist(
+      playlistId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.FollowPlaylistResponse>
-    ): Promise<SpotifyApi.FollowPlaylistResponse>;
+    ): AbortablePromise<SpotifyApi.FollowPlaylistResponse>;
 
     /**
      * Removes the current user as a follower of one or more other Spotify users.
@@ -345,7 +396,7 @@ declare namespace SpotifyWebApi {
     unfollowUsers(
       userIds: string[],
       callback?: ResultsCallback<SpotifyApi.UnfollowArtistsOrUsersResponse>
-    ): Promise<SpotifyApi.UnfollowArtistsOrUsersResponse>;
+    ): AbortablePromise<SpotifyApi.UnfollowArtistsOrUsersResponse>;
 
     /**
      * Removes the current user as a follower of one or more artists.
@@ -362,7 +413,7 @@ declare namespace SpotifyWebApi {
     unfollowArtists(
       artistIds: string[],
       callback?: ResultsCallback<SpotifyApi.UnfollowArtistsOrUsersResponse>
-    ): Promise<SpotifyApi.UnfollowArtistsOrUsersResponse>;
+    ): AbortablePromise<SpotifyApi.UnfollowArtistsOrUsersResponse>;
 
     /**
      * Remove the current user as a follower of one playlist.
@@ -379,7 +430,7 @@ declare namespace SpotifyWebApi {
     unfollowPlaylist(
       playlistId: string,
       callback?: ResultsCallback<SpotifyApi.UnfollowPlaylistResponse>
-    ): Promise<SpotifyApi.UnfollowPlaylistResponse>;
+    ): AbortablePromise<SpotifyApi.UnfollowPlaylistResponse>;
 
     /**
      * Checks to see if the current user is following one or more other Spotify users.
@@ -397,7 +448,7 @@ declare namespace SpotifyWebApi {
     isFollowingUsers(
       userIds: string[],
       callback?: ResultsCallback<SpotifyApi.UserFollowsUsersOrArtistsResponse>
-    ): Promise<SpotifyApi.UserFollowsUsersOrArtistsResponse>;
+    ): AbortablePromise<SpotifyApi.UserFollowsUsersOrArtistsResponse>;
 
     /**
      * Checks to see if the current user is following one or more artists.
@@ -415,7 +466,7 @@ declare namespace SpotifyWebApi {
     isFollowingArtists(
       artistIds: string[],
       callback?: ResultsCallback<SpotifyApi.UserFollowsUsersOrArtistsResponse>
-    ): Promise<SpotifyApi.UserFollowsUsersOrArtistsResponse>;
+    ): AbortablePromise<SpotifyApi.UserFollowsUsersOrArtistsResponse>;
 
     /**
      * Check to see if one or more Spotify users are following a specified playlist.
@@ -436,7 +487,7 @@ declare namespace SpotifyWebApi {
       playlistId: string,
       userIds: string[],
       callback?: ResultsCallback<SpotifyApi.UsersFollowPlaylistResponse>
-    ): Promise<SpotifyApi.UsersFollowPlaylistResponse>;
+    ): AbortablePromise<SpotifyApi.UsersFollowPlaylistResponse>;
 
     /**
      * Get the current user's followed artists.
@@ -451,9 +502,12 @@ declare namespace SpotifyWebApi {
      * artists objects. Not returned if a callback is given.
      */
     getFollowedArtists(
+      callback?: ResultsCallback<SpotifyApi.UsersFollowedArtistsResponse>
+    ): AbortablePromise<SpotifyApi.UsersFollowedArtistsResponse>;
+    getFollowedArtists(
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.UsersFollowedArtistsResponse>
-    ): Promise<SpotifyApi.UsersFollowedArtistsResponse>;
+    ): AbortablePromise<SpotifyApi.UsersFollowedArtistsResponse>;
 
     /**
      * Fetches information about a specific user.
@@ -470,9 +524,13 @@ declare namespace SpotifyWebApi {
      */
     getUser(
       userId: string,
+      callback?: ResultsCallback<SpotifyApi.UserProfileResponse>
+    ): AbortablePromise<SpotifyApi.UserProfileResponse>;
+    getUser(
+      userId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.UserProfileResponse>
-    ): Promise<SpotifyApi.UserProfileResponse>;
+    ): AbortablePromise<SpotifyApi.UserProfileResponse>;
 
     /**
      * Fetches a list of the current user's playlists.
@@ -490,13 +548,20 @@ declare namespace SpotifyWebApi {
      */
     getUserPlaylists(
       userId: string,
+      callback?: ResultsCallback<SpotifyApi.ListOfUsersPlaylistsResponse>
+    ): AbortablePromise<SpotifyApi.ListOfUsersPlaylistsResponse>;
+    getUserPlaylists(
+      userId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ListOfUsersPlaylistsResponse>
-    ): Promise<SpotifyApi.ListOfUsersPlaylistsResponse>;
+    ): AbortablePromise<SpotifyApi.ListOfUsersPlaylistsResponse>;
+    getUserPlaylists(
+      callback?: ResultsCallback<SpotifyApi.ListOfUsersPlaylistsResponse>
+    ): AbortablePromise<SpotifyApi.ListOfUsersPlaylistsResponse>;
     getUserPlaylists(
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ListOfUsersPlaylistsResponse>
-    ): Promise<SpotifyApi.ListOfUsersPlaylistsResponse>;
+    ): AbortablePromise<SpotifyApi.ListOfUsersPlaylistsResponse>;
 
     /**
      * Fetches a specific playlist.
@@ -512,9 +577,13 @@ declare namespace SpotifyWebApi {
      */
     getPlaylist(
       playlistId: string,
+      callback?: ResultsCallback<SpotifyApi.SinglePlaylistResponse>
+    ): AbortablePromise<SpotifyApi.SinglePlaylistResponse>;
+    getPlaylist(
+      playlistId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.SinglePlaylistResponse>
-    ): Promise<SpotifyApi.SinglePlaylistResponse>;
+    ): AbortablePromise<SpotifyApi.SinglePlaylistResponse>;
 
     /**
      * Fetches the tracks from a specific playlist.
@@ -531,9 +600,13 @@ declare namespace SpotifyWebApi {
      */
     getPlaylistTracks(
       playlistId: string,
+      callback?: ResultsCallback<SpotifyApi.PlaylistTrackResponse>
+    ): AbortablePromise<SpotifyApi.PlaylistTrackResponse>;
+    getPlaylistTracks(
+      playlistId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.PlaylistTrackResponse>
-    ): Promise<SpotifyApi.PlaylistTrackResponse>;
+    ): AbortablePromise<SpotifyApi.PlaylistTrackResponse>;
 
     /**
      * Gets the current image associated with a specific playlist.
@@ -549,7 +622,7 @@ declare namespace SpotifyWebApi {
     getPlaylistCoverImage(
       playlistId: string,
       callback?: ResultsCallback<SpotifyApi.PlaylistCoverImageResponse>
-    ): Promise<SpotifyApi.PlaylistCoverImageResponse>;
+    ): AbortablePromise<SpotifyApi.PlaylistCoverImageResponse>;
 
     /**
      * Creates a playlist and stores it in the current user's library.
@@ -566,9 +639,13 @@ declare namespace SpotifyWebApi {
      */
     createPlaylist(
       userId: string,
+      callback?: ResultsCallback<SpotifyApi.CreatePlaylistResponse>
+    ): AbortablePromise<SpotifyApi.CreatePlaylistResponse>;
+    createPlaylist(
+      userId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.CreatePlaylistResponse>
-    ): Promise<SpotifyApi.CreatePlaylistResponse>;
+    ): AbortablePromise<SpotifyApi.CreatePlaylistResponse>;
 
     /**
      * Change a playlist's name and public/private state
@@ -584,9 +661,13 @@ declare namespace SpotifyWebApi {
      */
     changePlaylistDetails(
       playlistId: string,
+      callback?: ResultsCallback<SpotifyApi.ChangePlaylistDetailsResponse>
+    ): AbortablePromise<SpotifyApi.ChangePlaylistDetailsResponse>;
+    changePlaylistDetails(
+      playlistId: string,
       data: Object,
       callback?: ResultsCallback<SpotifyApi.ChangePlaylistDetailsResponse>
-    ): Promise<SpotifyApi.ChangePlaylistDetailsResponse>;
+    ): AbortablePromise<SpotifyApi.ChangePlaylistDetailsResponse>;
 
     /**
      * Add tracks to a playlist.
@@ -605,9 +686,14 @@ declare namespace SpotifyWebApi {
     addTracksToPlaylist(
       playlistId: string,
       uris: string[],
+      callback?: ResultsCallback<SpotifyApi.AddTracksToPlaylistResponse>
+    ): AbortablePromise<SpotifyApi.AddTracksToPlaylistResponse>;
+    addTracksToPlaylist(
+      playlistId: string,
+      uris: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.AddTracksToPlaylistResponse>
-    ): Promise<SpotifyApi.AddTracksToPlaylistResponse>;
+    ): AbortablePromise<SpotifyApi.AddTracksToPlaylistResponse>;
 
     /**
      * Replace the tracks of a playlist
@@ -626,7 +712,7 @@ declare namespace SpotifyWebApi {
       playlistId: string,
       uris: string[],
       callback?: ResultsCallback<SpotifyApi.ReplacePlaylistTracksResponse>
-    ): Promise<SpotifyApi.ReplacePlaylistTracksResponse>;
+    ): AbortablePromise<SpotifyApi.ReplacePlaylistTracksResponse>;
 
     /**
      * Reorder tracks in a playlist
@@ -648,9 +734,15 @@ declare namespace SpotifyWebApi {
       playlistId: string,
       rangeStart: number,
       insertBefore: number,
+      callback?: ResultsCallback<SpotifyApi.ReorderPlaylistTracksResponse>
+    ): AbortablePromise<SpotifyApi.ReorderPlaylistTracksResponse>;
+    reorderTracksInPlaylist(
+      playlistId: string,
+      rangeStart: number,
+      insertBefore: number,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ReorderPlaylistTracksResponse>
-    ): Promise<SpotifyApi.ReorderPlaylistTracksResponse>;
+    ): AbortablePromise<SpotifyApi.ReorderPlaylistTracksResponse>;
 
     /**
      * Remove tracks from a playlist
@@ -671,7 +763,7 @@ declare namespace SpotifyWebApi {
       playlistId: string,
       uris: Object[],
       callback?: ResultsCallback<SpotifyApi.RemoveTracksFromPlaylistResponse>
-    ): Promise<SpotifyApi.RemoveTracksFromPlaylistResponse>;
+    ): AbortablePromise<SpotifyApi.RemoveTracksFromPlaylistResponse>;
 
     /**
      * Remove tracks from a playlist, specifying a snapshot id.
@@ -694,7 +786,7 @@ declare namespace SpotifyWebApi {
       uris: Object[],
       snapshotId: string,
       callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
-    ): Promise<SpotifyApi.PlaylistSnapshotResponse>;
+    ): AbortablePromise<SpotifyApi.PlaylistSnapshotResponse>;
 
     /**
      * Remove tracks from a playlist, specifying the positions of the tracks to be removed.
@@ -716,7 +808,7 @@ declare namespace SpotifyWebApi {
       positions: number[],
       snapshotId: string,
       callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
-    ): Promise<SpotifyApi.PlaylistSnapshotResponse>;
+    ): AbortablePromise<SpotifyApi.PlaylistSnapshotResponse>;
 
     /**
      * Upload a custom playlist cover image.
@@ -734,7 +826,7 @@ declare namespace SpotifyWebApi {
       playlistId: string,
       imageData: string,
       callback?: ResultsCallback<SpotifyApi.UploadCustomPlaylistCoverImageResponse>
-    ): Promise<SpotifyApi.UploadCustomPlaylistCoverImageResponse>;
+    ): AbortablePromise<SpotifyApi.UploadCustomPlaylistCoverImageResponse>;
 
     /**
      * Fetches an album from the Spotify catalog.
@@ -750,9 +842,13 @@ declare namespace SpotifyWebApi {
      */
     getAlbum(
       albumId: string,
+      callback?: ResultsCallback<SpotifyApi.SingleAlbumResponse>
+    ): AbortablePromise<SpotifyApi.SingleAlbumResponse>;
+    getAlbum(
+      albumId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.SingleAlbumResponse>
-    ): Promise<SpotifyApi.SingleAlbumResponse>;
+    ): AbortablePromise<SpotifyApi.SingleAlbumResponse>;
 
     /**
      * Fetches the tracks of an album from the Spotify catalog.
@@ -768,9 +864,13 @@ declare namespace SpotifyWebApi {
      */
     getAlbumTracks(
       albumId: string,
+      callback?: ResultsCallback<SpotifyApi.AlbumTracksResponse>
+    ): AbortablePromise<SpotifyApi.AlbumTracksResponse>;
+    getAlbumTracks(
+      albumId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.AlbumTracksResponse>
-    ): Promise<SpotifyApi.AlbumTracksResponse>;
+    ): AbortablePromise<SpotifyApi.AlbumTracksResponse>;
 
     /**
      * Fetches multiple albums from the Spotify catalog.
@@ -787,9 +887,13 @@ declare namespace SpotifyWebApi {
      */
     getAlbums(
       albumIds: string[],
+      callback?: ResultsCallback<SpotifyApi.MultipleAlbumsResponse>
+    ): AbortablePromise<SpotifyApi.MultipleAlbumsResponse>;
+    getAlbums(
+      albumIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.MultipleAlbumsResponse>
-    ): Promise<SpotifyApi.MultipleAlbumsResponse>;
+    ): AbortablePromise<SpotifyApi.MultipleAlbumsResponse>;
 
     /**
      * Fetches a track from the Spotify catalog.
@@ -805,9 +909,13 @@ declare namespace SpotifyWebApi {
      */
     getTrack(
       trackId: string,
+      callback?: ResultsCallback<SpotifyApi.SingleTrackResponse>
+    ): AbortablePromise<SpotifyApi.SingleTrackResponse>;
+    getTrack(
+      trackId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.SingleTrackResponse>
-    ): Promise<SpotifyApi.SingleTrackResponse>;
+    ): AbortablePromise<SpotifyApi.SingleTrackResponse>;
 
     /**
      * Fetches multiple tracks from the Spotify catalog.
@@ -824,9 +932,13 @@ declare namespace SpotifyWebApi {
      */
     getTracks(
       trackIds: string[],
+      callback?: ResultsCallback<SpotifyApi.MultipleTracksResponse>
+    ): AbortablePromise<SpotifyApi.MultipleTracksResponse>;
+    getTracks(
+      trackIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.MultipleTracksResponse>
-    ): Promise<SpotifyApi.MultipleTracksResponse>;
+    ): AbortablePromise<SpotifyApi.MultipleTracksResponse>;
 
     /**
      * Fetches an artist from the Spotify catalog.
@@ -842,9 +954,13 @@ declare namespace SpotifyWebApi {
      */
     getArtist(
       artistId: string,
+      callback?: ResultsCallback<SpotifyApi.SingleArtistResponse>
+    ): AbortablePromise<SpotifyApi.SingleArtistResponse>;
+    getArtist(
+      artistId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.SingleArtistResponse>
-    ): Promise<SpotifyApi.SingleArtistResponse>;
+    ): AbortablePromise<SpotifyApi.SingleArtistResponse>;
 
     /**
      * Fetches multiple artists from the Spotify catalog.
@@ -861,9 +977,13 @@ declare namespace SpotifyWebApi {
      */
     getArtists(
       artistIds: string[],
+      callback?: ResultsCallback<SpotifyApi.MultipleArtistsResponse>
+    ): AbortablePromise<SpotifyApi.MultipleArtistsResponse>;
+    getArtists(
+      artistIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.MultipleArtistsResponse>
-    ): Promise<SpotifyApi.MultipleArtistsResponse>;
+    ): AbortablePromise<SpotifyApi.MultipleArtistsResponse>;
 
     /**
      * Fetches the albums of an artist from the Spotify catalog.
@@ -879,9 +999,13 @@ declare namespace SpotifyWebApi {
      */
     getArtistAlbums(
       artistId: string,
+      callback?: ResultsCallback<SpotifyApi.ArtistsAlbumsResponse>
+    ): AbortablePromise<SpotifyApi.ArtistsAlbumsResponse>;
+    getArtistAlbums(
+      artistId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ArtistsAlbumsResponse>
-    ): Promise<SpotifyApi.ArtistsAlbumsResponse>;
+    ): AbortablePromise<SpotifyApi.ArtistsAlbumsResponse>;
 
     /**
      * Fetches a list of top tracks of an artist from the Spotify catalog, for a specific country.
@@ -900,9 +1024,14 @@ declare namespace SpotifyWebApi {
     getArtistTopTracks(
       artistId: string,
       countryId: string,
+      callback?: ResultsCallback<SpotifyApi.ArtistsTopTracksResponse>
+    ): AbortablePromise<SpotifyApi.ArtistsTopTracksResponse>;
+    getArtistTopTracks(
+      artistId: string,
+      countryId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ArtistsTopTracksResponse>
-    ): Promise<SpotifyApi.ArtistsTopTracksResponse>;
+    ): AbortablePromise<SpotifyApi.ArtistsTopTracksResponse>;
 
     /**
      * Fetches a list of artists related with a given one from the Spotify catalog.
@@ -919,9 +1048,13 @@ declare namespace SpotifyWebApi {
      */
     getArtistRelatedArtists(
       artistId: string,
+      callback?: ResultsCallback<SpotifyApi.ArtistsRelatedArtistsResponse>
+    ): AbortablePromise<SpotifyApi.ArtistsRelatedArtistsResponse>;
+    getArtistRelatedArtists(
+      artistId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ArtistsRelatedArtistsResponse>
-    ): Promise<SpotifyApi.ArtistsRelatedArtistsResponse>;
+    ): AbortablePromise<SpotifyApi.ArtistsRelatedArtistsResponse>;
 
     /**
      * Fetches a list of Spotify featured playlists (shown, for example, on a Spotify player's "Browse" tab).
@@ -935,9 +1068,12 @@ declare namespace SpotifyWebApi {
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getFeaturedPlaylists(
+      callback?: ResultsCallback<SpotifyApi.ListOfFeaturedPlaylistsResponse>
+    ): AbortablePromise<SpotifyApi.ListOfFeaturedPlaylistsResponse>;
+    getFeaturedPlaylists(
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ListOfFeaturedPlaylistsResponse>
-    ): Promise<SpotifyApi.ListOfFeaturedPlaylistsResponse>;
+    ): AbortablePromise<SpotifyApi.ListOfFeaturedPlaylistsResponse>;
 
     /**
      * Fetches a list of new album releases featured in Spotify (shown, for example, on a Spotify player's "Browse" tab).
@@ -951,9 +1087,12 @@ declare namespace SpotifyWebApi {
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getNewReleases(
+      callback?: ResultsCallback<SpotifyApi.ListOfNewReleasesResponse>
+    ): AbortablePromise<SpotifyApi.ListOfNewReleasesResponse>;
+    getNewReleases(
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ListOfNewReleasesResponse>
-    ): Promise<SpotifyApi.ListOfNewReleasesResponse>;
+    ): AbortablePromise<SpotifyApi.ListOfNewReleasesResponse>;
 
     /**
      * Get a list of categories used to tag items in Spotify (on, for example, the Spotify player's "Browse" tab).
@@ -967,9 +1106,12 @@ declare namespace SpotifyWebApi {
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getCategories(
+      callback?: ResultsCallback<SpotifyApi.MultipleCategoriesResponse>
+    ): AbortablePromise<SpotifyApi.MultipleCategoriesResponse>;
+    getCategories(
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.MultipleCategoriesResponse>
-    ): Promise<SpotifyApi.MultipleCategoriesResponse>;
+    ): AbortablePromise<SpotifyApi.MultipleCategoriesResponse>;
 
     /**
      * Get a single category used to tag items in Spotify (on, for example, the Spotify player's "Browse" tab).
@@ -985,9 +1127,13 @@ declare namespace SpotifyWebApi {
      */
     getCategory(
       categoryId: string,
+      callback?: ResultsCallback<SpotifyApi.SingleCategoryResponse>
+    ): AbortablePromise<SpotifyApi.SingleCategoryResponse>;
+    getCategory(
+      categoryId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.SingleCategoryResponse>
-    ): Promise<SpotifyApi.SingleCategoryResponse>;
+    ): AbortablePromise<SpotifyApi.SingleCategoryResponse>;
 
     /**
      * Get a list of Spotify playlists tagged with a particular category.
@@ -1003,9 +1149,13 @@ declare namespace SpotifyWebApi {
      */
     getCategoryPlaylists(
       categoryId: string,
+      callback?: ResultsCallback<SpotifyApi.CategoryPlaylistsResponse>
+    ): AbortablePromise<SpotifyApi.CategoryPlaylistsResponse>;
+    getCategoryPlaylists(
+      categoryId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.CategoryPlaylistsResponse>
-    ): Promise<SpotifyApi.CategoryPlaylistsResponse>;
+    ): AbortablePromise<SpotifyApi.CategoryPlaylistsResponse>;
 
     /**
      * Fetches a show from the Spotify catalog.
@@ -1021,9 +1171,13 @@ declare namespace SpotifyWebApi {
      */
     getShow(
       showId: string,
+      callback?: ResultsCallback<SpotifyApi.SingleShowResponse>
+    ): AbortablePromise<SpotifyApi.SingleShowResponse>;
+    getShow(
+      showId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.SingleShowResponse>
-    ): Promise<SpotifyApi.SingleShowResponse>;
+    ): AbortablePromise<SpotifyApi.SingleShowResponse>;
 
     /**
      * Fetches multiple shows from the Spotify catalog.
@@ -1040,9 +1194,13 @@ declare namespace SpotifyWebApi {
      */
     getShows(
       showIds: string[],
+      callback?: ResultsCallback<SpotifyApi.MultipleShowsResponse>
+    ): AbortablePromise<SpotifyApi.MultipleShowsResponse>;
+    getShows(
+      showIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.MultipleShowsResponse>
-    ): Promise<SpotifyApi.MultipleShowsResponse>;
+    ): AbortablePromise<SpotifyApi.MultipleShowsResponse>;
 
     /**
      * Fetches current user's saved shows.
@@ -1055,9 +1213,12 @@ declare namespace SpotifyWebApi {
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getMySavedShows(
+      callback?: ResultsCallback<SpotifyApi.ListOfUsersShowsResponse>
+    ): AbortablePromise<SpotifyApi.ListOfUsersShowsResponse>;
+    getMySavedShows(
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ListOfUsersShowsResponse>
-    ): Promise<SpotifyApi.ListOfUsersShowsResponse>;
+    ): AbortablePromise<SpotifyApi.ListOfUsersShowsResponse>;
 
     /**
      * Adds a list of shows to the current user's saved shows.
@@ -1074,9 +1235,13 @@ declare namespace SpotifyWebApi {
      */
     addToMySavedShows(
       showIds: string[],
+      callback?: ResultsCallback<SpotifyApi.SaveShowsForUserResponse>
+    ): AbortablePromise<SpotifyApi.SaveShowsForUserResponse>;
+    addToMySavedShows(
+      showIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.SaveShowsForUserResponse>
-    ): Promise<SpotifyApi.SaveShowsForUserResponse>;
+    ): AbortablePromise<SpotifyApi.SaveShowsForUserResponse>;
 
     /**
      * Remove a list of shows from the current user's saved shows.
@@ -1093,9 +1258,13 @@ declare namespace SpotifyWebApi {
      */
     removeFromMySavedShows(
       showIds: string[],
+      callback?: ResultsCallback<SpotifyApi.RemoveUsersSavedShowsResponse>
+    ): AbortablePromise<SpotifyApi.RemoveUsersSavedShowsResponse>;
+    removeFromMySavedShows(
+      showIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.RemoveUsersSavedShowsResponse>
-    ): Promise<SpotifyApi.RemoveUsersSavedShowsResponse>;
+    ): AbortablePromise<SpotifyApi.RemoveUsersSavedShowsResponse>;
 
     /**
      * Checks if the current user's saved shows contains a certain list of shows.
@@ -1112,9 +1281,13 @@ declare namespace SpotifyWebApi {
      */
     containsMySavedShows(
       showIds: string[],
+      callback?: ResultsCallback<SpotifyApi.CheckUsersSavedShowsResponse>
+    ): AbortablePromise<SpotifyApi.CheckUsersSavedShowsResponse>;
+    containsMySavedShows(
+      showIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.CheckUsersSavedShowsResponse>
-    ): Promise<SpotifyApi.CheckUsersSavedShowsResponse>;
+    ): AbortablePromise<SpotifyApi.CheckUsersSavedShowsResponse>;
 
     /**
      * Fetches the episodes of a show from the Spotify catalog.
@@ -1130,9 +1303,13 @@ declare namespace SpotifyWebApi {
      */
     getShowEpisodes(
       showId: string,
+      callback?: ResultsCallback<SpotifyApi.ShowEpisodesResponse>
+    ): AbortablePromise<SpotifyApi.ShowEpisodesResponse>;
+    getShowEpisodes(
+      showId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ShowEpisodesResponse>
-    ): Promise<SpotifyApi.ShowEpisodesResponse>;
+    ): AbortablePromise<SpotifyApi.ShowEpisodesResponse>;
 
     /**
      * Fetches an episode from the Spotify catalog.
@@ -1148,9 +1325,13 @@ declare namespace SpotifyWebApi {
      */
     getEpisode(
       episodeId: string,
+      callback?: ResultsCallback<SpotifyApi.SingleEpisodeResponse>
+    ): AbortablePromise<SpotifyApi.SingleEpisodeResponse>;
+    getEpisode(
+      episodeId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.SingleEpisodeResponse>
-    ): Promise<SpotifyApi.SingleEpisodeResponse>;
+    ): AbortablePromise<SpotifyApi.SingleEpisodeResponse>;
 
     /**
      * Fetches multiple episodes from the Spotify catalog.
@@ -1167,9 +1348,13 @@ declare namespace SpotifyWebApi {
      */
     getEpisodes(
       episodeIds: string[],
+      callback?: ResultsCallback<SpotifyApi.MultipleEpisodesResponse>
+    ): AbortablePromise<SpotifyApi.MultipleEpisodesResponse>;
+    getEpisodes(
+      episodeIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.MultipleEpisodesResponse>
-    ): Promise<SpotifyApi.MultipleEpisodesResponse>;
+    ): AbortablePromise<SpotifyApi.MultipleEpisodesResponse>;
 
     // the search method added to allow access to it in typescript
 
@@ -1189,10 +1374,31 @@ declare namespace SpotifyWebApi {
 
     search(
       query: string,
-      types: ('album' | 'artist' | 'playlist' | 'track')[],
+      types: (
+        | 'album'
+        | 'artist'
+        | 'playlist'
+        | 'track'
+        | 'show'
+        | 'episode'
+        | 'audiobook'
+      )[],
+      callback?: ResultsCallback<SpotifyApi.AlbumSearchResponse>
+    ): AbortablePromise<SpotifyApi.SearchResponse>;
+    search(
+      query: string,
+      types: (
+        | 'album'
+        | 'artist'
+        | 'playlist'
+        | 'track'
+        | 'show'
+        | 'episode'
+        | 'audiobook'
+      )[],
       options?: SpotifyApi.SearchForItemParameterObject,
       callback?: ResultsCallback<SpotifyApi.AlbumSearchResponse>
-    ): Promise<SpotifyApi.SearchResponse>;
+    ): AbortablePromise<SpotifyApi.SearchResponse>;
     /**
      * Fetches albums from the Spotify catalog according to a query.
      * See [Search for an Item](https://developer.spotify.com/web-api/search-item/) on
@@ -1206,9 +1412,13 @@ declare namespace SpotifyWebApi {
      */
     searchAlbums(
       query: string,
+      callback?: ResultsCallback<SpotifyApi.AlbumSearchResponse>
+    ): AbortablePromise<SpotifyApi.AlbumSearchResponse>;
+    searchAlbums(
+      query: string,
       options?: SpotifyApi.SearchForItemParameterObject,
       callback?: ResultsCallback<SpotifyApi.AlbumSearchResponse>
-    ): Promise<SpotifyApi.AlbumSearchResponse>;
+    ): AbortablePromise<SpotifyApi.AlbumSearchResponse>;
 
     /**
      * Fetches artists from the Spotify catalog according to a query.
@@ -1223,9 +1433,13 @@ declare namespace SpotifyWebApi {
      */
     searchArtists(
       query: string,
+      callback?: ResultsCallback<SpotifyApi.ArtistSearchResponse>
+    ): AbortablePromise<SpotifyApi.ArtistSearchResponse>;
+    searchArtists(
+      query: string,
       options?: SpotifyApi.SearchForItemParameterObject,
       callback?: ResultsCallback<SpotifyApi.ArtistSearchResponse>
-    ): Promise<SpotifyApi.ArtistSearchResponse>;
+    ): AbortablePromise<SpotifyApi.ArtistSearchResponse>;
 
     /**
      * Fetches tracks from the Spotify catalog according to a query.
@@ -1240,9 +1454,13 @@ declare namespace SpotifyWebApi {
      */
     searchTracks(
       query: string,
+      callback?: ResultsCallback<SpotifyApi.TrackSearchResponse>
+    ): AbortablePromise<SpotifyApi.TrackSearchResponse>;
+    searchTracks(
+      query: string,
       options?: SpotifyApi.SearchForItemParameterObject,
       callback?: ResultsCallback<SpotifyApi.TrackSearchResponse>
-    ): Promise<SpotifyApi.TrackSearchResponse>;
+    ): AbortablePromise<SpotifyApi.TrackSearchResponse>;
 
     /**
      * Fetches playlists from the Spotify catalog according to a query.
@@ -1257,9 +1475,13 @@ declare namespace SpotifyWebApi {
      */
     searchPlaylists(
       query: string,
+      callback?: ResultsCallback<SpotifyApi.PlaylistSearchResponse>
+    ): AbortablePromise<SpotifyApi.PlaylistSearchResponse>;
+    searchPlaylists(
+      query: string,
       options?: SpotifyApi.SearchForItemParameterObject,
       callback?: ResultsCallback<SpotifyApi.PlaylistSearchResponse>
-    ): Promise<SpotifyApi.PlaylistSearchResponse>;
+    ): AbortablePromise<SpotifyApi.PlaylistSearchResponse>;
 
     /**
      * Fetches shows from the Spotify catalog according to a query.
@@ -1274,9 +1496,13 @@ declare namespace SpotifyWebApi {
      */
     searchShows(
       query: string,
+      callback?: ResultsCallback<SpotifyApi.ShowSearchResponse>
+    ): AbortablePromise<SpotifyApi.ShowSearchResponse>;
+    searchShows(
+      query: string,
       options?: SpotifyApi.SearchForItemParameterObject,
       callback?: ResultsCallback<SpotifyApi.ShowSearchResponse>
-    ): Promise<SpotifyApi.ShowSearchResponse>;
+    ): AbortablePromise<SpotifyApi.ShowSearchResponse>;
 
     /**
      * Fetches episodes from the Spotify catalog according to a query.
@@ -1292,9 +1518,13 @@ declare namespace SpotifyWebApi {
      */
     searchEpisodes(
       query: string,
+      callback?: ResultsCallback<SpotifyApi.EpisodeSearchResponse>
+    ): AbortablePromise<SpotifyApi.EpisodeSearchResponse>;
+    searchEpisodes(
+      query: string,
       options?: SpotifyApi.SearchForItemParameterObject,
       callback?: ResultsCallback<SpotifyApi.EpisodeSearchResponse>
-    ): Promise<SpotifyApi.EpisodeSearchResponse>;
+    ): AbortablePromise<SpotifyApi.EpisodeSearchResponse>;
 
     /**
      * Get audio feature information for a single track identified by its unique Spotify ID.
@@ -1307,7 +1537,7 @@ declare namespace SpotifyWebApi {
     getAudioAnalysisForTrack(
       trackId: string,
       callback?: ResultsCallback<any>
-    ): Promise<any>;
+    ): AbortablePromise<any>;
     /**
      * Get audio features for a single track identified by its unique Spotify ID.
      * See [Get Audio Features for a Track](https://developer.spotify.com/web-api/get-audio-features/) on
@@ -1323,7 +1553,7 @@ declare namespace SpotifyWebApi {
     getAudioFeaturesForTrack(
       trackId: string,
       callback?: ResultsCallback<SpotifyApi.AudioFeaturesResponse>
-    ): Promise<SpotifyApi.AudioFeaturesResponse>;
+    ): AbortablePromise<SpotifyApi.AudioFeaturesResponse>;
 
     /**
      * Get audio features for multiple tracks based on their Spotify IDs.
@@ -1340,7 +1570,7 @@ declare namespace SpotifyWebApi {
     getAudioFeaturesForTracks(
       trackIds: string[],
       callback?: ResultsCallback<SpotifyApi.MultipleAudioFeaturesResponse>
-    ): Promise<SpotifyApi.MultipleAudioFeaturesResponse>;
+    ): AbortablePromise<SpotifyApi.MultipleAudioFeaturesResponse>;
 
     /**
      * Create a playlist-style listening experience based on seed artists, tracks and genres.
@@ -1354,9 +1584,12 @@ declare namespace SpotifyWebApi {
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getRecommendations(
+      callback?: ResultsCallback<SpotifyApi.RecommendationsFromSeedsResponse>
+    ): AbortablePromise<SpotifyApi.RecommendationsFromSeedsResponse>;
+    getRecommendations(
       options?: SpotifyApi.RecommendationsOptionsObject,
       callback?: ResultsCallback<SpotifyApi.RecommendationsFromSeedsResponse>
-    ): Promise<SpotifyApi.RecommendationsFromSeedsResponse>;
+    ): AbortablePromise<SpotifyApi.RecommendationsFromSeedsResponse>;
 
     /**
      * Retrieve a list of available genres seed parameter values for recommendations.
@@ -1370,7 +1603,7 @@ declare namespace SpotifyWebApi {
      */
     getAvailableGenreSeeds(
       callback?: ResultsCallback<SpotifyApi.AvailableGenreSeedsResponse>
-    ): Promise<SpotifyApi.AvailableGenreSeedsResponse>;
+    ): AbortablePromise<SpotifyApi.AvailableGenreSeedsResponse>;
 
     /**
      * Get information about a user’s available devices.
@@ -1381,7 +1614,7 @@ declare namespace SpotifyWebApi {
      * one is the error object (null if no error), and the second is the value if the request succeeded.
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
-    getMyDevices(): Promise<SpotifyApi.UserDevicesResponse>;
+    getMyDevices(): AbortablePromise<SpotifyApi.UserDevicesResponse>;
     getMyDevices(
       callback: ResultsCallback<SpotifyApi.UserDevicesResponse>
     ): void;
@@ -1398,7 +1631,7 @@ declare namespace SpotifyWebApi {
      */
     getMyCurrentPlaybackState(
       options?: SpotifyApi.TrackRelinkingParameterObject
-    ): Promise<SpotifyApi.CurrentPlaybackResponse>;
+    ): AbortablePromise<SpotifyApi.CurrentPlaybackResponse>;
     getMyCurrentPlaybackState(
       options: SpotifyApi.TrackRelinkingParameterObject,
       callback: ResultsCallback<SpotifyApi.CurrentPlaybackResponse>
@@ -1419,7 +1652,7 @@ declare namespace SpotifyWebApi {
      */
     getMyCurrentPlayingTrack(
       options?: SpotifyApi.TrackRelinkingParameterObject
-    ): Promise<SpotifyApi.CurrentlyPlayingResponse>;
+    ): AbortablePromise<SpotifyApi.CurrentlyPlayingResponse>;
     getMyCurrentPlayingTrack(
       options: SpotifyApi.TrackRelinkingParameterObject,
       callback: ResultsCallback<SpotifyApi.CurrentlyPlayingResponse>
@@ -1442,7 +1675,7 @@ declare namespace SpotifyWebApi {
     transferMyPlayback(
       deviceIds: string[],
       options?: SpotifyApi.TransferPlaybackParameterObject
-    ): Promise<void>;
+    ): AbortablePromise<void>;
     transferMyPlayback(
       deviceIds: string[],
       options: SpotifyApi.TransferPlaybackParameterObject,
@@ -1467,8 +1700,8 @@ declare namespace SpotifyWebApi {
     queue(
       uri: string,
       options?: SpotifyApi.QueueParameterObject
-    ): Promise<void>;
-    getMyCurrentPlayingTrack(
+    ): AbortablePromise<void>;
+    queue(
       uri: string,
       options: SpotifyApi.QueueParameterObject,
       callback: VoidResultsCallback
@@ -1485,7 +1718,7 @@ declare namespace SpotifyWebApi {
      * one is the error object (null if no error), and the second is the value if the request succeeded.
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
-    play(options?: SpotifyApi.PlayParameterObject): Promise<void>;
+    play(options?: SpotifyApi.PlayParameterObject): AbortablePromise<void>;
     play(
       options: SpotifyApi.PlayParameterObject,
       callback: VoidResultsCallback
@@ -1502,7 +1735,9 @@ declare namespace SpotifyWebApi {
      * one is the error object (null if no error), and the second is the value if the request succeeded.
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
-    pause(options?: SpotifyApi.DeviceSpecificParameterObject): Promise<void>;
+    pause(
+      options?: SpotifyApi.DeviceSpecificParameterObject
+    ): AbortablePromise<void>;
     pause(
       options: SpotifyApi.DeviceSpecificParameterObject,
       callback: VoidResultsCallback
@@ -1521,7 +1756,7 @@ declare namespace SpotifyWebApi {
      */
     skipToNext(
       options?: SpotifyApi.DeviceSpecificParameterObject
-    ): Promise<void>;
+    ): AbortablePromise<void>;
     skipToNext(
       options: SpotifyApi.DeviceSpecificParameterObject,
       callback: VoidResultsCallback
@@ -1542,7 +1777,7 @@ declare namespace SpotifyWebApi {
      */
     skipToPrevious(
       options?: SpotifyApi.DeviceSpecificParameterObject
-    ): Promise<void>;
+    ): AbortablePromise<void>;
     skipToPrevious(
       options: SpotifyApi.DeviceSpecificParameterObject,
       callback: VoidResultsCallback
@@ -1563,7 +1798,7 @@ declare namespace SpotifyWebApi {
     seek(
       position: number,
       options?: SpotifyApi.DeviceSpecificParameterObject
-    ): Promise<void>;
+    ): AbortablePromise<void>;
     seek(
       position: number,
       options: SpotifyApi.DeviceSpecificParameterObject,
@@ -1585,7 +1820,7 @@ declare namespace SpotifyWebApi {
     setRepeat(
       state: SpotifyApi.PlaybackRepeatState,
       options?: SpotifyApi.DeviceSpecificParameterObject
-    ): Promise<void>;
+    ): AbortablePromise<void>;
     setRepeat(
       state: SpotifyApi.PlaybackRepeatState,
       options: SpotifyApi.DeviceSpecificParameterObject,
@@ -1610,7 +1845,7 @@ declare namespace SpotifyWebApi {
     setVolume(
       volumePercent: number,
       options?: SpotifyApi.DeviceSpecificParameterObject
-    ): Promise<void>;
+    ): AbortablePromise<void>;
     setVolume(
       volumePercent: number,
       options: SpotifyApi.DeviceSpecificParameterObject,
@@ -1632,7 +1867,7 @@ declare namespace SpotifyWebApi {
     setShuffle(
       state: boolean,
       options?: SpotifyApi.DeviceSpecificParameterObject
-    ): Promise<void>;
+    ): AbortablePromise<void>;
     setShuffle(
       state: boolean,
       options: SpotifyApi.DeviceSpecificParameterObject,
@@ -1654,9 +1889,13 @@ declare namespace SpotifyWebApi {
      */
     getAudiobooks(
       audiobookIds: string[],
+      callback?: ResultsCallback<SpotifyApi.MultipleAudiobooksResponse>
+    ): AbortablePromise<SpotifyApi.MultipleAudiobooksResponse>;
+    getAudiobooks(
+      audiobookIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.MultipleAudiobooksResponse>
-    ): Promise<SpotifyApi.MultipleAudiobooksResponse>;
+    ): AbortablePromise<SpotifyApi.MultipleAudiobooksResponse>;
 
     /**
      * Fetches an audiobook from the Spotify catalog.
@@ -1671,9 +1910,13 @@ declare namespace SpotifyWebApi {
      */
     getAudiobook(
       audiobookId: string,
+      callback?: ResultsCallback<SpotifyApi.SingleAudiobookResponse>
+    ): AbortablePromise<SpotifyApi.SingleAudiobookResponse>;
+    getAudiobook(
+      audiobookId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.SingleAudiobookResponse>
-    ): Promise<SpotifyApi.SingleAudiobookResponse>;
+    ): AbortablePromise<SpotifyApi.SingleAudiobookResponse>;
 
     /**
      * Fetches the chapters of an audiobook from the Spotify catalog.
@@ -1688,9 +1931,13 @@ declare namespace SpotifyWebApi {
      */
     getAudiobookChapters(
       audiobookId: string,
+      callback?: ResultsCallback<SpotifyApi.AudiobookChaptersResponse>
+    ): AbortablePromise<SpotifyApi.AudiobookChaptersResponse>;
+    getAudiobookChapters(
+      audiobookId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.AudiobookChaptersResponse>
-    ): Promise<SpotifyApi.AudiobookChaptersResponse>;
+    ): AbortablePromise<SpotifyApi.AudiobookChaptersResponse>;
 
     /**
      * Fetches a chapter from the Spotify catalog.
@@ -1705,9 +1952,13 @@ declare namespace SpotifyWebApi {
      */
     getChapter(
       chapterId: string,
+      callback?: ResultsCallback<SpotifyApi.SingleChapterResponse>
+    ): AbortablePromise<SpotifyApi.SingleChapterResponse>;
+    getChapter(
+      chapterId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.SingleChapterResponse>
-    ): Promise<SpotifyApi.SingleChapterResponse>;
+    ): AbortablePromise<SpotifyApi.SingleChapterResponse>;
 
     /**
      * Fetches multiple chapters from the Spotify catalog.
@@ -1723,9 +1974,13 @@ declare namespace SpotifyWebApi {
      */
     getChapters(
       chapterIds: string[],
+      callback?: ResultsCallback<SpotifyApi.MultipleChaptersResponse>
+    ): AbortablePromise<SpotifyApi.MultipleChaptersResponse>;
+    getChapters(
+      chapterIds: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.MultipleChaptersResponse>
-    ): Promise<SpotifyApi.MultipleChaptersResponse>;
+    ): AbortablePromise<SpotifyApi.MultipleChaptersResponse>;
 
     /**
      * Fetches current user's saved audiobooks.
@@ -1738,9 +1993,12 @@ declare namespace SpotifyWebApi {
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getMySavedAudiobooks(
+      callback?: ResultsCallback<SpotifyApi.ListOfUsersSavedAudiobooksResponse>
+    ): AbortablePromise<SpotifyApi.ListOfUsersSavedAudiobooksResponse>;
+    getMySavedAudiobooks(
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ListOfUsersSavedAudiobooksResponse>
-    ): Promise<SpotifyApi.ListOfUsersSavedAudiobooksResponse>;
+    ): AbortablePromise<SpotifyApi.ListOfUsersSavedAudiobooksResponse>;
 
     /**
      * Fetches current user's saved episodes.
@@ -1753,9 +2011,12 @@ declare namespace SpotifyWebApi {
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getMySavedEpisodes(
+      callback?: ResultsCallback<SpotifyApi.ListOfUsersSavedEpisodesResponse>
+    ): AbortablePromise<SpotifyApi.ListOfUsersSavedEpisodesResponse>;
+    getMySavedEpisodes(
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.ListOfUsersSavedEpisodesResponse>
-    ): Promise<SpotifyApi.ListOfUsersSavedEpisodesResponse>;
+    ): AbortablePromise<SpotifyApi.ListOfUsersSavedEpisodesResponse>;
 
     /**
      * Saves a list of items to the current user's library.
@@ -1770,9 +2031,13 @@ declare namespace SpotifyWebApi {
      */
     saveItemsToMyLibrary(
       uris: string[],
+      callback?: ResultsCallback<SpotifyApi.VoidResponse>
+    ): AbortablePromise<SpotifyApi.VoidResponse>;
+    saveItemsToMyLibrary(
+      uris: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.VoidResponse>
-    ): Promise<SpotifyApi.VoidResponse>;
+    ): AbortablePromise<SpotifyApi.VoidResponse>;
 
     /**
      * Removes a list of items from the current user's library.
@@ -1787,9 +2052,13 @@ declare namespace SpotifyWebApi {
      */
     removeItemsFromMyLibrary(
       uris: string[],
+      callback?: ResultsCallback<SpotifyApi.VoidResponse>
+    ): AbortablePromise<SpotifyApi.VoidResponse>;
+    removeItemsFromMyLibrary(
+      uris: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.VoidResponse>
-    ): Promise<SpotifyApi.VoidResponse>;
+    ): AbortablePromise<SpotifyApi.VoidResponse>;
 
     /**
      * Checks whether one or more items are saved in the current user's library.
@@ -1804,9 +2073,13 @@ declare namespace SpotifyWebApi {
      */
     containsMySavedItems(
       uris: string[],
+      callback?: ResultsCallback<SpotifyApi.CheckUsersSavedItemsResponse>
+    ): AbortablePromise<SpotifyApi.CheckUsersSavedItemsResponse>;
+    containsMySavedItems(
+      uris: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.CheckUsersSavedItemsResponse>
-    ): Promise<SpotifyApi.CheckUsersSavedItemsResponse>;
+    ): AbortablePromise<SpotifyApi.CheckUsersSavedItemsResponse>;
 
     /**
      * Gets the items (tracks and episodes) of a playlist.
@@ -1821,9 +2094,13 @@ declare namespace SpotifyWebApi {
      */
     getPlaylistItems(
       playlistId: string,
+      callback?: ResultsCallback<SpotifyApi.PlaylistItemsResponse>
+    ): AbortablePromise<SpotifyApi.PlaylistItemsResponse>;
+    getPlaylistItems(
+      playlistId: string,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.PlaylistItemsResponse>
-    ): Promise<SpotifyApi.PlaylistItemsResponse>;
+    ): AbortablePromise<SpotifyApi.PlaylistItemsResponse>;
 
     /**
      * Adds items (tracks and/or episodes) to a playlist.
@@ -1840,9 +2117,14 @@ declare namespace SpotifyWebApi {
     addItemsToPlaylist(
       playlistId: string,
       uris: string[],
+      callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+    ): AbortablePromise<SpotifyApi.PlaylistSnapshotResponse>;
+    addItemsToPlaylist(
+      playlistId: string,
+      uris: string[],
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
-    ): Promise<SpotifyApi.PlaylistSnapshotResponse>;
+    ): AbortablePromise<SpotifyApi.PlaylistSnapshotResponse>;
 
     /**
      * Replaces all the items of a playlist.
@@ -1859,7 +2141,7 @@ declare namespace SpotifyWebApi {
       playlistId: string,
       uris: string[],
       callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
-    ): Promise<SpotifyApi.PlaylistSnapshotResponse>;
+    ): AbortablePromise<SpotifyApi.PlaylistSnapshotResponse>;
 
     /**
      * Reorders items in a playlist.
@@ -1878,9 +2160,15 @@ declare namespace SpotifyWebApi {
       playlistId: string,
       rangeStart: number,
       insertBefore: number,
+      callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+    ): AbortablePromise<SpotifyApi.PlaylistSnapshotResponse>;
+    reorderItemsInPlaylist(
+      playlistId: string,
+      rangeStart: number,
+      insertBefore: number,
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
-    ): Promise<SpotifyApi.PlaylistSnapshotResponse>;
+    ): AbortablePromise<SpotifyApi.PlaylistSnapshotResponse>;
 
     /**
      * Removes items (tracks and/or episodes) from a playlist.
@@ -1897,7 +2185,7 @@ declare namespace SpotifyWebApi {
       playlistId: string,
       uris: string[],
       callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
-    ): Promise<SpotifyApi.PlaylistSnapshotResponse>;
+    ): AbortablePromise<SpotifyApi.PlaylistSnapshotResponse>;
 
     /**
      * Removes items (tracks and/or episodes) from a playlist, specifying a snapshot id.
@@ -1916,7 +2204,7 @@ declare namespace SpotifyWebApi {
       uris: string[],
       snapshotId: string,
       callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
-    ): Promise<SpotifyApi.PlaylistSnapshotResponse>;
+    ): AbortablePromise<SpotifyApi.PlaylistSnapshotResponse>;
 
     /**
      * Gets the user's playing queue.
@@ -1929,9 +2217,12 @@ declare namespace SpotifyWebApi {
      * @return {Object} Null if a callback is provided, a `Promise` object otherwise
      */
     getMyCurrentQueue(
+      callback?: ResultsCallback<SpotifyApi.UsersQueueResponse>
+    ): AbortablePromise<SpotifyApi.UsersQueueResponse>;
+    getMyCurrentQueue(
       options?: Object,
       callback?: ResultsCallback<SpotifyApi.UsersQueueResponse>
-    ): Promise<SpotifyApi.UsersQueueResponse>;
+    ): AbortablePromise<SpotifyApi.UsersQueueResponse>;
 
     /**
      * Search for audiobooks.
@@ -1946,9 +2237,13 @@ declare namespace SpotifyWebApi {
      */
     searchAudiobooks(
       query: string,
+      callback?: ResultsCallback<SpotifyApi.AudiobookSearchResponse>
+    ): AbortablePromise<SpotifyApi.AudiobookSearchResponse>;
+    searchAudiobooks(
+      query: string,
       options?: SpotifyApi.SearchForItemParameterObject,
       callback?: ResultsCallback<SpotifyApi.AudiobookSearchResponse>
-    ): Promise<SpotifyApi.AudiobookSearchResponse>;
+    ): AbortablePromise<SpotifyApi.AudiobookSearchResponse>;
 
     /**
      * Gets the access token in use.
