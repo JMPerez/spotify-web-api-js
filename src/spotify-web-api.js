@@ -1587,7 +1587,11 @@ class SpotifyWebApi {
    * @return {Object} Null if a callback is provided, a `Promise` object otherwise
    */
   transferMyPlayback(deviceIds, options, callback) {
-    let postData = options || {};
+    // options may be the callback itself; never build the request body
+    // from a function (JSON.stringify(fn) is undefined and the request
+    // would be sent without a body).
+    let postData =
+      typeof options === 'object' && options !== null ? options : {};
     postData.device_ids = deviceIds;
     let requestData = {
       type: 'PUT',

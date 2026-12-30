@@ -10,6 +10,7 @@
 - The access token is now instance state: multiple instances of the wrapper no longer share credentials (fixes #216).
 - Library save/remove methods (`addToMySavedTracks`, `removeFromMySavedTracks`, `addToMySavedAlbums`, `removeFromMySavedAlbums`, `addToMySavedShows`, `removeFromMySavedShows`) now send `{"ids": [...]}` in the request body, which is what the Spotify Web API expects (extends #229, fixes #228; previously they sent a bare JSON array and failed with a 400).
 - `'+'` between combined search filter terms is no longer encoded as `%2B` (fixes #209).
+- On methods whose only optional argument was the callback, passing an explicit `undefined` callback (e.g. `api.getPlaylistCoverImage('id', undefined)`) no longer compiles; omit the argument instead. The runtime treats both forms identically; the typings are simply stricter now.
 
 ### Compatibility note for `<script>` tag usage
 
@@ -36,12 +37,20 @@ Added for the audiobooks/chapters content types and Spotify's February 2026 Web 
 - New objects: `AuthorObject`, `AudiobookObjectSimplified/Full`, `ChapterObjectSimplified/Full`, `SavedAudiobookObject`, `SavedEpisodeObject`, `PlaylistItemObject`, `UsersQueueResponse`, `AudiobookSearchResponse`; audiobooks added to `SearchResponse`.
 - `AlbumObjectSimplified` now includes `release_date`/`release_date_precision` (fixes #225).
 - Nullable fields now match real API responses: `followers.href`, `preview_url`, playlist `public`, image `height`/`width`, `display_name`, playlist `description`, paging `next`/`previous` (#226).
-- The typings are now type-checked in CI (`npm run test:types`, strict mode).
+- The `WebApiError` class (`name`/`status`/`body`, extends `Error`) is declared in the typings and used as the error type of the callbacks; the v1 `ErrorObject` is kept as a deprecated alias.
+- Callback forms are now typed accurately: every method that accepts a callback declares a callback-only overload (contextual typing; previously the loose `options` parameter swallowed functions, and callback-style search calls were a hard type error), callback-bearing calls return `void` (the runtime passes the callback through and returns `null`), and promise-bearing calls return `AbortablePromise<T>`. Callback-only overloads for methods where the options argument is the request payload (`createPlaylist`, `changePlaylistDetails`, `getRecommendations`) are not declared, and those arguments are typed with dedicated interfaces (`CreatePlaylistParameterObject`, `ChangePlaylistDetailsParameterObject`, the existing `RecommendationsOptionsObject`), so passing a callback there is a compile-time error instead of a request that would be sent without a body.
+- `transferMyPlayback(deviceIds, callback)` now works at runtime: the request body is no longer built from the callback (which would be sent as an empty body).
+- The callback error type is `WebApiError | null`, matching the documented callback contract.
+- The `SpotifyWebApi` global is properly declared, so a `/// <reference>` to the shipped typings works for `<script>`-tag usage (the runtime exposes `window.SpotifyWebApi`).
+- `search()`'s callback value is now the combined `SearchResponse` (it was mistakenly `AlbumSearchResponse`).
+- Promise-returning methods are typed as `AbortablePromise<T>`, matching the runtime `promise.abort()` method.
+- `search()` accepts all documented item types (`show`, `episode`, `audiobook` added), and a long-standing copy-paste bug that declared `queue`'s three-argument overload as `getMyCurrentPlayingTrack` is fixed.
+- The typings are now type-checked in CI (`npm run test:types`, strict mode), both for the Spotify object model and for the wrapper's own declarations (`spotify-web-api-tests.ts`).
 
 ### Tests and tooling
 
 - Test harness stubs `fetch` instead of using sinon's fake XMLHttpRequest (removed in sinon 20+); sinon upgraded to the latest major now that fake XHR is no longer needed.
-- 132 tests (up from 112), including regression tests for every fix above.
+- 135 tests (up from 112), including regression tests for every fix above.
 - jest 30, eslint 10 (flat config), prettier 3, husky 9, lint-staged 17, jsdoc (replacing the abandoned doxdox), coveralls dropped, CI on Node 22, zero `npm audit` findings.
 
 ## 1.5.2 (2021)

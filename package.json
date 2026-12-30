@@ -40,7 +40,7 @@
   "scripts": {
     "lint": "eslint src/*.js",
     "test": "npm run lint && jest --coverage",
-    "test:types": "tsc --noEmit --strict --target es2020 src/typings/spotify-api-tests.ts",
+    "test:types": "tsc --noEmit --strict --target es2020 src/typings/spotify-api-tests.ts src/typings/spotify-web-api-tests.ts",
     "docs": "mkdir -p docs && jsdoc src/spotify-web-api.js -d docs",
     "prepare": "husky"
   },
