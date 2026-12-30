@@ -37,7 +37,11 @@ Added for the audiobooks/chapters content types and Spotify's February 2026 Web 
 - `AlbumObjectSimplified` now includes `release_date`/`release_date_precision` (fixes #225).
 - Nullable fields now match real API responses: `followers.href`, `preview_url`, playlist `public`, image `height`/`width`, `display_name`, playlist `description`, paging `next`/`previous` (#226).
 - The `WebApiError` class (`name`/`status`/`body`, extends `Error`) is declared in the typings and used as the error type of the callbacks; the v1 `ErrorObject` is kept as a deprecated alias.
-- Method declarations now carry a callback-only overload, so callbacks get contextual typing instead of being swallowed by the loose `options` parameter (which also made callback-style search calls a hard type error against the strongly-typed options objects).
+- Callback forms are now typed accurately: every method that accepts a callback declares a callback-only overload (contextual typing; previously the loose `options` parameter swallowed functions, and callback-style search calls were a hard type error), callback-bearing calls return `void` (the runtime passes the callback through and returns `null`), and promise-bearing calls return `AbortablePromise<T>`. Callback-only overloads for methods where the options argument is the request payload (`createPlaylist`, `changePlaylistDetails`, `getRecommendations`) are not declared, since such calls cannot produce a valid request.
+- `transferMyPlayback(deviceIds, callback)` now works at runtime: the request body is no longer built from the callback (which would be sent as an empty body).
+- The callback error type is `WebApiError | null`, matching the documented callback contract.
+- The `SpotifyWebApi` global is properly declared, so a `/// <reference>` to the shipped typings works for `<script>`-tag usage (the runtime exposes `window.SpotifyWebApi`).
+- `search()`'s callback value is now the combined `SearchResponse` (it was mistakenly `AlbumSearchResponse`).
 - Promise-returning methods are typed as `AbortablePromise<T>`, matching the runtime `promise.abort()` method.
 - `search()` accepts all documented item types (`show`, `episode`, `audiobook` added), and a long-standing copy-paste bug that declared `queue`'s three-argument overload as `getMyCurrentPlayingTrack` is fixed.
 - The typings are now type-checked in CI (`npm run test:types`, strict mode), both for the Spotify object model and for the wrapper's own declarations (`spotify-web-api-tests.ts`).
@@ -45,7 +49,7 @@ Added for the audiobooks/chapters content types and Spotify's February 2026 Web 
 ### Tests and tooling
 
 - Test harness stubs `fetch` instead of using sinon's fake XMLHttpRequest (removed in sinon 20+); sinon upgraded to the latest major now that fake XHR is no longer needed.
-- 134 tests (up from 112), including regression tests for every fix above.
+- 135 tests (up from 112), including regression tests for every fix above.
 - jest 30, eslint 10 (flat config), prettier 3, husky 9, lint-staged 17, jsdoc (replacing the abandoned doxdox), coveralls dropped, CI on Node 22, zero `npm audit` findings.
 
 ## 1.5.2 (2021)

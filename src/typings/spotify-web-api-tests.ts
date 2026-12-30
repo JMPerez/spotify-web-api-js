@@ -82,15 +82,48 @@ api.searchAudiobooks('Bible', (err, results) => {
   console.log(err, total);
 });
 
-api.getRecommendations((err, recommendations) => {
-  const count: number = recommendations.tracks.length;
-  console.log(err, count);
+// The callback forms must be typed as returning void - the runtime
+// passes the callback straight through and returns null.
+const voidResult: void = api.getMe((err, user) => {
+  console.log(err, user.uri);
 });
+const voidResultWithOptions: void = api.getAlbum(
+  '0sNOF9WDwhWunNAHPD3Baj',
+  {
+    market: 'ES'
+  },
+  (err, album) => {
+    console.log(err, album.name);
+  }
+);
+console.log(voidResult, voidResultWithOptions);
 
-// changePlaylistDetails accepts the callback in the `data` position.
-api.changePlaylistDetails('5ol7ferE2L3UzWocS0SiaT', (err) => {
-  console.log(err);
+// queue()'s overloads (its 3-argument declaration was previously named
+// getMyCurrentPlayingTrack by a copy-paste bug).
+const queued: void = api.queue(
+  'spotify:track:4iV5W9uYEdYUVa79Axb7Rh',
+  {
+    device_id: 'my_device'
+  },
+  (err) => {
+    console.log(err);
+  }
+);
+const queuedWithCallback: void = api.queue(
+  'spotify:track:4iV5W9uYEdYUVa79Axb7Rh',
+  (err) => {
+    console.log(err);
+  }
+);
+const queuedPromise = api.queue('spotify:track:4iV5W9uYEdYUVa79Axb7Rh');
+console.log(typeof queuedPromise.abort, queued, queuedWithCallback);
+
+// search()'s callback value is the combined SearchResponse.
+const searchResult: void = api.search('muse', ['track'], (err, res) => {
+  const total: number | undefined = res.tracks?.total;
+  console.log(err, total);
 });
+console.log(searchResult);
 
 // ---------------------------------------------------------------------------
 // Options-based calls must keep working alongside the new overloads.

@@ -2391,6 +2391,20 @@ describe('Basic tests', function () {
       );
     });
 
+    it('should transfer playback and build a valid body when the callback is passed in the options position', async function () {
+      var callback = sinon.spy();
+      var api = new SpotifyWebApi();
+      api.transferMyPlayback(['my_device'], callback);
+      that.requests[0].respond(202);
+      await flush();
+      expect(that.requests[0].method).toBe('PUT');
+      expect(that.requests[0].url).toBe('https://api.spotify.com/v1/me/player');
+      expect(that.requests[0].requestBody).toBe(
+        JSON.stringify({ device_ids: ['my_device'] })
+      );
+      expect(callback.calledWith(null, '')).toBeTruthy();
+    });
+
     it("should get the user's current queue", async function () {
       var callback = sinon.spy();
       var api = new SpotifyWebApi();

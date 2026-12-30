@@ -365,7 +365,7 @@ const spotify = new SpotifyWebApi();
 
 ### When using the library globally
 
-If you are using the library globally, for example including directly from index.html, include the typings in the top of your typescript file. Typescript will then assume the library is already present globally. Adjust the path to `node_modules`.
+If you are using the library globally, for example including directly from index.html, include the typings in the top of your typescript file. Typescript will then assume the library is already present globally (the runtime exposes it as `window.SpotifyWebApi`). Adjust the path to `node_modules`.
 
 ```typescript
 /// <reference path="../node_modules/spotify-web-api-js/src/typings/spotify-web-api.d.ts" />
