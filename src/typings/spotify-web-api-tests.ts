@@ -230,6 +230,29 @@ api.changePlaylistDetails('pl', { name: 'New name' }, (err) => {
 const changed = api.changePlaylistDetails('pl', { public: false });
 console.log(typeof changed.abort);
 
+// The payload-method rejections must not regress: these calls are
+// expected to fail compilation. (@ts-expect-error itself fails the
+// build if the error ever disappears.)
+// @ts-expect-error - the callback cannot be passed where the playlist
+// creation body is expected
+api.createPlaylist('jmperez', (err) => console.log(err));
+// @ts-expect-error - the callback cannot be passed where the playlist
+// details body is expected
+api.changePlaylistDetails('pl', (err) => console.log(err));
+// @ts-expect-error - the callback cannot be passed where the
+// recommendations seed options are expected
+api.getRecommendations((err) => console.log(err));
+
+// A multi-argument split method: callback form returns void.
+const followingVoid: void = api.areFollowingPlaylist(
+  'pl',
+  ['jmperez'],
+  (err, follows) => {
+    console.log(err, follows.length);
+  }
+);
+console.log(followingVoid);
+
 // The abortable promise shape.
 const promise = api.getAlbum('0sNOF9WDwhWunNAHPD3Baj');
 console.log(typeof promise.abort);

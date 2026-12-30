@@ -10,6 +10,7 @@
 - The access token is now instance state: multiple instances of the wrapper no longer share credentials (fixes #216).
 - Library save/remove methods (`addToMySavedTracks`, `removeFromMySavedTracks`, `addToMySavedAlbums`, `removeFromMySavedAlbums`, `addToMySavedShows`, `removeFromMySavedShows`) now send `{"ids": [...]}` in the request body, which is what the Spotify Web API expects (extends #229, fixes #228; previously they sent a bare JSON array and failed with a 400).
 - `'+'` between combined search filter terms is no longer encoded as `%2B` (fixes #209).
+- On methods whose only optional argument was the callback, passing an explicit `undefined` callback (e.g. `api.getPlaylistCoverImage('id', undefined)`) no longer compiles; omit the argument instead. The runtime treats both forms identically; the typings are simply stricter now.
 
 ### Compatibility note for `<script>` tag usage
 
