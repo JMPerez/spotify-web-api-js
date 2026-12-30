@@ -212,6 +212,24 @@ api.getAlbum('bad-id', (err) => {
 const legacyError: SpotifyWebApi.ErrorObject | null = null;
 console.log(legacyError === null);
 
+// Methods whose last parameter is the callback (no options object):
+// callback form returns void, no-argument form returns the promise.
+const coverVoid: void = api.getPlaylistCoverImage('pl', (err, images) => {
+  console.log(err, images.length);
+});
+const coverPromise = api.getPlaylistCoverImage('pl');
+console.log(coverVoid, typeof coverPromise.abort);
+
+// Payload-parameter interfaces: the options argument is a typed body,
+// so a callback cannot be passed in its place.
+const created = api.createPlaylist('jmperez', { name: 'Roadtrip' });
+console.log(typeof created.abort);
+api.changePlaylistDetails('pl', { name: 'New name' }, (err) => {
+  console.log(err);
+});
+const changed = api.changePlaylistDetails('pl', { public: false });
+console.log(typeof changed.abort);
+
 // The abortable promise shape.
 const promise = api.getAlbum('0sNOF9WDwhWunNAHPD3Baj');
 console.log(typeof promise.abort);

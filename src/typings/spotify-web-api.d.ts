@@ -68,10 +68,9 @@ declare global {
        * @param {function(Object,Object)} callback An optional callback
        * @return {Object} Null if a callback is provided, a `Promise` object otherwise
        */
-      getGeneric(
-        url: string,
-        callback?: ResultsCallback<Object>
-      ): AbortablePromise<Object>;
+      getGeneric(url: string, callback: ResultsCallback<Object>): void;
+
+      getGeneric(url: string): AbortablePromise<Object>;
 
       /**
        * Fetches information about the current user.
@@ -397,7 +396,11 @@ declare global {
        */
       followUsers(
         userIds: string[],
-        callback?: ResultsCallback<SpotifyApi.FollowArtistsOrUsersResponse>
+        callback: ResultsCallback<SpotifyApi.FollowArtistsOrUsersResponse>
+      ): void;
+
+      followUsers(
+        userIds: string[]
       ): AbortablePromise<SpotifyApi.FollowArtistsOrUsersResponse>;
 
       /**
@@ -414,7 +417,11 @@ declare global {
        */
       followArtists(
         artistIds: string[],
-        callback?: ResultsCallback<SpotifyApi.FollowArtistsOrUsersResponse>
+        callback: ResultsCallback<SpotifyApi.FollowArtistsOrUsersResponse>
+      ): void;
+
+      followArtists(
+        artistIds: string[]
       ): AbortablePromise<SpotifyApi.FollowArtistsOrUsersResponse>;
 
       /**
@@ -461,7 +468,11 @@ declare global {
        */
       unfollowUsers(
         userIds: string[],
-        callback?: ResultsCallback<SpotifyApi.UnfollowArtistsOrUsersResponse>
+        callback: ResultsCallback<SpotifyApi.UnfollowArtistsOrUsersResponse>
+      ): void;
+
+      unfollowUsers(
+        userIds: string[]
       ): AbortablePromise<SpotifyApi.UnfollowArtistsOrUsersResponse>;
 
       /**
@@ -478,7 +489,11 @@ declare global {
        */
       unfollowArtists(
         artistIds: string[],
-        callback?: ResultsCallback<SpotifyApi.UnfollowArtistsOrUsersResponse>
+        callback: ResultsCallback<SpotifyApi.UnfollowArtistsOrUsersResponse>
+      ): void;
+
+      unfollowArtists(
+        artistIds: string[]
       ): AbortablePromise<SpotifyApi.UnfollowArtistsOrUsersResponse>;
 
       /**
@@ -495,7 +510,11 @@ declare global {
        */
       unfollowPlaylist(
         playlistId: string,
-        callback?: ResultsCallback<SpotifyApi.UnfollowPlaylistResponse>
+        callback: ResultsCallback<SpotifyApi.UnfollowPlaylistResponse>
+      ): void;
+
+      unfollowPlaylist(
+        playlistId: string
       ): AbortablePromise<SpotifyApi.UnfollowPlaylistResponse>;
 
       /**
@@ -513,7 +532,11 @@ declare global {
        */
       isFollowingUsers(
         userIds: string[],
-        callback?: ResultsCallback<SpotifyApi.UserFollowsUsersOrArtistsResponse>
+        callback: ResultsCallback<SpotifyApi.UserFollowsUsersOrArtistsResponse>
+      ): void;
+
+      isFollowingUsers(
+        userIds: string[]
       ): AbortablePromise<SpotifyApi.UserFollowsUsersOrArtistsResponse>;
 
       /**
@@ -531,7 +554,11 @@ declare global {
        */
       isFollowingArtists(
         artistIds: string[],
-        callback?: ResultsCallback<SpotifyApi.UserFollowsUsersOrArtistsResponse>
+        callback: ResultsCallback<SpotifyApi.UserFollowsUsersOrArtistsResponse>
+      ): void;
+
+      isFollowingArtists(
+        artistIds: string[]
       ): AbortablePromise<SpotifyApi.UserFollowsUsersOrArtistsResponse>;
 
       /**
@@ -552,7 +579,12 @@ declare global {
       areFollowingPlaylist(
         playlistId: string,
         userIds: string[],
-        callback?: ResultsCallback<SpotifyApi.UsersFollowPlaylistResponse>
+        callback: ResultsCallback<SpotifyApi.UsersFollowPlaylistResponse>
+      ): void;
+
+      areFollowingPlaylist(
+        playlistId: string,
+        userIds: string[]
       ): AbortablePromise<SpotifyApi.UsersFollowPlaylistResponse>;
 
       /**
@@ -722,7 +754,11 @@ declare global {
        */
       getPlaylistCoverImage(
         playlistId: string,
-        callback?: ResultsCallback<SpotifyApi.PlaylistCoverImageResponse>
+        callback: ResultsCallback<SpotifyApi.PlaylistCoverImageResponse>
+      ): void;
+
+      getPlaylistCoverImage(
+        playlistId: string
       ): AbortablePromise<SpotifyApi.PlaylistCoverImageResponse>;
 
       /**
@@ -740,12 +776,12 @@ declare global {
        */
       createPlaylist(
         userId: string,
-        options?: Object
+        options?: SpotifyApi.CreatePlaylistParameterObject
       ): AbortablePromise<SpotifyApi.CreatePlaylistResponse>;
 
       createPlaylist(
         userId: string,
-        options?: Object,
+        options?: SpotifyApi.CreatePlaylistParameterObject,
         callback?: ResultsCallback<SpotifyApi.CreatePlaylistResponse>
       ): void;
 
@@ -763,12 +799,12 @@ declare global {
        */
       changePlaylistDetails(
         playlistId: string,
-        data: Object
+        data: SpotifyApi.ChangePlaylistDetailsParameterObject
       ): AbortablePromise<SpotifyApi.ChangePlaylistDetailsResponse>;
 
       changePlaylistDetails(
         playlistId: string,
-        data: Object,
+        data: SpotifyApi.ChangePlaylistDetailsParameterObject,
         callback?: ResultsCallback<SpotifyApi.ChangePlaylistDetailsResponse>
       ): void;
 
@@ -821,7 +857,12 @@ declare global {
       replaceTracksInPlaylist(
         playlistId: string,
         uris: string[],
-        callback?: ResultsCallback<SpotifyApi.ReplacePlaylistTracksResponse>
+        callback: ResultsCallback<SpotifyApi.ReplacePlaylistTracksResponse>
+      ): void;
+
+      replaceTracksInPlaylist(
+        playlistId: string,
+        uris: string[]
       ): AbortablePromise<SpotifyApi.ReplacePlaylistTracksResponse>;
 
       /**
@@ -880,7 +921,12 @@ declare global {
       removeTracksFromPlaylist(
         playlistId: string,
         uris: Object[],
-        callback?: ResultsCallback<SpotifyApi.RemoveTracksFromPlaylistResponse>
+        callback: ResultsCallback<SpotifyApi.RemoveTracksFromPlaylistResponse>
+      ): void;
+
+      removeTracksFromPlaylist(
+        playlistId: string,
+        uris: Object[]
       ): AbortablePromise<SpotifyApi.RemoveTracksFromPlaylistResponse>;
 
       /**
@@ -903,7 +949,13 @@ declare global {
         playlistId: string,
         uris: Object[],
         snapshotId: string,
-        callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+        callback: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+      ): void;
+
+      removeTracksFromPlaylistWithSnapshotId(
+        playlistId: string,
+        uris: Object[],
+        snapshotId: string
       ): AbortablePromise<SpotifyApi.PlaylistSnapshotResponse>;
 
       /**
@@ -925,7 +977,13 @@ declare global {
         playlistId: string,
         positions: number[],
         snapshotId: string,
-        callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+        callback: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+      ): void;
+
+      removeTracksFromPlaylistInPositions(
+        playlistId: string,
+        positions: number[],
+        snapshotId: string
       ): AbortablePromise<SpotifyApi.PlaylistSnapshotResponse>;
 
       /**
@@ -943,7 +1001,12 @@ declare global {
       uploadCustomPlaylistCoverImage(
         playlistId: string,
         imageData: string,
-        callback?: ResultsCallback<SpotifyApi.UploadCustomPlaylistCoverImageResponse>
+        callback: ResultsCallback<SpotifyApi.UploadCustomPlaylistCoverImageResponse>
+      ): void;
+
+      uploadCustomPlaylistCoverImage(
+        playlistId: string,
+        imageData: string
       ): AbortablePromise<SpotifyApi.UploadCustomPlaylistCoverImageResponse>;
 
       /**
@@ -1847,8 +1910,11 @@ declare global {
        */
       getAudioAnalysisForTrack(
         trackId: string,
-        callback?: ResultsCallback<any>
-      ): AbortablePromise<any>;
+        callback: ResultsCallback<any>
+      ): void;
+
+      getAudioAnalysisForTrack(trackId: string): AbortablePromise<any>;
+
       /**
        * Get audio features for a single track identified by its unique Spotify ID.
        * See [Get Audio Features for a Track](https://developer.spotify.com/web-api/get-audio-features/) on
@@ -1863,7 +1929,11 @@ declare global {
        */
       getAudioFeaturesForTrack(
         trackId: string,
-        callback?: ResultsCallback<SpotifyApi.AudioFeaturesResponse>
+        callback: ResultsCallback<SpotifyApi.AudioFeaturesResponse>
+      ): void;
+
+      getAudioFeaturesForTrack(
+        trackId: string
       ): AbortablePromise<SpotifyApi.AudioFeaturesResponse>;
 
       /**
@@ -1880,7 +1950,11 @@ declare global {
        */
       getAudioFeaturesForTracks(
         trackIds: string[],
-        callback?: ResultsCallback<SpotifyApi.MultipleAudioFeaturesResponse>
+        callback: ResultsCallback<SpotifyApi.MultipleAudioFeaturesResponse>
+      ): void;
+
+      getAudioFeaturesForTracks(
+        trackIds: string[]
       ): AbortablePromise<SpotifyApi.MultipleAudioFeaturesResponse>;
 
       /**
@@ -1914,8 +1988,10 @@ declare global {
        * @return {Object} Null if a callback is provided, a `Promise` object otherwise
        */
       getAvailableGenreSeeds(
-        callback?: ResultsCallback<SpotifyApi.AvailableGenreSeedsResponse>
-      ): AbortablePromise<SpotifyApi.AvailableGenreSeedsResponse>;
+        callback: ResultsCallback<SpotifyApi.AvailableGenreSeedsResponse>
+      ): void;
+
+      getAvailableGenreSeeds(): AbortablePromise<SpotifyApi.AvailableGenreSeedsResponse>;
 
       /**
        * Get information about a user’s available devices.
@@ -1990,8 +2066,8 @@ declare global {
       ): AbortablePromise<void>;
       transferMyPlayback(
         deviceIds: string[],
-        options: SpotifyApi.TransferPlaybackParameterObject,
-        callback: VoidResultsCallback
+        options?: SpotifyApi.TransferPlaybackParameterObject,
+        callback?: VoidResultsCallback
       ): void;
       transferMyPlayback(
         deviceIds: string[],
@@ -2523,7 +2599,12 @@ declare global {
       replaceItemsInPlaylist(
         playlistId: string,
         uris: string[],
-        callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+        callback: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+      ): void;
+
+      replaceItemsInPlaylist(
+        playlistId: string,
+        uris: string[]
       ): AbortablePromise<SpotifyApi.PlaylistSnapshotResponse>;
 
       /**
@@ -2575,7 +2656,12 @@ declare global {
       removeItemsFromPlaylist(
         playlistId: string,
         uris: string[],
-        callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+        callback: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+      ): void;
+
+      removeItemsFromPlaylist(
+        playlistId: string,
+        uris: string[]
       ): AbortablePromise<SpotifyApi.PlaylistSnapshotResponse>;
 
       /**
@@ -2594,7 +2680,13 @@ declare global {
         playlistId: string,
         uris: string[],
         snapshotId: string,
-        callback?: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+        callback: ResultsCallback<SpotifyApi.PlaylistSnapshotResponse>
+      ): void;
+
+      removeItemsFromPlaylistWithSnapshotId(
+        playlistId: string,
+        uris: string[],
+        snapshotId: string
       ): AbortablePromise<SpotifyApi.PlaylistSnapshotResponse>;
 
       /**

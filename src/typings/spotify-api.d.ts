@@ -111,6 +111,30 @@ declare namespace SpotifyApi {
     play?: boolean;
   }
 
+  /**
+   * Request body for creating a playlist
+   * [create playlist](https://developer.spotify.com/documentation/web-api/reference/create-playlist/)
+   * Note: all properties are optional so that callback arguments are
+   * rejected by the weak-type check (the API itself requires a name).
+   */
+  interface CreatePlaylistParameterObject {
+    name?: string;
+    public?: boolean;
+    collaborative?: boolean;
+    description?: string;
+  }
+
+  /**
+   * Request body for changing a playlist's details
+   * [change playlist details](https://developer.spotify.com/documentation/web-api/reference/change-playlist-details/)
+   */
+  interface ChangePlaylistDetailsParameterObject {
+    name?: string;
+    public?: boolean | null;
+    collaborative?: boolean;
+    description?: string | null;
+  }
+
   interface QueueParameterObject {
     device_id?: string;
   }
