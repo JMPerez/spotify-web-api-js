@@ -233,15 +233,18 @@ console.log(typeof changed.abort);
 // The payload-method rejections must not regress: these calls are
 // expected to fail compilation. (@ts-expect-error itself fails the
 // build if the error ever disappears.)
+// The callbacks are explicitly annotated: with an unannotated callback
+// the implicit-any error (TS7006) would consume the @ts-expect-error
+// directive even if the rejection regressed, and the guard would pass.
 // @ts-expect-error - the callback cannot be passed where the playlist
 // creation body is expected
-api.createPlaylist('jmperez', (err) => console.log(err));
+api.createPlaylist('jmperez', (err: any) => console.log(err));
 // @ts-expect-error - the callback cannot be passed where the playlist
 // details body is expected
-api.changePlaylistDetails('pl', (err) => console.log(err));
+api.changePlaylistDetails('pl', (err: any) => console.log(err));
 // @ts-expect-error - the callback cannot be passed where the
 // recommendations seed options are expected
-api.getRecommendations((err) => console.log(err));
+api.getRecommendations((err: any) => console.log(err));
 
 // A multi-argument split method: callback form returns void.
 const followingVoid: void = api.areFollowingPlaylist(
